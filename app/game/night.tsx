@@ -2,8 +2,7 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import type { NightCall } from '@/engine/night';
-import type { GameState } from '@/engine/state';
-import { callSpec, toAction, type CallForm } from '@/packs/werewolves/callForms';
+import { callSpec, targetChoices, toAction, type CallForm, type TargetChoices } from '@/packs/werewolves/callForms';
 import { MEM } from '@/packs/werewolves/memory';
 import { actingRole, foolOffer, witchSees } from '@/packs/werewolves/nightActions';
 import { roleLinks } from '@/packs/werewolves/roleChange';
@@ -147,15 +146,24 @@ export default function Night() {
   const woken = item.kind === 'pack' ? [...call.acting, ...call.crossed] : [seat as number];
   const spec = callSpec(call.callId, { state, night, step: call.step, seat });
   // On a Priest night the wolves wake without a victim.
-  const forms = acting && call.restriction !== 'noKill' ? spec.forms : [];
+  const allForms = acting && call.restriction !== 'noKill' ? spec.forms : [];
+  // Only offer who the rules accept. A form nobody can be chosen for (a used potion, nobody shown to heal) is left out.
+  const choices = new Map<string, TargetChoices>(allForms.map((f) => [f.id, targetChoices(state, s.night as NonNullable<typeof s.night>, f, seat ?? -1)]));
+  const seatsFor = (f: CallForm) => choices.get(f.id)?.seats ?? [];
+  const needsSeats = (f: CallForm) => f.input === 'one' || f.input === 'two';
+  const forms = allForms.filter((f) => !needsSeats(f) || seatsFor(f).length > 0);
+  const leftOut = allForms.filter((f) => !forms.includes(f));
   const activeForm = form ?? (forms.length === 1 ? forms[0] ?? null : null);
   const done = submitted && !activeForm?.repeatable;
   // The pack must choose a victim and a Cat must scratch a wolf: no skipping (Role Compendium).
   const mustAct = forms.length > 0 && (call.callId === 'pack' || call.callId === 'cat');
+  // The Witch heals the one player she was shown: one button, no list.
+  const healSeat = forms.some((f) => f.id === 'heal') ? choices.get('heal')?.seats[0] : undefined;
+  const formLabel = (f: CallForm) => (f.id === 'heal' && healSeat !== undefined ? t('forms.healName', { name: name(healSeat) }) : t(`forms.${f.id}`));
 
-  const submit = (roleId?: string) => {
-    if (!activeForm) return;
-    const action = toAction(activeForm.id, seat ?? -1, picked, roleId);
+  const submit = (roleId?: string, chosen: number[] = picked, which: CallForm | null = activeForm) => {
+    if (!which) return;
+    const action = toAction(which.id, seat ?? -1, chosen, roleId);
     const e = game.run({ kind: 'nightAction', action });
     if (e) return setErr(error(e));
     setErr(null);
@@ -168,7 +176,7 @@ export default function Night() {
       top={<GameTopBar title={t('night.title', { n: night })} />}
       bottom={
         <>
-          {acting && activeForm && !done && activeForm.input !== 'role' && (
+          {acting && activeForm && !done && activeForm.input !== 'role' && activeForm.id !== 'heal' && (
             <Button
               label={t('common.confirm')}
               disabled={picked.length !== (activeForm.input === 'two' ? 2 : activeForm.input === 'one' ? 1 : 0)}
@@ -198,11 +206,32 @@ export default function Night() {
       {acting && forms.length > 1 && !done && (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
           {forms.map((f) => (
-            <Button key={f.id} size="medium" kind={activeForm?.id === f.id ? 'primary' : 'secondary'} label={t(`forms.${f.id}`)} onPress={() => setForm(f)} />
+            <Button
+              key={f.id}
+              size="medium"
+              kind={activeForm?.id === f.id ? 'primary' : 'secondary'}
+              label={formLabel(f)}
+              onPress={() => (f.id === 'heal' && healSeat !== undefined ? submit(undefined, [healSeat], f) : setForm(f))}
+            />
           ))}
         </View>
       )}
-      {acting && activeForm && !done && (
+      {acting && !done && leftOut.length > 0 && (
+        <View>
+          {leftOut.map((f) => {
+            const why = choices.get(f.id)?.reason;
+            return (
+              <Txt key={f.id} variant="small" tone="muted">
+                {t(`forms.${f.id}`)}: {why ? error(why) : t('night.nobodyToChoose')}
+              </Txt>
+            );
+          })}
+        </View>
+      )}
+      {acting && activeForm && !done && activeForm.id === 'heal' && healSeat !== undefined && forms.length === 1 && (
+        <Button label={formLabel(activeForm)} onPress={() => submit(undefined, [healSeat], activeForm)} />
+      )}
+      {acting && activeForm && !done && activeForm.id !== 'heal' && (
         <>
           <Txt variant="label" tone="muted">
             {activeForm.input === 'role' ? t('night.pickRole') : activeForm.input === 'two' ? t('night.pickTwo') : activeForm.input === 'one' ? `${t(`forms.${activeForm.id}`)} · ${t('night.pickOne')}` : t(`forms.${activeForm.id}`)}
@@ -220,7 +249,7 @@ export default function Night() {
               picked={picked}
               onChange={setPicked}
               max={activeForm.input === 'two' ? 2 : 1}
-              only={item.kind === 'pack' && activeForm.id !== 'littleGirlCaught' ? notPack(state, woken) : undefined}
+              only={seatsFor(activeForm)}
             />
           )}
           {activeForm.input === 'none' && <Button label={t(`forms.${activeForm.id}`)} onPress={() => submit()} />}
@@ -234,13 +263,6 @@ export default function Night() {
       {submitted && <LastResult />}
     </Screen>
   );
-}
-
-/** The pack can't attack its own: everyone who woke with it (and a sleeping Dream Wolf) is left out. */
-function notPack(state: GameState, pack: number[]): number[] {
-  return state.players
-    .filter((p) => p.alive && !pack.includes(p.seat) && p.roleId !== 'dream_wolf' && !p.infected && !p.turned)
-    .map((p) => p.seat);
 }
 
 /** What the narrator shows or points out before the choice. */

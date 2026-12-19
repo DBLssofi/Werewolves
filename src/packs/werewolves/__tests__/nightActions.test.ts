@@ -1,7 +1,8 @@
 import { NO_FACTS } from '@/engine/night';
+import { resolveDawn } from '../dawn';
 import { applyNightAction, markWoken, startNightRecord, witchSees } from '../nightActions';
 import { gameOf, kill, withPlayer } from './fixtures';
-import { act, refusal } from './helpers';
+import { act, deadSeats, playNight, refusal } from './helpers';
 
 const CORE = ['werewolf', 'werewolf', 'seer', 'witch', 'salvator', 'hunter', 'villager', 'villager'];
 
@@ -26,6 +27,24 @@ describe('limits on choices', () => {
 
   test('a role can only do its own action', () => {
     expect(refusal(gameOf(CORE), { kind: 'protect', seat: 2, target: 6 })).toBe('wrongRole');
+  });
+
+  test('the Seer cannot check herself', () => {
+    expect(refusal(gameOf(CORE), { kind: 'seerCheck', seat: 2, target: 2 })).toBe('notSelf');
+  });
+
+  test('the Lonely Wolf, Dark Wolf, Sword holder and Avenger Wolf cannot choose themselves', () => {
+    const g = gameOf(['werewolf', 'lonely_wolf', 'dark_wolf', 'avenger_wolf', 'witch', 'villager', 'villager', 'villager']);
+    expect(refusal(g, { kind: 'loneHunt', seat: 1, target: 1 })).toBe('notSelf');
+    expect(refusal(g, { kind: 'loneHunt', seat: 1, target: 5 })).toBe('ok');
+    expect(refusal(g, { kind: 'paralyse', seat: 2, target: 2 })).toBe('notSelf');
+    expect(refusal(g, { kind: 'paralyse', seat: 2, target: 5 })).toBe('ok');
+    const armed = withPlayer(g, 5, { memory: { swords: 1 } });
+    expect(refusal(armed, { kind: 'swordStrike', seat: 5, target: 5 })).toBe('notSelf');
+    expect(refusal(armed, { kind: 'swordStrike', seat: 5, target: 6 })).toBe('ok');
+    const avenging = withPlayer(g, 3, { memory: { revengeNight: 1, revengeOn: '4' } });
+    expect(refusal(avenging, { kind: 'revengeGuess', seat: 3, target: 3 })).toBe('notSelf');
+    expect(refusal(avenging, { kind: 'revengeGuess', seat: 3, target: 4 })).toBe('ok');
   });
 
   test('the pack cannot attack a wolf', () => {
@@ -85,12 +104,57 @@ describe('Witch', () => {
     expect(applyNightAction(state, record, { kind: 'poison', seat: 3, target: 3 })).toBe('notSelf');
   });
 
+  test('heals exactly the player shown to her: the Knight who takes the attack, and nobody when she is shown nobody', () => {
+    const g2 = gameOf([...CORE, 'knight']);
+    const { state, record } = act({ ...g2, phase: { kind: 'night', night: 1 } }, startNightRecord(1, NO_FACTS), [
+      { kind: 'guard', seat: 8, target: 6 },
+      { kind: 'packVictim', target: 6, infect: false },
+    ]);
+    expect(witchSees(state, record)).toBe(8);
+    expect(applyNightAction(state, record, { kind: 'heal', seat: 3, target: 6 })).toBe('notShownToWitch');
+    const healed = applyNightAction(state, record, { kind: 'heal', seat: 3, target: 8 });
+    expect(typeof healed).toBe('object');
+    // Shown nobody (the Salvator protects the victim): nothing to heal.
+    const shielded = act(state, record, [{ kind: 'protect', seat: 4, target: 8 }]);
+    expect(witchSees(shielded.state, shielded.record)).toBeNull();
+    expect(applyNightAction(shielded.state, shielded.record, { kind: 'heal', seat: 3, target: 8 })).toBe('notShownToWitch');
+  });
+
+  test('the healed Knight survives the attack he took', () => {
+    const g2 = gameOf([...CORE, 'knight']);
+    const night = playNight(g2, 1, [
+      { kind: 'guard', seat: 8, target: 6 },
+      { kind: 'packVictim', target: 6, infect: false },
+      { kind: 'heal', seat: 3, target: 8 },
+    ]);
+    expect(deadSeats(night)).toEqual([]);
+  });
+
   test('is shown "nobody" when the victim is protected, and the Knight when he takes the attack', () => {
     const { state, record } = start();
     expect(witchSees(state, record)).toBe(6);
     expect(witchSees(state, { ...record, protect: [6] })).toBeNull();
     expect(witchSees(state, { ...record, guard: [{ knight: 5, target: 6 }] })).toBe(5);
     expect(witchSees(state, { ...record, pack: { target: 6, infect: true } })).toBeNull();
+  });
+
+  test('is shown exactly who dies at dawn: a Prince without his ability dies, a trapped victim does not', () => {
+    const g2 = gameOf(['werewolf', 'werewolf', 'seer', 'witch', 'prince', 'witcher', 'villager', 'villager']);
+    const attack = (s: typeof g2, target: number) =>
+      act({ ...s, phase: { kind: 'night', night: 1 } }, startNightRecord(1, NO_FACTS), [{ kind: 'packVictim', target, infect: false }]);
+
+    const prince = attack(g2, 4);
+    expect(witchSees(prince.state, prince.record)).toBeNull();
+    const weak = attack(withPlayer(g2, 4, { abilitiesRemoved: true }), 4);
+    expect(witchSees(weak.state, weak.record)).toBe(4);
+    expect(deadSeats(resolveDawn(weak.state, weak.record))).toEqual([4]);
+
+    const trapped = act({ ...g2, phase: { kind: 'night', night: 1 } }, startNightRecord(1, NO_FACTS), [
+      { kind: 'setTrap', seat: 5, target: 6 },
+      { kind: 'packVictim', target: 6, infect: false },
+    ]);
+    expect(witchSees(trapped.state, trapped.record)).toBeNull();
+    expect(deadSeats(resolveDawn(trapped.state, trapped.record))).not.toContain(6);
   });
 });
 

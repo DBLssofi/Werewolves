@@ -458,6 +458,7 @@ export function applyNightAction(state: GameState, record: NightRecord, action: 
     case 'paralyse': {
       const e = needPower('dark_wolf') ?? notRepeat(action.target);
       if (e) return e;
+      if (action.target === action.seat) return 'notSelf';
       const t = targetOf(action.target);
       if (typeof t === 'string') return t;
       return ok(remember(state, action.target), { ...record, paralysed: action.target });
@@ -479,6 +480,7 @@ export function applyNightAction(state: GameState, record: NightRecord, action: 
       const e = needRole('lonely_wolf');
       if (e) return e;
       if (night % 2 === 0) return 'notTonight';
+      if (action.target === action.seat) return 'notSelf';
       const t = targetOf(action.target);
       if (typeof t === 'string') return t;
       return ok(state, { ...record, loneHunt: { wolf: action.seat, target: action.target } });
@@ -491,8 +493,8 @@ export function applyNightAction(state: GameState, record: NightRecord, action: 
       if (acting === 'triple_face' && night !== 2) return 'notTonight';
       if (flag(p, MEM.healUsed)) return 'used';
       if (acting === 'witch' && record.poisons.some((x) => x.by === p.seat)) return 'onePotionPerNight';
-      // She may only heal the pack's victim shown to her.
-      if (!record.pack || record.pack.infect || record.pack.target !== action.target) return 'notShownToWitch';
+      // She may only heal the player shown to her (the pack's victim, or the Knight who takes the attack).
+      if (witchSees(state, record) !== action.target) return 'notShownToWitch';
       return ok(setMemory(state, p.seat, { [MEM.healUsed]: true }), { ...record, heal: [...record.heal, { by: p.seat, target: action.target }] });
     }
 
@@ -591,6 +593,7 @@ export function applyNightAction(state: GameState, record: NightRecord, action: 
     case 'swordStrike': {
       const swords = num(actor as Player, MEM.swords) ?? 0;
       if (swords <= 0) return 'noItemLeft';
+      if (action.target === action.seat) return 'notSelf';
       const t = targetOf(action.target);
       if (typeof t === 'string') return t;
       return ok(setMemory(state, action.seat, { [MEM.swords]: swords - 1 }), {
@@ -771,6 +774,7 @@ export function applyNightAction(state: GameState, record: NightRecord, action: 
       if (record.facts.prayed || num(p, MEM.revengeNight) !== night) return 'notTonight';
       const mine = record.revengeGuesses.filter((g) => g.by === p.seat);
       if (mine.length >= 2 || mine.some((g) => g.right)) return 'used';
+      if (action.target === action.seat) return 'notSelf';
       const t = targetOf(action.target);
       if (typeof t === 'string') return t;
       const right = seatList(p, MEM.revengeOn).includes(t.seat);
@@ -788,15 +792,26 @@ export function markWoken(record: NightRecord, seats: readonly number[]): NightR
 /** The player the Witch is shown tonight (the pack's victim), or null for "nobody". */
 export function witchSees(state: GameState, record: NightRecord): number | null {
   if (!record.pack || record.pack.infect) return null;
-  const t = state.players[record.pack.target];
-  if (!t) return null;
-  // Stopped or absorbed attacks show "nobody" (Prince, jail, Salvator, shield, Wise's first, Cursed, Cat's first).
-  if (t.roleId === 'prince' || record.facts.jailed.includes(t.seat) || record.protect.includes(t.seat)) return null;
-  if ((num(t, MEM.shields) ?? 0) > 0) return null;
-  if (t.roleId === 'wise' && !flag(t, 'lifeUsed')) return null;
-  if (t.roleId === 'cursed' && !t.turned) return null;
-  if (t.roleId === 'cat' && !flag(t, 'catAttacked')) return null;
-  const guard = record.guard.find((g) => g.target === t.seat && g.knight !== t.seat);
-  if (guard) return guard.knight;
-  return t.seat;
+  // Stopped or absorbed attacks show "nobody": the same checks, in the same order, as the pack attack at dawn
+  // (dawn.ts, R2): Prince, jail, Salvator, shield, Knight, Wise's first, Witcher's trap, Cursed, Cat's first.
+  // A Knight who takes the attack goes through the same checks (he can be protected too).
+  const shown = (seat: number, redirected: boolean): number | null => {
+    const t = state.players[seat];
+    if (!t) return null;
+    const hasAbility = !t.abilitiesRemoved;
+    if (t.roleId === 'prince' && hasAbility) return null;
+    if (record.facts.jailed.includes(t.seat) || record.protect.includes(t.seat)) return null;
+    if ((num(t, MEM.shields) ?? 0) > 0) return null;
+    const guard = redirected ? undefined : record.guard.find((g) => g.target === t.seat && g.knight !== t.seat);
+    if (guard) return shown(guard.knight, true);
+    if (t.roleId === 'wise' && hasAbility && !flag(t, 'lifeUsed')) return null;
+    const trapped = state.players.some(
+      (w) => w.roleId === 'witcher' && num(w, MEM.trapSeat) === t.seat && !flag(w, MEM.trapFired) && !w.abilitiesRemoved,
+    );
+    if (trapped) return null;
+    if (t.roleId === 'cursed' && hasAbility && !t.turned) return null;
+    if (t.roleId === 'cat' && hasAbility && !flag(t, 'catAttacked')) return null;
+    return t.seat;
+  };
+  return shown(record.pack.target, false);
 }

@@ -4,7 +4,7 @@
  */
 import type { GameState } from '@/engine/state';
 import { shadowPowers } from './memory';
-import type { NightAction } from './nightActions';
+import { applyNightAction, type NightAction, type NightError, type NightRecord } from './nightActions';
 
 export type FormId =
   | 'pray'
@@ -181,4 +181,49 @@ export function toAction(form: FormId, seat: number, picks: readonly number[], r
     default:
       return { kind: form, seat, target } as NightAction;
   }
+}
+
+/** Refusals that are about who was tapped. Any other refusal means the form can't be used at all tonight. */
+const TARGET_REFUSALS: ReadonlySet<NightError> = new Set<NightError>([
+  'noSuchPlayer',
+  'targetDead',
+  'notSelf',
+  'sameAsLastNight',
+  'notAWolf',
+  'targetIsWolf',
+  'notShownToWitch',
+  'samePlayer',
+  'alreadyALover',
+  'alreadyInCult',
+  'alreadyPlagued',
+  'controlled',
+]);
+
+export interface TargetChoices {
+  /** The seats the narrator can tap: every one the rules accept tonight. */
+  seats: number[];
+  /** When nobody can be chosen: why (for example "used"), or null if no single player fits. */
+  reason: NightError | null;
+}
+
+/**
+ * Who can be tapped for a form, asked of the rules themselves (applyNightAction), so the screen never offers
+ * a choice the rules would refuse. For two-player forms, a seat is offered if it works with at least one other.
+ * Forms without players to tap (a yes, a role) offer no seats.
+ */
+export function targetChoices(state: GameState, record: NightRecord, form: CallForm, seat: number): TargetChoices {
+  if (form.input !== 'one' && form.input !== 'two') return { seats: [], reason: null };
+  const living = state.players.filter((p) => p.alive).map((p) => p.seat);
+  const refusals: NightError[] = [];
+  const works = (picks: number[]): boolean => {
+    const out = applyNightAction(state, record, toAction(form.id, seat, picks));
+    if (typeof out === 'string') refusals.push(out);
+    return typeof out !== 'string';
+  };
+  const seats =
+    form.input === 'one'
+      ? living.filter((a) => works([a]))
+      : living.filter((a) => living.some((b) => b !== a && works([a, b])));
+  if (seats.length > 0) return { seats, reason: null };
+  return { seats, reason: refusals.find((r) => !TARGET_REFUSALS.has(r)) ?? null };
 }
