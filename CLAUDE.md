@@ -8,17 +8,27 @@ The roadmap may lag behind the code: if they disagree, check the repo and ask th
 
 ## Product decisions (do not change without asking)
 - Used by the narrator only, on one device. Phones only for v1 (`supportsTablet: false` in app.json).
-- Fully offline: no server, analytics, crash reporting or ads.
+- Fully offline: no server, analytics, crash reporting or ads. The iPhone web app is plain static files
+  on free hosting; after the first visit it runs with no internet.
 - Free, no in-app purchases.
 - Languages: English, Arabic (right-to-left), French, German. The user reviews Arabic and French.
   Only English exists so far (`src/i18n/en.json`).
-- Published under the user's own name on the App Store and Play Store.
+- iPhone: released as a free web app that people add to their home screen (decided 2026-12-19,
+  to avoid Apple's $99/year developer fee). No App Store for now.
+- Android: Play Store under the user's own name (one-time $25), unless the user decides otherwise.
+- Hosting for the web app is not chosen yet (GitHub Pages, Netlify or Cloudflare Pages are free options).
 - Later: a Mafia game on the same engine. Not part of v1.
 
 ## Stack
 Expo SDK 57 (React Native 0.86, React 19.2), TypeScript 7 strict, Jest 29 (jest-expo), Expo Router.
 Check package.json for the actual versions.
 - `npm test` runs the tests, `npm run typecheck` the typecheck, `npm run web` the app in a browser.
+- `npm run build:web` builds the installable web app into `dist/` (`scripts/build-web.mjs`: Expo export,
+  then writes the offline service worker `dist/sw.js` with the list of files to keep).
+- Web app files: `public/index.html` (page template: home-screen and full-screen settings),
+  `public/manifest.webmanifest`, `public/icons/` (made by `node scripts/make-icons.mjs`).
+- Starting the Expo dev server may rewrite `tsconfig.json` (drops the `.expo/types` and `expo-env.d.ts` lines).
+  Don't commit that change unless the user agrees.
 
 ## Working setup
 - The user has a Windows PC and an iPhone. No Mac, no Android phone.
@@ -55,19 +65,20 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
 - Cinzel only for titles, role names and the card mark. Inter for everything read aloud or tapped.
 - Sentence-case labels, full-width bottom buttons.
 - The moon is drawn in code (`Moon` in `src/ui/kit.tsx`), a placeholder for final artwork. `Screen` shows a corner moon by default; the start, deal and game-over screens turn it off.
-- app.json still has `userInterfaceStyle: "light"` and a white splash background, which does not fit the dark design.
 
 ## Next steps
 1. The 20+ scripted test games (every role at least once).
-2. Try the app on a real iPhone.
+2. Try the web app on a real iPhone (needs hosting, or the PC and phone on the same Wi-Fi).
 3. Test Custom mode and special roles.
 4. Arabic: right-to-left layout, a font with Arabic letters, zero letter spacing.
 5. Get the user to confirm the draft narrator lines for Triple Face and Shadow Wolf.
 6. Log issue: the mayor election appears under "Night 1".
 7. Role card redesign; decide whether the start, deal and game-over screens also get the corner moon.
-8. Translations, store accounts, store material, TestFlight and Google closed test, release.
+8. Translations, hosting for the web app, Play Store account and material, Google closed test, release.
 
 ## Before release
 - Trademark check for "Blood Moon" (the user does this).
-- Choose the permanent app identifier before the first build (none is set in app.json yet).
+- Choose the permanent app identifier before the first Android build (none is set in app.json yet).
+- Choose the web address: once people add the web app to their home screen, moving it means they lose saved games.
+- Replace the placeholder icons (Expo's grid in `assets/`, the drawn moon in `public/icons/`).
 - Confirm source and licence of all pictures. The repo has only the app icon, splash and favicon; the moon is drawn in code, and no villager, Seer or Cupid pictures are in the repo yet.
