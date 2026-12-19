@@ -86,6 +86,36 @@ describe('a whole core game', () => {
     expect(over.state.phase).toEqual({ kind: 'over', result: { kind: 'team', team: 'village' } });
   });
 
+  test('a Hunter who dies with nobody left alive has no shot to wait for: the game ends', () => {
+    // Wolf (0) and Hunter (1) are Lovers; the pack kills the Witch (2), the Witch poisons the wolf.
+    const g = gameOf(['werewolf', 'hunter', 'witch', 'villager', 'villager', 'villager', 'villager', 'villager'], 2);
+    const players = g.players.map((p) => (p.seat > 2 ? { ...p, alive: false } : p.seat === 0 ? { ...p, loverSeat: 1 } : p.seat === 1 ? { ...p, loverSeat: 0 } : p));
+    const dawn = run(newSession({ ...g, players }), [
+      { kind: 'nightAction', action: { kind: 'packVictim', target: 2, infect: false } },
+      { kind: 'nightAction', action: { kind: 'poison', seat: 2, target: 0 } },
+      { kind: 'resolveDawn' },
+    ]);
+    expect(dawn.state.players.filter((p) => p.alive)).toEqual([]);
+    expect(dawn.prompts.filter((p) => p.kind === 'hunterShot')).toEqual([]);
+    expect(dawn.state.phase).toEqual({ kind: 'over', result: { kind: 'draw' } });
+  });
+
+  test('a Cat who dies with no wolf left alive has no scratch to wait for', () => {
+    // The Cat (1) still owes her scratch; the Witch (2) poisons her and the Hero (3) strikes the last wolf.
+    const g = gameOf(['werewolf', 'cat', 'witch', 'hero', 'villager', 'villager', 'villager', 'villager'], 2);
+    const players = g.players.map((p) => (p.seat === 1 ? { ...p, memory: { ...p.memory, scratchPending: true } } : p));
+    const dawn = run(newSession({ ...g, players }), [
+      { kind: 'nightAction', action: { kind: 'packVictim', target: 4, infect: false } },
+      { kind: 'nightAction', action: { kind: 'poison', seat: 2, target: 1 } },
+      { kind: 'nightAction', action: { kind: 'heroStrike', seat: 3, target: 0 } },
+      { kind: 'resolveDawn' },
+    ]);
+    expect(dawn.state.players[1]?.alive).toBe(false);
+    expect(dawn.state.players[0]?.alive).toBe(false);
+    expect(dawn.prompts.filter((p) => p.kind === 'catScratchNow')).toEqual([]);
+    expect(dawn.state.phase).toEqual({ kind: 'over', result: { kind: 'team', team: 'village' } });
+  });
+
   test('every death is in the log with its cause', () => {
     const over = run(afterDay1, [
       { kind: 'nightAction', action: { kind: 'packVictim', target: 5, infect: false } },
@@ -139,6 +169,12 @@ describe('calls that must be answered', () => {
       { kind: 'endDay' },
       { kind: 'nightAction', action: { kind: 'pray', seat: 4 } },
     ]);
+    expect(typeof dispatch(s, { kind: 'resolveDawn' })).toBe('object');
+  });
+
+  test('not when nobody is left that the wolves may choose (only wolves and the Lonely Wolf alive)', () => {
+    const g = gameOf(['werewolf', 'werewolf', 'lonely_wolf', 'seer', 'witch', 'villager', 'villager', 'villager'], 2);
+    const s = newSession({ ...g, players: g.players.map((p) => (p.seat > 2 ? { ...p, alive: false } : p)) });
     expect(typeof dispatch(s, { kind: 'resolveDawn' })).toBe('object');
   });
 

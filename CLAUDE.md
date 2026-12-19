@@ -56,9 +56,15 @@ Open rule questions, with the provisional defaults in the code:
 - Ghost killed at night: first letter comes at the next dawn, not the dawn his death is announced.
 - Puppeteer forces the Witch's poison onto the Witch herself: allowed.
 - Doppelganger's failed copy: crossed arms only, the target's card is not shown.
-- Asked the user 2026-12-19, not answered yet (the code allows all four): may the Witcher trap himself, the Doctor
-  examine himself, the P.I. check himself; may the Lonely Wolf kill other wolves (his card says "anyone")?
-- The user reported "wolves can kill each other"; not reproduced (the pack is never offered a wolf). Ask where.
+- Confirmed by the user 2026-12-19: the Witcher may trap himself, the Doctor examine himself, the P.I. check himself,
+  and the Lonely Wolf may kill other wolves.
+- Asked the user 2026-12-19, not answered yet (the code allows both): may the Devil Wolf block himself, and may the
+  Puppeteer aim the Seer's check or the Witch's poison at herself?
+- Not a bug: the Troublemaker wakes last (step 38), so the Witch (step 25) is shown the victim before a swap moves the attack.
+
+`randomGames.test.ts` plays random whole games through `dispatch` the way the screens do and fails on contradictions
+(crashes, frozen games, dead players acting or coming back, offered choices refused, wrong winners, save/load drift).
+`SIM_GAMES=5000 SIM_REPORT=1 npx jest randomGames` plays more and prints what each role was allowed to do.
 
 The night screen offers only the players the rules accept (`targetChoices` in `callForms.ts` asks
 `applyNightAction`), so a choice rule lives in one place: the engine. Fix rules there, with a test.

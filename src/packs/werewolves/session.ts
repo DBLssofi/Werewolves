@@ -9,6 +9,7 @@
 import type { NightCall } from '@/engine/night';
 import { fromSaveString, isGameState, isRecord, toSaveString, type LoadError } from '@/engine/save';
 import type { GameState, WinResult } from '@/engine/state';
+import { targetChoices, type CallForm } from './callForms';
 import { resolveHunterShot, type Announcement } from './dawn';
 import {
   catScratchNow,
@@ -183,14 +184,27 @@ export function undo(session: Session): Session {
  * After every command: once no shot or scratch is pending, check for a winner (R9).
  * The Angel's win was already decided by the vote.
  */
-function settle(s: Session): Session {
-  if (s.state.phase.kind === 'over') return s;
+function settle(session: Session): Session {
+  if (session.state.phase.kind === 'over') return session;
+  const prompts = session.prompts.filter((p) => answerable(session.state, p));
+  const s = prompts.length === session.prompts.length ? session : { ...session, prompts };
   if (s.prompts.some((p) => ELIMINATION_PROMPTS.has(p.kind))) return s;
   const dying = s.log[s.log.length - 1]?.event;
   const anyDeath = dying && 'deaths' in dying && dying.deaths.length > 0;
   if (!anyDeath && dying?.kind !== 'dawn') return s;
   const winner = checkWinner(s.state);
   return winner ? gameOver(s, winner) : s;
+}
+
+/**
+ * A last shot or scratch with nobody it could hit is dropped (everyone else dead, no wolf left for the Cat),
+ * so the game never waits for an answer that cannot be given.
+ */
+function answerable(state: GameState, p: Prompt): boolean {
+  const others = state.players.filter((x) => x.alive && x.seat !== p.seat);
+  if (p.kind === 'hunterShot') return others.length > 0;
+  if (p.kind === 'catScratchNow') return others.some((x) => typeof catScratchNow(state, p.seat, x.seat) !== 'string');
+  return true;
 }
 
 function gameOver(s: Session, result: WinResult): Session {
@@ -382,6 +396,9 @@ function apply(s: Session, c: Command): Session | SessionError {
 
 // ─── what the screens show ─────────────────────────────────
 
+const PACK_VICTIM: CallForm = { id: 'packVictim', input: 'one' };
+const CAT_SCRATCH: CallForm = { id: 'catScratch', input: 'one' };
+
 /**
  * Calls that may not be skipped (Role Compendium): the pack must choose a victim when it can kill,
  * and a Cat on her scratch night must choose a wolf. Returns the unanswered ones.
@@ -389,9 +406,16 @@ function apply(s: Session, c: Command): Session | SessionError {
 export function unansweredMustCalls(s: Session): NightCall[] {
   if (!s.night) return [];
   const record = s.night;
+  // A call can only be forced when the rules leave someone to choose.
+  const canChoose = (form: CallForm, seat: number) => targetChoices(s.state, record, form, seat).seats.length > 0;
   return currentCalls(s).filter((call) => {
-    if (call.callId === 'pack') return call.acting.length > 0 && call.restriction !== 'noKill' && record.pack === null;
-    if (call.callId === 'cat') return call.acting.some((seat) => !record.catScratch.some((c) => c.cat === seat));
+    if (call.callId === 'pack') {
+      const pointer = call.acting[0];
+      return pointer !== undefined && call.restriction !== 'noKill' && record.pack === null && canChoose(PACK_VICTIM, pointer);
+    }
+    if (call.callId === 'cat') {
+      return call.acting.some((seat) => !record.catScratch.some((c) => c.cat === seat) && canChoose(CAT_SCRATCH, seat));
+    }
     return false;
   });
 }
