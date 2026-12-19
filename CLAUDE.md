@@ -16,7 +16,8 @@ The roadmap may lag behind the code: if they disagree, check the repo and ask th
 - iPhone: released as a free web app that people add to their home screen (decided 2026-12-19,
   to avoid Apple's $99/year developer fee). No App Store for now.
 - Android: Play Store under the user's own name (one-time $25), unless the user decides otherwise.
-- Hosting for the web app is not chosen yet (GitHub Pages, Netlify or Cloudflare Pages are free options).
+- Web app hosting: Cloudflare (free), at https://blood-moon.bloodmoon-game.workers.dev (Cloudflare project
+  `blood-moon`, account subdomain `bloodmoon-game`). Don't change the address: installed copies would lose saved games.
 - Later: a Mafia game on the same engine. Not part of v1.
 
 ## Stack
@@ -27,6 +28,10 @@ Check package.json for the actual versions.
   then writes the offline service worker `dist/sw.js` with the list of files to keep).
 - Web app files: `public/index.html` (page template: home-screen and full-screen settings),
   `public/manifest.json`, `public/icons/` (made by `node scripts/make-icons.mjs`).
+- Publishing: Cloudflare is linked to GitHub. Every push to `main` builds (`npm run build:web`) and publishes
+  (`npx wrangler deploy`, settings in `wrangler.jsonc`) within minutes. So pushing to `main` = publishing to
+  players: check work on a branch first, and ask the user before every merge into `main`.
+  Installed iPhone copies pick up an update on the second opening after it goes live.
 - Starting the Expo dev server may rewrite `tsconfig.json` (drops the `.expo/types` and `expo-env.d.ts` lines).
   Don't commit that change unless the user agrees.
 
@@ -37,14 +42,10 @@ Check package.json for the actual versions.
 - Run the tests and typecheck before calling work finished.
 
 ## Branches (checked 2026-12-19)
-All work is one straight line; nothing has been merged into `main` yet:
-`main` → `m2-engine-setup` → `wip-app-screens` → `m3-prototype` → `m3-design-fixes` → `add-claude-md`
-- `main`: the user's original start (one commit).
-- `m2-engine-setup`: rules engine.
-- `wip-app-screens`: one commit of app screens; it is fully contained in `m3-prototype`, so it holds nothing extra. Can be deleted (ask first).
-- `m3-prototype`: playable English prototype.
-- `m3-design-fixes`: design pass 1, branched from `m3-prototype`. The newest work.
-- `add-claude-md`: this file, branched from `m3-design-fixes`.
+`main` holds all work (rules engine, prototype, design pass 1, web app, night-choice fixes) and is what players get.
+The old branches `m2-engine-setup`, `m3-prototype` and `m3-design-fixes` (on GitHub) and the local branches
+`add-claude-md`, `web-app` and `fix-night-choices` are fully contained in `main`: they can be deleted (ask first).
+`wip-app-screens` was deleted on 2026-12-19 (it held nothing extra).
 
 ## Rules
 Source of truth: the Rulebook, Narrator Guide and Role Compendium (64 roles) in Claude Docs.
@@ -55,6 +56,12 @@ Open rule questions, with the provisional defaults in the code:
 - Ghost killed at night: first letter comes at the next dawn, not the dawn his death is announced.
 - Puppeteer forces the Witch's poison onto the Witch herself: allowed.
 - Doppelganger's failed copy: crossed arms only, the target's card is not shown.
+- Asked the user 2026-12-19, not answered yet (the code allows all four): may the Witcher trap himself, the Doctor
+  examine himself, the P.I. check himself; may the Lonely Wolf kill other wolves (his card says "anyone")?
+- The user reported "wolves can kill each other"; not reproduced (the pack is never offered a wolf). Ask where.
+
+The night screen offers only the players the rules accept (`targetChoices` in `callForms.ts` asks
+`applyNightAction`), so a choice rule lives in one place: the engine. Fix rules there, with a test.
 
 ## Design
 Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change both together).
@@ -68,17 +75,16 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
 
 ## Next steps
 1. The 20+ scripted test games (every role at least once).
-2. Try the web app on a real iPhone (needs hosting, or the PC and phone on the same Wi-Fi).
+2. Done 2026-12-19: the web app works on the user's iPhone, offline too.
 3. Test Custom mode and special roles.
 4. Arabic: right-to-left layout, a font with Arabic letters, zero letter spacing.
 5. Get the user to confirm the draft narrator lines for Triple Face and Shadow Wolf.
 6. Log issue: the mayor election appears under "Night 1".
 7. Role card redesign; decide whether the start, deal and game-over screens also get the corner moon.
-8. Translations, hosting for the web app, Play Store account and material, Google closed test, release.
+8. Translations, Play Store account and material, Google closed test, release.
 
 ## Before release
 - Trademark check for "Blood Moon" (the user does this).
 - Choose the permanent app identifier before the first Android build (none is set in app.json yet).
-- Choose the web address: once people add the web app to their home screen, moving it means they lose saved games.
 - Replace the placeholder icons (Expo's grid in `assets/`, the drawn moon in `public/icons/`).
 - Confirm source and licence of all pictures. The repo has only the app icon, splash and favicon; the moon is drawn in code, and no villager, Seer or Cupid pictures are in the repo yet.

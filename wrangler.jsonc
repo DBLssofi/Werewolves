@@ -1,0 +1,14 @@
+// Cloudflare settings for the iPhone web app (https://blood-moon.bloodmoon-game.workers.dev).
+// Cloudflare is linked to GitHub: every push to `main` runs `npm run build:web` and then
+// `npx wrangler deploy`, which publishes the files in dist/ with these settings.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Must match the project's name in Cloudflare, or a second project is created.
+  "name": "blood-moon",
+  "compatibility_date": "2026-12-19",
+  "assets": {
+    "directory": "./dist",
+    // Any address that is not a file (like /setup/players) gets index.html: the app picks the screen.
+    "not_found_handling": "single-page-application"
+  }
+}
