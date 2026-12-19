@@ -155,8 +155,8 @@ export default function Night() {
   const leftOut = allForms.filter((f) => !forms.includes(f));
   const activeForm = form ?? (forms.length === 1 ? forms[0] ?? null : null);
   const done = submitted && !activeForm?.repeatable;
-  // The pack must choose a victim and a Cat must scratch a wolf: no skipping (Role Compendium).
-  const mustAct = forms.length > 0 && (call.callId === 'pack' || call.callId === 'cat');
+  // The pack must choose a victim, a Cat must scratch a wolf and a Guest must visit: no skipping (Role Compendium).
+  const mustAct = forms.length > 0 && (call.callId === 'pack' || call.callId === 'cat' || call.callId === 'guest');
   // The Witch heals the one player she was shown: one button, no list.
   const healSeat = forms.some((f) => f.id === 'heal') ? choices.get('heal')?.seats[0] : undefined;
   const formLabel = (f: CallForm) => (f.id === 'heal' && healSeat !== undefined ? t('forms.healName', { name: name(healSeat) }) : t(`forms.${f.id}`));

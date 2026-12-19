@@ -42,3 +42,6 @@ yarn-error.*
 
 # Cloudflare (wrangler) local files
 .wrangler/
+
+# Rule documents: kept on this PC only (the GitHub project is public)
+docs/

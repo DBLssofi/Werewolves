@@ -106,8 +106,9 @@ export function holdsWolfPower(p: Player, state: GameState, power: string): bool
   return p.roleId === 'shadow_wolf' && shadowPowers(p).includes(power);
 }
 
-function currentNight(state: GameState): number {
-  return state.phase.kind === 'night' ? state.phase.night : state.phase.kind === 'day' ? state.phase.day : 0;
+/** The night whose actions are still to come: tonight at night, the coming night by day (Day 3 → Night 4). */
+function nextActingNight(state: GameState): number {
+  return state.phase.kind === 'night' ? state.phase.night : state.phase.kind === 'day' ? state.phase.day + 1 : 0;
 }
 
 /**
@@ -130,10 +131,10 @@ export function hasKillingAbilityLeft(p: Player, state: GameState): boolean {
       if (flag(p, MEM.trapFired)) return false;
       const trapSet = typeof p.memory[MEM.trapSeat] === 'number';
       // An unset trap is lost after Night 3.
-      return trapSet || currentNight(state) <= 3;
+      return trapSet || nextActingNight(state) <= 3;
     }
     case 'triple_face': {
-      const poisonLeft = currentNight(state) <= 2 && !flag(p, MEM.poisonUsed);
+      const poisonLeft = nextActingNight(state) <= 2 && !flag(p, MEM.poisonUsed);
       return poisonLeft || !flag(p, MEM.shotUsed);
     }
     case 'thug':

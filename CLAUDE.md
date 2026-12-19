@@ -48,15 +48,22 @@ The old branches `m2-engine-setup`, `m3-prototype` and `m3-design-fixes` (on Git
 `wip-app-screens` was deleted on 2026-12-19 (it held nothing extra).
 
 ## Rules
-Source of truth: the Rulebook, Narrator Guide and Role Compendium (64 roles) in Claude Docs.
-There is no `docs/` folder in the repo: ask the user for an export when a rule is needed. Never invent a rule.
+Source of truth: `docs/rulebook.md`, `docs/narrator-guide.md` and `docs/role-compendium.md` (64 roles), exported from
+Claude Docs on 2026-12-19, plus `docs/app-spec.md`. They are on the user's PC only: `docs/` is in .gitignore because the
+GitHub project is public; never commit or push them. If the folder is missing, ask the user for the files.
+Read the role's sheet before changing a rule. If the documents don't settle it, ask the user. Never invent a rule.
 
 Open rule questions, with the provisional defaults in the code:
 - Doppelganger (copies on even nights: 2, 4, …) picks the Robber, Faceless Villager, Lady or Fool: nothing happens (`MIRROR_NEVER` in `nightPlan.ts`; the Priest can never be copied either, which is confirmed by the Narrator Guide).
 - Ghost killed at night: first letter comes at the next dawn, not the dawn his death is announced.
 - Doppelganger's failed copy: crossed arms only, the target's card is not shown.
+- Cat jailed or blocked on her scratch night: the scratch is lost (it only waits a night after a Priest night).
+  Asked the user 2026-12-19, together with the Doppelganger's failed copy.
+- A Bear whose abilities were removed for good (permanent Devil Wolf block) is announced as silent.
 - Confirmed by the user 2026-12-19: the Witcher may trap himself, the Doctor examine himself, the P.I. check himself,
   and the Lonely Wolf may kill other wolves.
+- The Dark Wolf may paralyse himself or a wolf (Compendium). The Lonely Wolf's hunt, a sword strike and the Avenger's
+  guess can't target the actor (not in the documents; self-targeting would be pointless).
 - Confirmed by the user 2026-12-19: the Devil Wolf cannot block himself; the Puppeteer may make the Seer check
   herself and the Witch poison herself.
 - Not a bug: the Troublemaker wakes last (step 38), so the Witch (step 25) is shown the victim before a swap moves the attack.

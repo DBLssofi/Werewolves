@@ -449,9 +449,13 @@ export function applyNightAction(state: GameState, record: NightRecord, action: 
 
     case 'littleGirlCaught': {
       // The narrator confirmed she was peeking: she replaces the pack's victim.
+      if (record.facts.prayed) return 'notTonight';
+      if (record.facts.wolvesSick) return 'blocked';
       const t = targetOf(action.target);
       if (typeof t === 'string') return t;
       if (t.roleId !== 'little_girl') return 'wrongRole';
+      // Jailed or blocked, she may not peek.
+      if (record.facts.jailed.includes(t.seat) || record.facts.devilBlocked.includes(t.seat)) return 'blocked';
       if (!record.pack) return ok(state, { ...record, pack: { target: action.target, infect: false } });
       return ok(state, { ...record, pack: { ...record.pack, target: action.target } });
     }
@@ -459,7 +463,6 @@ export function applyNightAction(state: GameState, record: NightRecord, action: 
     case 'paralyse': {
       const e = needPower('dark_wolf') ?? notRepeat(action.target);
       if (e) return e;
-      if (action.target === action.seat) return 'notSelf';
       const t = targetOf(action.target);
       if (typeof t === 'string') return t;
       return ok(remember(state, action.target), { ...record, paralysed: action.target });

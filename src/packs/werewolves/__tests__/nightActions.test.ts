@@ -39,11 +39,12 @@ describe('limits on choices', () => {
     expect(refusal(g, { kind: 'devilBlock', seat: 0, target: 2 })).toBe('ok');
   });
 
-  test('the Lonely Wolf, Dark Wolf, Sword holder and Avenger Wolf cannot choose themselves', () => {
+  test('the Lonely Wolf, Sword holder and Avenger Wolf cannot choose themselves; the Dark Wolf may (Compendium)', () => {
     const g = gameOf(['werewolf', 'lonely_wolf', 'dark_wolf', 'avenger_wolf', 'witch', 'villager', 'villager', 'villager']);
     expect(refusal(g, { kind: 'loneHunt', seat: 1, target: 1 })).toBe('notSelf');
     expect(refusal(g, { kind: 'loneHunt', seat: 1, target: 5 })).toBe('ok');
-    expect(refusal(g, { kind: 'paralyse', seat: 2, target: 2 })).toBe('notSelf');
+    expect(refusal(g, { kind: 'paralyse', seat: 2, target: 2 })).toBe('ok');
+    expect(refusal(g, { kind: 'paralyse', seat: 2, target: 0 })).toBe('ok');
     expect(refusal(g, { kind: 'paralyse', seat: 2, target: 5 })).toBe('ok');
     const armed = withPlayer(g, 5, { memory: { swords: 1 } });
     expect(refusal(armed, { kind: 'swordStrike', seat: 5, target: 5 })).toBe('notSelf');

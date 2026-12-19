@@ -121,7 +121,7 @@ export function resolveDawn(state: GameState, record: NightRecord): DawnResult {
         s = patchPlayer(s, seat, { infected: true, team: t.team === 'lovers' ? 'lovers' : 'werewolf' });
         s = patchMemory(s, seat, { infectedNight: night });
         if (t.roleId === 'wise') s = patchMemory(s, seat, { wisePassiveLost: true });
-        if (t.roleId === 'diseased') s = { ...s, packState: { ...s.packState, [PACK.wolvesSickNight]: night + 1 } };
+        if (t.roleId === 'diseased' && !t.abilitiesRemoved) s = { ...s, packState: { ...s.packState, [PACK.wolvesSickNight]: night + 1 } };
         s = recheckLovers(s, seat);
       }
       return;
@@ -169,6 +169,8 @@ export function resolveDawn(state: GameState, record: NightRecord): DawnResult {
   // ── R5: triggers from landed pack attacks ──
   for (const seat of packLandedOn) {
     const t = s.players[seat] as Player;
+    // Passive triggers; a permanent Devil Wolf block removed them.
+    if (t.abilitiesRemoved) continue;
     if (t.roleId === 'diseased') s = { ...s, packState: { ...s.packState, [PACK.wolvesSickNight]: night + 1 } };
     if (t.roleId === 'wise' && !flag(t, 'wisePassiveLost')) s = { ...s, packState: { ...s.packState, [PACK.wolfPowersLost]: true } };
   }
@@ -187,10 +189,13 @@ export function resolveDawn(state: GameState, record: NightRecord): DawnResult {
       s = patchMemory(s, av.seat, { [MEM.revengeNight]: night + 1, [MEM.revengeOn]: on.join(',') });
     }
   }
-  // A Priest night skips the Avenger: his guesses wait a night.
+  // A Priest night skips the Avenger and the Cat: the guesses and the scratch wait a night.
   if (prayed) {
     for (const av of s.players.filter((p) => num(p, MEM.revengeNight) === night)) {
       s = patchMemory(s, av.seat, { [MEM.revengeNight]: night + 1 });
+    }
+    for (const cat of s.players.filter((p) => num(p, MEM.scratchNight) === night && flag(p, MEM.scratchPending))) {
+      s = patchMemory(s, cat.seat, { [MEM.scratchNight]: night + 1 });
     }
   }
 
@@ -225,7 +230,8 @@ export function resolveDawn(state: GameState, record: NightRecord): DawnResult {
   if (bear) {
     if (bear.alive) {
       const { left, right } = neighbours(s, bear.seat);
-      const growls = [left, right].some((seat) => {
+      // A Bear whose abilities were removed for good stays silent.
+      const growls = !bear.abilitiesRemoved && [left, right].some((seat) => {
         if (seat === null) return false;
         const p = s.players[seat] as Player;
         return p.turned || p.infected || getRole(p.roleId).seenAs.wolfCheck === 'wolf';

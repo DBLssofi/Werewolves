@@ -398,10 +398,11 @@ function apply(s: Session, c: Command): Session | SessionError {
 
 const PACK_VICTIM: CallForm = { id: 'packVictim', input: 'one' };
 const CAT_SCRATCH: CallForm = { id: 'catScratch', input: 'one' };
+const GUEST_VISIT: CallForm = { id: 'guestVisit', input: 'one' };
 
 /**
  * Calls that may not be skipped (Role Compendium): the pack must choose a victim when it can kill,
- * and a Cat on her scratch night must choose a wolf. Returns the unanswered ones.
+ * a Cat on her scratch night must choose a wolf, and a woken Guest must visit. Returns the unanswered ones.
  */
 export function unansweredMustCalls(s: Session): NightCall[] {
   if (!s.night) return [];
@@ -415,6 +416,9 @@ export function unansweredMustCalls(s: Session): NightCall[] {
     }
     if (call.callId === 'cat') {
       return call.acting.some((seat) => !record.catScratch.some((c) => c.cat === seat) && canChoose(CAT_SCRATCH, seat));
+    }
+    if (call.callId === 'guest') {
+      return call.acting.some((seat) => !record.guest.some((g) => g.guest === seat) && canChoose(GUEST_VISIT, seat));
     }
     return false;
   });

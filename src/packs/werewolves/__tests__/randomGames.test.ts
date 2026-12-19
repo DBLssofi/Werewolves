@@ -157,7 +157,7 @@ function play(seed: number, findings: Finding[]): { over: boolean; days: number 
         const spec = callSpec(item.callId, { state: s.state, night, step: item.step, seat: item.seat });
         const forms = item.restriction === 'noKill' ? [] : spec.forms;
         // Must-act calls always choose; others act 80% of the time, sometimes with two forms (Witch).
-        const must = item.callId === 'pack' || item.callId === 'cat';
+        const must = item.callId === 'pack' || item.callId === 'cat' || item.callId === 'guest';
         for (const form of forms) {
           if (!must && rng() < 0.3) continue;
           if (form.input === 'none') {
