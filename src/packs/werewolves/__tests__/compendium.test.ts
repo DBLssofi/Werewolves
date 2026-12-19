@@ -94,3 +94,16 @@ describe('killing abilities end with their window', () => {
     expect(hasKillingAbilityLeft(day(g, 2).players[2]!, day(g, 2))).toBe(false);
   });
 });
+
+describe('Cat (confirmed by the user 2026-12-19)', () => {
+  test('jail and blocks cannot stop her scratch: she is a special case', () => {
+    const g = gameOf(['werewolf', 'werewolf', 'cat', 'warden', 'villager', 'villager', 'villager', 'villager']);
+    const n1 = playNight(g, 1, [{ kind: 'packVictim', target: 2, infect: false }]);
+    const night2 = { ...n1.state, phase: { kind: 'night' as const, night: 2 } };
+    for (const facts of [{ jailed: [2] }, { devilBlocked: [2] }]) {
+      const calls = planNight(night2, 2, { ...NO_FACTS, ...facts });
+      expect(calls.find((c) => c.callId === 'cat')?.acting).toEqual([2]);
+      expect(refusal(night2, { kind: 'catScratch', seat: 2, target: 0 }, 2, startNightRecord(2, { ...NO_FACTS, ...facts }))).toBe('ok');
+    }
+  });
+});

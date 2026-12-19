@@ -264,7 +264,8 @@ export function planNight(state: GameState, night: number, facts: NightFacts): N
           if (anonymous) aloud = true;
           continue;
         }
-        const blocked = isBlocked(p.seat, step, facts) || sick || (facts.wolvesSick && p.infected);
+        // The Cat's scratch can't be stopped by jail or a block (confirmed by the user).
+        const blocked = (callId !== 'cat' && isBlocked(p.seat, step, facts)) || sick || (facts.wolvesSick && p.infected);
         if (blocked || usedUp(state, p, callId, night, step)) crossed.push(p.seat);
         else acting.push(p.seat);
       }

@@ -56,9 +56,10 @@ Read the role's sheet before changing a rule. If the documents don't settle it, 
 Open rule questions, with the provisional defaults in the code:
 - Doppelganger (copies on even nights: 2, 4, …) picks the Robber, Faceless Villager, Lady or Fool: nothing happens (`MIRROR_NEVER` in `nightPlan.ts`; the Priest can never be copied either, which is confirmed by the Narrator Guide).
 - Ghost killed at night: first letter comes at the next dawn, not the dawn his death is announced.
-- Doppelganger's failed copy: crossed arms only, the target's card is not shown.
-- Cat jailed or blocked on her scratch night: the scratch is lost (it only waits a night after a Priest night).
-  Asked the user 2026-12-19, together with the Doppelganger's failed copy.
+- Confirmed by the user 2026-12-19: the Doppelganger's failed copy shows crossed arms only, not the target's card.
+- Confirmed by the user 2026-12-19: jail and Devil Wolf blocks can't stop the Cat's scratch ("a special case").
+  Read as: she still scratches; the jail still protects her. Ask before also stopping the Warden or Devil Wolf from
+  choosing her, or exempting her from a permanent block.
 - A Bear whose abilities were removed for good (permanent Devil Wolf block) is announced as silent.
 - Confirmed by the user 2026-12-19: the Witcher may trap himself, the Doctor examine himself, the P.I. check himself,
   and the Lonely Wolf may kill other wolves.

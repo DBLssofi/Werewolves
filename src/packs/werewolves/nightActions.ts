@@ -262,7 +262,9 @@ export function applyNightAction(state: GameState, record: NightRecord, action: 
     const devilBlocked = record.facts.devilBlocked.includes(actor.seat);
     const jailed = record.facts.jailed.includes(actor.seat);
     if (action.kind === 'jail' && devilBlocked) return 'blocked';
-    if (action.kind !== 'pray' && action.kind !== 'devilBlock' && action.kind !== 'jail' && (devilBlocked || jailed)) {
+    // The Cat's scratch can't be stopped by jail or a block (confirmed by the user).
+    const unblockable = action.kind === 'pray' || action.kind === 'devilBlock' || action.kind === 'jail' || action.kind === 'catScratch';
+    if (!unblockable && (devilBlocked || jailed)) {
       return 'blocked';
     }
     // The night after eating the Diseased, the wolves (and infected players) can do nothing.
