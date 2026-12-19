@@ -8,10 +8,17 @@
  * - "caps" became "label": sentence case, no wide letter spacing (easier to read, and Arabic letters
  *   must stay joined).
  * - New dusk400 for the secondary-button outline; disabled primary buttons use blood900.
+ *
+ * Ink-print pass (2026-12-20, chosen by the user, not yet copied to Figma): buttons look like the
+ * printed engraving art. Blood-red or near-black face, black ink border with a "ledge" under it,
+ * a thin gold line inside, and Cinzel labels (button labels are short, so Cinzel stays readable).
+ * Long text the narrator reads aloud stays Inter.
  */
 import type { TextStyle } from 'react-native';
 
 const primitives = {
+  /** Ink lines of the printed art: button borders and ledges. */
+  ink1000: '#12030A',
   ink950: '#12121A',
   ink900: '#161616',
   ink850: '#222233',
@@ -53,10 +60,16 @@ export const color = {
   borderStrong: primitives.dusk400,
   /** Primary button that cannot be pressed yet (label stays readable: textMuted on it is 5.4:1). */
   accentDisabled: primitives.blood900,
+  /** Ink-print buttons: face, pressed face, ink border, inner gold line, secondary outline. */
+  buttonFace: primitives.blood700,
+  buttonFacePressed: primitives.blood800,
+  buttonInk: primitives.ink1000,
+  buttonGoldLine: primitives.sand500,
+  buttonOutline: primitives.sand500,
 };
 
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, x2: 32 };
-export const radius = { sm: 10, md: 16, full: 999 };
+export const radius = { xs: 4, sm: 10, md: 16, full: 999 };
 
 /** Font family names as loaded in app/_layout.tsx. */
 export const font = {
@@ -80,8 +93,8 @@ export const text: Record<
   label: { fontFamily: font.bodyMedium, fontSize: 15, lineHeight: 22 },
   body: { fontFamily: font.body, fontSize: 16, lineHeight: 24 },
   small: { fontFamily: font.body, fontSize: 14, lineHeight: 20 },
-  buttonLarge: { fontFamily: font.bodyBold, fontSize: 20 },
-  buttonMedium: { fontFamily: font.bodyBold, fontSize: 16 },
+  buttonLarge: { fontFamily: font.display, fontSize: 19, letterSpacing: ls(5, 19) },
+  buttonMedium: { fontFamily: font.display, fontSize: 16, letterSpacing: ls(5, 16) },
 };
 
 /** Minimum touch target (one-handed use in the dark). */

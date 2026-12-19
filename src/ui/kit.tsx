@@ -6,8 +6,8 @@ import React, { useId, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
-import { color, radius, space, text, touch } from './theme';
+import Svg, { Circle, Defs, Pattern, RadialGradient, Rect, Stop } from 'react-native-svg';
+import { color, font, radius, space, text, touch } from './theme';
 
 // ─── text ──────────────────────────────────────────────────
 
@@ -125,6 +125,7 @@ export function Button(props: {
   style?: StyleProp<ViewStyle>;
 }) {
   const { label, onPress, kind = 'primary', disabled, size = 'large', style } = props;
+  const primary = kind === 'primary';
   return (
     <Pressable
       accessibilityRole="button"
@@ -134,22 +135,46 @@ export function Button(props: {
       style={({ pressed }) => [
         styles.button,
         size === 'medium' && styles.buttonMedium,
-        // Primary: solid red; when it can't be pressed yet it dims to a dark red, so it never looks like a secondary button.
-        // Secondary: outlined, no fill, so it reads as "another option" rather than "not available".
-        kind === 'primary'
-          ? { backgroundColor: disabled ? color.accentDisabled : pressed ? color.accentPressed : color.accent }
+        // Ink print: a black ink border with a thicker "ledge" below, like a stamped block of the printed art.
+        // Pressing sinks it onto the ledge. Primary: blood red, dark red when it can't be pressed yet (never
+        // mistaken for a secondary). Secondary: near-black with a gold outline: "another option", not "not available".
+        primary
+          ? {
+              backgroundColor: disabled ? color.accentDisabled : pressed ? color.buttonFacePressed : color.buttonFace,
+              borderColor: color.buttonInk,
+              borderWidth: 2,
+            }
           : {
-              backgroundColor: pressed ? color.bgSecondaryPressed : 'transparent',
+              backgroundColor: pressed ? color.bgSecondaryPressed : color.bgSecondary,
+              borderColor: disabled ? color.border : color.buttonOutline,
               borderWidth: 1.5,
-              borderColor: disabled ? color.border : color.borderStrong,
             },
+        { borderBottomWidth: pressed || disabled ? 2 : 5, borderBottomColor: color.buttonInk },
+        pressed && { transform: [{ translateY: 3 }] },
         style,
       ]}
     >
-      <Txt variant={size === 'large' ? 'buttonLarge' : 'buttonMedium'} tone={disabled ? 'muted' : 'primary'} center>
+      {primary && !disabled && <View pointerEvents="none" style={styles.goldLine} />}
+      {primary && !disabled && <Halftone />}
+      <Txt variant={size === 'large' ? 'buttonLarge' : 'buttonMedium'} tone={disabled ? 'muted' : 'gold'} center>
         {label}
       </Txt>
     </Pressable>
+  );
+}
+
+/** The fine printed dots on primary buttons (same texture as the artwork's shadows). */
+function Halftone() {
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
+  return (
+    <Svg width="100%" height="100%" style={StyleSheet.absoluteFill} pointerEvents="none">
+      <Defs>
+        <Pattern id={`dots${uid}`} width={3.2} height={3.2} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <Circle cx={1.6} cy={1.6} r={0.95} fill={color.accentDarkest} opacity={0.55} />
+        </Pattern>
+      </Defs>
+      <Rect width="100%" height="100%" fill={`url(#dots${uid})`} />
+    </Svg>
   );
 }
 
@@ -196,10 +221,18 @@ function StepButton(props: { glyph: string; label: string; onPress: () => void; 
       hitSlop={6}
       style={({ pressed }) => [
         styles.step,
-        { width: size, height: size, backgroundColor: props.disabled ? color.dead : pressed ? color.accentPressed : color.accent },
+        {
+          width: size,
+          height: size,
+          backgroundColor: props.disabled ? color.dead : pressed ? color.buttonFacePressed : color.buttonFace,
+          borderWidth: 2,
+          borderColor: color.buttonInk,
+          borderBottomWidth: pressed || props.disabled ? 2 : 4,
+        },
+        pressed && { transform: [{ translateY: 2 }] },
       ]}
     >
-      <Txt variant="buttonLarge">{props.glyph}</Txt>
+      <Txt style={styles.stepGlyph}>{props.glyph}</Txt>
     </Pressable>
   );
 }
@@ -303,17 +336,20 @@ export const styles = StyleSheet.create({
     minHeight: 52,
     paddingHorizontal: space.x2,
     paddingVertical: space.md,
-    borderRadius: radius.sm,
+    borderRadius: radius.xs,
     alignItems: 'center',
     justifyContent: 'center',
+    overflow: 'hidden',
   },
+  goldLine: { position: 'absolute', top: 2, bottom: 2, start: 2, end: 2, borderRadius: 2, borderWidth: 1, borderColor: color.buttonGoldLine, opacity: 0.45 },
+  stepGlyph: { fontFamily: font.bodyBold, fontSize: 20, color: color.textGold },
   buttonMedium: { minWidth: 120, minHeight: touch, paddingHorizontal: space.xl, paddingVertical: space.sm },
   option: { flexDirection: 'row', alignItems: 'center', gap: space.lg, minHeight: touch, paddingVertical: space.sm },
   mark: { width: 30, height: 30, borderRadius: radius.full, backgroundColor: color.bgSurface, alignItems: 'center', justifyContent: 'center' },
   dot: { width: 14, height: 14, borderRadius: radius.full, backgroundColor: color.accent },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
   valueBox: { borderRadius: radius.sm, backgroundColor: color.bgSurface, alignItems: 'center', justifyContent: 'center' },
-  step: { borderRadius: radius.sm, alignItems: 'center', justifyContent: 'center' },
+  step: { borderRadius: radius.xs, alignItems: 'center', justifyContent: 'center' },
   seat: {
     flexDirection: 'row',
     alignItems: 'center',

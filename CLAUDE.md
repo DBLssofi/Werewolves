@@ -81,8 +81,14 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
 - Dark night background #12121A, red buttons #CB3530, disabled primary buttons #4A111A.
 - Palette in the code: #4A111A #711A1F #931515 #CB3530 #222233 #474B6B #6E7299 #B89B6D #E6D3A3, greys #161616 #2A2A2A #303030 #555555 #9A9AA8, text #FFFFFF.
   The roadmap also lists #F8F3E6; it is not used in the code (main text is white). Ask before adding it.
-- Faint text #9A9AA8. Secondary button outline #6E7299.
-- Cinzel only for titles, role names and the card mark. Inter for everything read aloud or tapped.
+- Faint text #9A9AA8. Secondary button outline #B89B6D (was #6E7299 before 2026-12-20). Ink #12030A (button borders).
+- Cinzel for titles, role names, the card mark and button labels (decided 2026-12-20: labels are short, so
+  Cinzel stays readable). Inter for everything read aloud and for options, names and announcements.
+- Buttons in the "ink print" style (2026-12-20): blood-red #931515 or near-black face, ink border #12030A with
+  a thicker ledge underneath, thin gold inner line, halftone dots on primary, gold #B89B6D outline on secondary,
+  radius 4, labels in sand #E6D3A3. Not yet copied to the Figma file.
+- Art style (2026-12-20): all artwork looks like a printed comic engraving: ink outlines, flat shades,
+  halftone dots, wine-red / tan / cream palette, like the user's medieval presentation template.
 - Sentence-case labels, full-width bottom buttons.
 - The moon is drawn in code (`Moon` in `src/ui/kit.tsx`), a placeholder for final artwork. `Screen` shows a corner moon by default; the start, deal and game-over screens turn it off.
 
