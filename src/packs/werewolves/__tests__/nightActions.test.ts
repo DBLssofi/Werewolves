@@ -33,6 +33,12 @@ describe('limits on choices', () => {
     expect(refusal(gameOf(CORE), { kind: 'seerCheck', seat: 2, target: 2 })).toBe('notSelf');
   });
 
+  test('the Devil Wolf cannot block himself (confirmed by the user), even when the power is copied', () => {
+    const g = gameOf(['devil_wolf', 'werewolf', 'seer', 'witch', 'villager', 'villager', 'villager', 'villager']);
+    expect(refusal(g, { kind: 'devilBlock', seat: 0, target: 0 })).toBe('notSelf');
+    expect(refusal(g, { kind: 'devilBlock', seat: 0, target: 2 })).toBe('ok');
+  });
+
   test('the Lonely Wolf, Dark Wolf, Sword holder and Avenger Wolf cannot choose themselves', () => {
     const g = gameOf(['werewolf', 'lonely_wolf', 'dark_wolf', 'avenger_wolf', 'witch', 'villager', 'villager', 'villager']);
     expect(refusal(g, { kind: 'loneHunt', seat: 1, target: 1 })).toBe('notSelf');

@@ -54,12 +54,11 @@ There is no `docs/` folder in the repo: ask the user for an export when a rule i
 Open rule questions, with the provisional defaults in the code:
 - Doppelganger (copies on even nights: 2, 4, …) picks the Robber, Faceless Villager, Lady or Fool: nothing happens (`MIRROR_NEVER` in `nightPlan.ts`; the Priest can never be copied either, which is confirmed by the Narrator Guide).
 - Ghost killed at night: first letter comes at the next dawn, not the dawn his death is announced.
-- Puppeteer forces the Witch's poison onto the Witch herself: allowed.
 - Doppelganger's failed copy: crossed arms only, the target's card is not shown.
 - Confirmed by the user 2026-12-19: the Witcher may trap himself, the Doctor examine himself, the P.I. check himself,
   and the Lonely Wolf may kill other wolves.
-- Asked the user 2026-12-19, not answered yet (the code allows both): may the Devil Wolf block himself, and may the
-  Puppeteer aim the Seer's check or the Witch's poison at herself?
+- Confirmed by the user 2026-12-19: the Devil Wolf cannot block himself; the Puppeteer may make the Seer check
+  herself and the Witch poison herself.
 - Not a bug: the Troublemaker wakes last (step 38), so the Witch (step 25) is shown the victim before a swap moves the attack.
 
 `randomGames.test.ts` plays random whole games through `dispatch` the way the screens do and fails on contradictions

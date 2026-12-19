@@ -305,6 +305,7 @@ export function applyNightAction(state: GameState, record: NightRecord, action: 
       const permanent = state.settings.devilWolf === 'permanent';
       const e = needPower('devil_wolf') ?? (permanent ? null : notRepeat(action.target));
       if (e) return e;
+      if (action.target === action.seat) return 'notSelf';
       if (permanent && night > 3) return 'notTonight';
       if (permanent && flag(actor as Player, MEM.used)) return 'used';
       const t = targetOf(action.target);
@@ -518,9 +519,10 @@ export function applyNightAction(state: GameState, record: NightRecord, action: 
       const p = actor as Player;
       const allowed = isSeer(p) || acting === 'seer' || (acting === 'triple_face' && night === 1);
       if (!allowed) return 'wrongRole';
-      if (action.target === p.seat) return 'notSelf';
-      // The Puppeteer chose tonight's check for the Seer.
-      if (record.puppet?.mode === 'sight' && isSeer(p) && record.puppet.target !== action.target) return 'controlled';
+      // The Puppeteer chose tonight's check for the Seer: it may be the Seer herself.
+      const forced = record.puppet?.mode === 'sight' && isSeer(p) ? record.puppet.target : null;
+      if (forced !== null && forced !== action.target) return 'controlled';
+      if (action.target === p.seat && forced !== p.seat) return 'notSelf';
       const t = targetOf(action.target);
       if (typeof t === 'string') return t;
       return ok(state, record, { answer: seerSees(t, state) === 'wolf' ? 'thumbDown' : 'thumbUp' });

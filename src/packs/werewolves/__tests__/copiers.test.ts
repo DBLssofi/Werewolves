@@ -1,3 +1,4 @@
+import { targetChoices } from '../callForms';
 import { NO_FACTS, type NightCall } from '@/engine/night';
 import type { GameState } from '@/engine/state';
 import { execute, startDay } from '../day';
@@ -275,6 +276,19 @@ describe('Puppeteer', () => {
       { kind: 'packVictim', target: 6, infect: false },
     ]);
     expect(applyNightAction(n.state, n.record, { kind: 'heal', seat: 3, target: 6 })).toBe('onePotionPerNight');
+  });
+
+  test('may turn the Seer and the Witch on themselves (confirmed by the user)', () => {
+    const n = act({ ...g, phase: { kind: 'night', night: 1 } }, startNightRecord(1, NO_FACTS), [
+      { kind: 'puppet', seat: 4, mode: 'sight', target: 2 },
+    ]);
+    expect(applyNightAction(n.state, n.record, { kind: 'seerCheck', seat: 2, target: 2 })).toMatchObject({ answer: 'thumbUp' });
+    expect(targetChoices(n.state, n.record, { id: 'seerCheck', input: 'one' }, 2).seats).toEqual([2]);
+    const r = playNight(g, 1, [
+      { kind: 'puppet', seat: 4, mode: 'poison', target: 3 },
+      { kind: 'packVictim', target: 6, infect: false },
+    ]);
+    expect(deadSeats(r)).toEqual([3, 6]);
   });
 
   test('fails, not spent, if the role is dead, blocked, out of poison or not acting tonight', () => {
