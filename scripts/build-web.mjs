@@ -46,12 +46,29 @@ const hash = createHash('sha256');
 for (const f of files) hash.update(f).update(readFileSync(join(DIST, f)));
 const version = hash.digest('hex').slice(0, 12);
 
+// The page is kept as "/", not "/index.html": hosts such as Cloudflare redirect /index.html to /,
+// and browsers refuse to show a stored page that came through a redirect.
+const precache = files.map((f) => (f === '/index.html' ? '/' : f));
+
 const sw = `// Written by scripts/build-web.mjs — do not edit.
 const CACHE = 'blood-moon-${version}';
-const FILES = ${JSON.stringify(files, null, 2)};
+const FILES = ${JSON.stringify(precache, null, 2)};
+
+/** Fetch a file and store it. A redirected answer is stored as a plain copy, which browsers accept. */
+async function keep(cache, url) {
+  const res = await fetch(url, { cache: 'reload' });
+  if (!res.ok) throw new Error('Could not keep ' + url + ' (' + res.status + ')');
+  const clean = res.redirected ? new Response(await res.blob(), { status: res.status, statusText: res.statusText, headers: res.headers }) : res;
+  await cache.put(url, clean);
+}
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  event.waitUntil(
+    caches
+      .open(CACHE)
+      .then((c) => Promise.all(FILES.map((url) => keep(c, url))))
+      .then(() => self.skipWaiting()),
+  );
 });
 
 self.addEventListener('activate', (event) => {
@@ -66,9 +83,9 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
-  // Every page of the app is the same index.html (the app picks the screen).
+  // Every page of the app is the same index.html, kept as "/" (the app picks the screen).
   if (req.mode === 'navigate') {
-    event.respondWith(caches.match('/index.html').then((r) => r || fetch(req)));
+    event.respondWith(caches.match('/').then((r) => r || fetch(req)));
     return;
   }
   event.respondWith(

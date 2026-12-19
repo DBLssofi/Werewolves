@@ -26,7 +26,7 @@ Check package.json for the actual versions.
 - `npm run build:web` builds the installable web app into `dist/` (`scripts/build-web.mjs`: Expo export,
   then writes the offline service worker `dist/sw.js` with the list of files to keep).
 - Web app files: `public/index.html` (page template: home-screen and full-screen settings),
-  `public/manifest.webmanifest`, `public/icons/` (made by `node scripts/make-icons.mjs`).
+  `public/manifest.json`, `public/icons/` (made by `node scripts/make-icons.mjs`).
 - Starting the Expo dev server may rewrite `tsconfig.json` (drops the `.expo/types` and `expo-env.d.ts` lines).
   Don't commit that change unless the user agrees.
 

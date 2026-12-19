@@ -27,6 +27,12 @@ const TYPES = {
 
 createServer((req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  // Like Cloudflare: /index.html is redirected to /.
+  if (path === '/index.html') {
+    res.writeHead(307, { Location: '/' });
+    res.end();
+    return;
+  }
   let file = normalize(join(DIST, path));
   if (!file.startsWith(DIST) || !existsSync(file) || statSync(file).isDirectory()) file = join(DIST, 'index.html');
   res.writeHead(200, { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-cache' });
