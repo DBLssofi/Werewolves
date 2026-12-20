@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { View } from 'react-native';
 import { balanceTotals, suggestedWolves, validateSetup, type SetupProblem } from '@/engine/setup';
+import { deckWarnings } from '@/packs/werewolves/deckCheck';
 import { ROLE_GROUPS, ROLES } from '@/packs/werewolves/roles';
 import { useGame } from '@/state/GameStore';
 import { BalanceScale } from '@/ui/BalanceScale';
@@ -21,6 +22,7 @@ export default function Roles() {
     updateDraft({ roles: n > 0 ? [...rest, { roleId: id, count: n }] : rest });
   };
   const problems = validateSetup(draft.players, draft.roles, lookup);
+  const warnings = editable ? deckWarnings(draft.roles) : [];
   const cards = draft.roles.reduce((s, r) => s + r.count, 0);
   const { balance } = balanceTotals(draft.roles, lookup);
   const problemText = (p: SetupProblem) => {
@@ -76,6 +78,18 @@ export default function Roles() {
           {problems.map((p, i) => (
             <Txt key={i} variant="small">
               • {problemText(p)}
+            </Txt>
+          ))}
+        </Panel>
+      )}
+      {warnings.length > 0 && (
+        <Panel style={{ borderColor: color.textGold }}>
+          <Txt variant="label" tone="gold">
+            {t('custom.warnings')}
+          </Txt>
+          {warnings.map((w) => (
+            <Txt key={w} variant="small">
+              • {t(`custom.warning.${w}`)}
             </Txt>
           ))}
         </Panel>

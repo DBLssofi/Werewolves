@@ -330,6 +330,11 @@
    "tooFewCopies": "{{role}} needs at least {{min}} copies.",
    "missingPartner": "{{role}} needs {{partner}} in the game."
   },
+  "warnings": "Good to know",
+  "warning": {
+   "noWolves": "There are no wolves in this deck, so the village wins at the first dawn.",
+   "onlyWolves": "There are only wolves in this deck, so the wolves win at the first dawn."
+  },
   "scaleWolves": "Wolves",
   "scaleVillage": "Village",
   "copies": "× {{n}}"
