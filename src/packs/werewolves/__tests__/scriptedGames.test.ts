@@ -262,8 +262,8 @@ describe('scripted games', () => {
     expect(called(n1, 'doppelganger')!.crossed).toEqual([2]);
     expect(n1.results['faceless_villager']![0]!.shownRole).toBe('werewolf');
     expect(n1.results['robber']![0]).toMatchObject({ shownRole: 'salvator', tapped: 6 });
-    // The theft counts from the next night (a gained role works from the next night): tonight the victim still protects.
-    expect(called(n1, 'salvator')!.acting).toEqual([6]);
+    // The robbed player loses the power at once (user, 2026-12-20); the Robber uses it from the next night.
+    expect(called(n1, 'salvator')).toBeUndefined();
     expect(n1.deaths).toEqual([7]);
     expect([g.role(3), g.role(4), g.role(6)]).toEqual(['werewolf', 'salvator', 'villager']);
     g.day().vote({}, 1).endDay();

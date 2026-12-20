@@ -76,14 +76,19 @@ export class Table {
     const left = new Map(Object.entries(plan).map(([k, v]) => [k, [...v]]));
     const night = this.s.night!.night;
     const seen = new Map<string, CallSeen>();
+    const reachedIds = new Set<string>();
     const results: Record<string, ActionResult[]> = {};
     for (let guard = 0; guard < 300; guard++) {
       const todo: { key: string; callId: string; seat: number | undefined; acting: boolean; restriction?: string }[] = [];
-      for (const call of currentCalls(this.s)) {
+      const now = currentCalls(this.s);
+      // A call that is gone before the narrator reaches it (its holder was robbed, blocked for good...) never woke anyone.
+      for (const [id] of seen) if (!reachedIds.has(id) && !now.some((c) => `${c.step}:${c.callId}` === id)) seen.delete(id);
+      for (const call of now) {
         // Who the call wakes, as it stands when the narrator reaches it (earlier calls tonight can block or move roles).
         const id = `${call.step}:${call.callId}`;
         const reached = [callKey(call), ...[...call.acting, ...call.crossed].map((x) => callKey(call, x))].some((k) => this.s.nightDone.includes(k));
-        if (!reached) seen.set(id, { callId: call.callId, acting: [...call.acting], crossed: [...call.crossed], restriction: call.restriction });
+        if (reached) reachedIds.add(id);
+        else seen.set(id, { callId: call.callId, acting: [...call.acting], crossed: [...call.crossed], restriction: call.restriction });
         if (call.aloudOnly) todo.push({ key: callKey(call), callId: call.callId, seat: undefined, acting: false });
         else if (call.callId === 'pack')
           todo.push({ key: callKey(call), callId: 'pack', seat: call.acting[0], acting: call.acting.length > 0, restriction: call.restriction });

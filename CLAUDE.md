@@ -70,7 +70,7 @@ Open rule questions, with the provisional defaults in the code:
   guess can't target the actor (not in the documents; self-targeting would be pointless).
 - Confirmed by the user 2026-12-19: the Devil Wolf cannot block himself; the Puppeteer may make the Seer check
   herself and the Witch poison herself.
-- Robber: the theft counts from the next night for both players, so the robbed player still acts on the night of the theft (rule "a gained role works from the next night"; the documents don't say this for the victim). Ask the user.
+- Confirmed by the user 2026-12-20: the robbed player loses the power at once (not called that night); the Robber uses it from the next night.
 - Not a bug: the Troublemaker wakes last (step 38), so the Witch (step 25) is shown the victim before a swap moves the attack.
 
 `randomGames.test.ts` plays random whole games through `dispatch` the way the screens do and fails on contradictions
@@ -151,7 +151,7 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
 2. Done 2026-12-19: the web app works on the user's iPhone, offline too.
 3. Test Custom mode and special roles.
 4. Arabic: right-to-left layout, a font with Arabic letters, zero letter spacing.
-5. Get the user to confirm the draft narrator lines for Triple Face and Shadow Wolf.
+5. Done 2026-12-20: the user confirmed the narrator lines for Triple Face and Shadow Wolf.
 6. Done 2026-12-20: the first mayor election is logged "Before the first night" (log time night 0), not under Night 1.
 7. Done 2026-12-20: role card redesign and pictures for the 8 classic roles and 7 wolves. Still to do: the Lonely Wolf, then the other 48 roles
    (same process, in batches for the user to review); decide whether the start, deal and game-over screens also get the corner moon.
