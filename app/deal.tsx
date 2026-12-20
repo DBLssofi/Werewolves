@@ -145,7 +145,7 @@ function RevealedRole({ roleId }: { roleId: string }) {
   const { t, role } = useNames();
   return (
     <View style={{ alignItems: 'center', gap: space.lg }}>
-      <RoleCard face="revealed" size="large" roleName={role(roleId).toUpperCase()} team={roleId ? getRole(roleId).team : undefined} />
+      <RoleCard face="revealed" size="large" roleId={roleId} roleName={role(roleId).toUpperCase()} team={roleId ? getRole(roleId).team : undefined} />
       <Txt variant="small" tone="gold" center style={{ fontStyle: 'italic' }}>
         “{t(`roles.${roleId}.quote`)}”
       </Txt>

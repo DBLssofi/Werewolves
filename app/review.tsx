@@ -23,7 +23,7 @@ export default function Review() {
         </Txt>
         <HoldToReveal hint={t('deal.hold')}>
           <View style={{ alignItems: 'center', gap: space.lg }}>
-            <RoleCard face="revealed" size="large" roleName={role(e?.roleId ?? '').toUpperCase()} team={e?.roleId ? getRole(e.roleId).team : undefined} />
+            <RoleCard face="revealed" size="large" roleId={e?.roleId} roleName={role(e?.roleId ?? '').toUpperCase()} team={e?.roleId ? getRole(e.roleId).team : undefined} />
             <Txt center>{t(`roles.${e?.roleId}.text`)}</Txt>
           </View>
         </HoldToReveal>

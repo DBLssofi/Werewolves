@@ -3,7 +3,8 @@
  * Back: wine red with printed dots, a double gold frame, the blood moon and the card mark. All backs are identical.
  * Face: an old printed playing card: parchment, brown ink frames, a round seal, and the role's name on a band
  * coloured by the card's team, with the team written underneath.
- * The seal shows the name's first letter for now: each role gets its own inked picture there later.
+ * The seal shows the role's inked portrait in its own frame (`rolePictures`), part of it breaking out of the frame;
+ * roles without a picture yet show the name's first letter in a plain seal.
  * Everything is drawn on a 210-wide grid and scaled, so both sizes look the same.
  */
 import { useEffect, useId, useState } from 'react';
@@ -12,6 +13,7 @@ import { Image, Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-
 import Svg, { Circle, Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
 import type { Team } from '@/engine/types';
 import { Halftone } from './Halftone';
+import { PICTURE_TO_FRAME, rolePictures } from './rolePictures';
 import { color, font } from './theme';
 
 const moonImage = require('../../assets/images/moon.png');
@@ -24,6 +26,8 @@ const backDots = '#1A0306';
 
 export function RoleCard(props: {
   face: 'back' | 'revealed';
+  /** The role's id, for its picture. */
+  roleId?: string;
   roleName?: string;
   team?: Team;
   onPress?: () => void;
@@ -41,7 +45,7 @@ export function RoleCard(props: {
     overflow: 'hidden',
     backgroundColor: props.face === 'back' ? color.cardBack : color.cardFace,
   };
-  const body = props.face === 'back' ? <Back k={k} /> : <Face k={k} name={props.roleName ?? ''} team={props.team} />;
+  const body = props.face === 'back' ? <Back k={k} /> : <Face k={k} name={props.roleName ?? ''} team={props.team} roleId={props.roleId} />;
 
   if (!props.onPress) {
     return (
@@ -99,10 +103,13 @@ function Back({ k }: { k: number }) {
   );
 }
 
-function Face({ k, name, team }: { k: number; name: string; team?: Team }) {
+function Face({ k, name, team, roleId }: { k: number; name: string; team?: Team; roleId?: string }) {
   const { t } = useTranslation();
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
   const seal = 104 * k;
+  const picture = roleId ? rolePictures[roleId] : undefined;
+  /** The portrait's round frame is drawn larger than the plain seal (approved mockup: 84% of the card's width). */
+  const pictureSize = 175 * k * PICTURE_TO_FRAME;
   // Long names ("FACELESS VILLAGER", "TROUBLEMAKER") shrink to fit the band: the name is measured once,
   // unseen, at full size, then drawn at the size that fits (letters differ too much in width to estimate).
   const fullSize = 19 * k;
@@ -125,23 +132,29 @@ function Face({ k, name, team }: { k: number; name: string; team?: Team }) {
       </Svg>
       <View style={[styles.fill, { margin: 8 * k, borderWidth: 2, borderColor: color.cardInk, borderRadius: 3 }]} />
       <View style={[styles.fill, { margin: 12 * k, borderWidth: 1, borderColor: color.cardInk, borderRadius: 2, opacity: 0.6 }]} />
-      <View style={[styles.fill, { alignItems: 'center', top: '40%', marginTop: -seal / 2 }]}>
-        <View
-          style={{
-            width: seal,
-            height: seal,
-            borderRadius: seal / 2,
-            borderWidth: 2,
-            borderColor: color.cardInk,
-            overflow: 'hidden',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
-          <Halftone color={color.cardDots} opacity={0.55} cell={4} radius={1} />
-          <Text style={{ fontFamily: font.displayBlack, fontSize: 50 * k, color: color.cardInk }}>{name.charAt(0)}</Text>
+      {picture ? (
+        <View style={[styles.fill, { alignItems: 'center', top: '40%', marginTop: -pictureSize / 2 }]} pointerEvents="none">
+          <Image source={picture} style={{ width: pictureSize, height: pictureSize }} resizeMode="contain" />
         </View>
-      </View>
+      ) : (
+        <View style={[styles.fill, { alignItems: 'center', top: '40%', marginTop: -seal / 2 }]}>
+          <View
+            style={{
+              width: seal,
+              height: seal,
+              borderRadius: seal / 2,
+              borderWidth: 2,
+              borderColor: color.cardInk,
+              overflow: 'hidden',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <Halftone color={color.cardDots} opacity={0.55} cell={4} radius={1} />
+            <Text style={{ fontFamily: font.displayBlack, fontSize: 50 * k, color: color.cardInk }}>{name.charAt(0)}</Text>
+          </View>
+        </View>
+      )}
       <View
         style={{
           position: 'absolute',

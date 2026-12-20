@@ -90,9 +90,15 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
 - Art style (2026-12-20): all artwork looks like a printed comic engraving: ink outlines, flat shades,
   halftone dots, wine-red / tan / cream palette, like the user's medieval presentation template.
 - Role cards (2026-12-20, `src/ui/RoleCard.tsx`, mockup "A: parchment"): wine back with printed dots, double gold frame,
-  the inked moon and the card mark; parchment face with brown ink frames, a round seal (the name's first letter for now:
-  each role gets an inked picture there later), the name on a band in the team's colour (werewolf blood red, village
+  the inked moon and the card mark; parchment face with brown ink frames, the role's picture (or, until it has one, its
+  first letter in a round seal), the name on a band in the team's colour (werewolf blood red, village
   brown, neutral slate) and the team underneath (`card.team.*`). The name is measured and shrunk to fit its band.
+- Role pictures (2026-12-20, `assets/images/roles/<roleId>.webp`, listed in `src/ui/rolePictures.ts`): an inked portrait in a
+  thin round frame themed for the role, with one part breaking out of the frame (Witch's hat, Salvator's blessing hand, wolves'
+  ears, Hunter's crossbow...). 512 px WebP with transparency, about 40 KB; the frame fills the middle 1/1.3 of the square.
+  Made in the user's Gemini app (portraits and frames separately, then the frame break as an edit), framed and cut out with
+  scripts. Done: the 8 classic roles (Villager, Werewolf, Alpha Wolf, Dark Wolf, Seer, Witch, Salvator, Hunter).
+  The Salvator is a young, silver-haired, blessed man with a halo, not a warrior (user, 2026-12-20).
 - Sentence-case labels, full-width bottom buttons.
 - The moon (`Moon` in `src/ui/kit.tsx`) is the inked moon picture `assets/images/moon.png` (512 px, rendered in Blender and
   inked like the home-screen art, 2026-12-20) with a halo drawn in code.
@@ -109,8 +115,8 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
 4. Arabic: right-to-left layout, a font with Arabic letters, zero letter spacing.
 5. Get the user to confirm the draft narrator lines for Triple Face and Shadow Wolf.
 6. Log issue: the mayor election appears under "Night 1".
-7. Done 2026-12-20: role card redesign. Still to do: inked role pictures for the card seal; decide whether the start,
-   deal and game-over screens also get the corner moon.
+7. Done 2026-12-20: role card redesign and pictures for the 8 classic roles. Still to do: pictures for the other 56 roles
+   (same process, in batches for the user to review); decide whether the start, deal and game-over screens also get the corner moon.
 8. Translations, Play Store account and material, Google closed test, release.
 
 ## Before release
@@ -119,4 +125,5 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
 - Replace the placeholder icons (Expo's grid in `assets/`, the drawn moon in `public/icons/`).
 - Confirm source and licence of all pictures. The repo has the app icon, splash, favicon, the moon picture and the home-screen
   village (`assets/images/`, rendered in Blender in this project; the werewolf shadow in the village was generated with
-  Gemini through Figma AI, so check its terms before release); no villager, Seer or Cupid pictures are in the repo yet.
+  Gemini through Figma AI, so check its terms before release). The role pictures (`assets/images/roles/`) were generated with
+  Gemini (Figma AI and the user's Gemini app): check Google's terms for them too.
