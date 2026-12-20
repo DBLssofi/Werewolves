@@ -36,7 +36,7 @@ export default function Seats() {
         <Button size="medium" kind={tab === 'log' ? 'primary' : 'secondary'} label={t('seats.log')} onPress={() => setTab('log')} />
       </View>
       {tab === 'seats' &&
-        s.state.players.map((p) => <Seat key={p.seat} wide seat={p.seat} name={p.name} state={p.alive ? 'alive' : 'dead'} detail={status(p.seat)} />)}
+        s.state.players.map((p) => <Seat key={p.seat} wide seat={p.seat} name={p.name} state={p.alive ? 'alive' : 'dead'} detail={status(p.seat)} mayor={s.state.mayorSeat === p.seat ? t('seats.mayor') : undefined} />)}
       {tab === 'log' && (
         <Panel>
           {[...s.log].reverse().map((e, i) => (

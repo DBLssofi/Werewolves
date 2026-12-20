@@ -173,6 +173,7 @@ export default function Day() {
               wide
               seat={v}
               name={name(v)}
+              mayor={state.mayorSeat === v ? t('seats.mayor') : undefined}
               state={voter === v ? 'selected' : 'alive'}
               detail={votes[v] !== undefined ? `${t('day.votesFor')} ${name(votes[v] as number)}` : undefined}
               onPress={() => setVoter(v)}

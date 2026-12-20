@@ -7,6 +7,7 @@ import { Image, Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, t
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
 import { Halftone } from './Halftone';
+import { MayorBadge } from './MayorBadge';
 import { RoleCard } from './RoleCard';
 import { color, font, radius, space, text, touch } from './theme';
 
@@ -252,33 +253,71 @@ export function StepButton(props: { glyph: string; label: string; onPress: () =>
 }
 
 /** A player chip: seat number and name. */
-export function Seat(props: { seat: number; name: string; state?: 'alive' | 'selected' | 'dead' | 'crossed'; detail?: string; onPress?: () => void; wide?: boolean }) {
-  const { seat, name, state = 'alive', detail, onPress, wide } = props;
+/**
+ * A player tile (2026-12-20, ink print): dark face, ink border with a ledge, the seat number on a small card back.
+ * Picked = gold frame and glow. Eliminated = faded and struck through. `mayor` (its spoken label) adds the crown.
+ */
+export function Seat(props: {
+  seat: number;
+  name: string;
+  state?: 'alive' | 'selected' | 'dead' | 'crossed';
+  detail?: string;
+  onPress?: () => void;
+  wide?: boolean;
+  mayor?: string;
+}) {
+  const { seat, name, state = 'alive', detail, onPress, wide, mayor } = props;
   const dead = state === 'dead';
+  const selected = state === 'selected';
   const content = (
     <>
-      <View style={[styles.seatNo, { backgroundColor: dead ? color.bgApp : color.bgCard }]}>
-        <Txt variant="small" tone={dead ? 'disabled' : 'primary'}>
-          {seat + 1}
-        </Txt>
+      <View style={[styles.seatNo, dead && { opacity: 0.4 }]}>
+        <View style={styles.seatNoLine} />
+        <Text style={{ fontFamily: font.displayBlack, fontSize: 13, color: color.textGold }}>{seat + 1}</Text>
       </View>
-      <View style={{ flex: 1 }}>
-        <Txt numberOfLines={1} tone={dead ? 'disabled' : 'primary'} style={dead && { textDecorationLine: 'line-through' }}>
+      <View style={{ flex: 1, minWidth: 0 }}>
+        <Txt
+          numberOfLines={1}
+          tone={dead ? 'disabled' : 'primary'}
+          style={[{ fontFamily: font.bodyBold }, dead && { textDecorationLine: 'line-through' }]}
+        >
           {name}
         </Txt>
         {detail ? (
-          <Txt variant="small" tone="muted" numberOfLines={1}>
+          <Txt variant="small" tone={selected ? 'gold' : 'muted'} numberOfLines={1}>
             {detail}
           </Txt>
         ) : null}
       </View>
+      {mayor ? (
+        <View style={dead && { opacity: 0.4 }}>
+          <MayorBadge size={30} />
+        </View>
+      ) : null}
       {state === 'crossed' && <Txt tone="muted">✕</Txt>}
     </>
   );
-  const style = [styles.seat, wide && { width: '100%' as const }, state === 'selected' && { borderWidth: 2, borderColor: color.selected }];
-  if (!onPress) return <View style={style}>{content}</View>;
+  const style = [
+    styles.seat,
+    wide && { width: '100%' as const },
+    selected && styles.seatSelected,
+    dead && { backgroundColor: color.bgApp, borderColor: color.border },
+  ];
+  const label = mayor ? `${name}, ${mayor}` : name;
+  if (!onPress)
+    return (
+      <View style={style} accessibilityLabel={label}>
+        {content}
+      </View>
+    );
   return (
-    <Pressable accessibilityRole="button" accessibilityState={{ selected: state === 'selected', disabled: dead }} onPress={onPress} style={style}>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ selected, disabled: dead }}
+      onPress={onPress}
+      style={({ pressed }) => [style, pressed && { transform: [{ translateY: 2 }], borderBottomWidth: 1.5 }]}
+    >
       {content}
     </Pressable>
   );
@@ -338,14 +377,36 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.sm,
-    minHeight: touch,
-    paddingHorizontal: space.md,
+    minHeight: touch + 8,
+    paddingStart: space.sm,
+    paddingEnd: space.sm,
     paddingVertical: space.sm,
-    borderRadius: radius.sm,
-    backgroundColor: color.bgSurface,
-    width: '48%',
+    borderRadius: radius.xs,
+    borderWidth: 1.5,
+    borderBottomWidth: 3.5,
+    borderColor: color.buttonInk,
+    backgroundColor: color.bgSecondary,
+    width: '48.5%',
   },
-  seatNo: { width: 28, height: 28, borderRadius: radius.full, alignItems: 'center', justifyContent: 'center' },
+  seatSelected: {
+    borderColor: color.selected,
+    backgroundColor: color.accentDarkest,
+    shadowColor: color.selected,
+    shadowOpacity: 0.55,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 0 },
+  },
+  seatNo: {
+    width: 24,
+    height: 32,
+    borderRadius: 3,
+    borderWidth: 1.5,
+    borderColor: color.buttonInk,
+    backgroundColor: color.cardBack,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  seatNoLine: { position: 'absolute', top: 2, bottom: 2, start: 2, end: 2, borderRadius: 2, borderWidth: 1, borderColor: color.buttonGoldLine, opacity: 0.8 },
   card: { borderRadius: radius.sm, backgroundColor: color.bgCard, alignItems: 'center', justifyContent: 'center', gap: space.sm, padding: space.sm },
   hold: { alignItems: 'center', paddingVertical: space.lg },
   panel: { backgroundColor: color.bgSecondary, borderColor: color.border, borderWidth: 1, borderRadius: radius.sm, padding: space.lg, gap: space.sm },

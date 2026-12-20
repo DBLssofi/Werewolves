@@ -1,144 +1,150 @@
-@AGENTS.md
-
-# Blood Moon: Werewolf Game Master
-
-Narrator assistant app for the Blood Moon werewolf tabletop game.
-Taken from the project roadmap on 2026-12-19 and checked against the code (branch `m3-design-fixes`) the same day.
-The roadmap may lag behind the code: if they disagree, check the repo and ask the user.
-
-## Product decisions (do not change without asking)
-- Used by the narrator only, on one device. Phones only for v1 (`supportsTablet: false` in app.json).
-- Fully offline: no server, analytics, crash reporting or ads. The iPhone web app is plain static files
-  on free hosting; after the first visit it runs with no internet.
-- Free, no in-app purchases.
-- Languages: English, Arabic (right-to-left), French, German. The user reviews Arabic and French.
-  Only English exists so far (`src/i18n/en.json`).
-- iPhone: released as a free web app that people add to their home screen (decided 2026-12-19,
-  to avoid Apple's $99/year developer fee). No App Store for now.
-- Android: Play Store under the user's own name (one-time $25), unless the user decides otherwise.
-- Web app hosting: Cloudflare (free), at https://blood-moon.bloodmoon-game.workers.dev (Cloudflare project
-  `blood-moon`, account subdomain `bloodmoon-game`). Don't change the address: installed copies would lose saved games.
-- Later: a Mafia game on the same engine. Not part of v1.
-
-## Stack
-Expo SDK 57 (React Native 0.86, React 19.2), TypeScript 7 strict, Jest 29 (jest-expo), Expo Router.
-Check package.json for the actual versions.
-- `npm test` runs the tests, `npm run typecheck` the typecheck, `npm run web` the app in a browser.
-- `npm run build:web` builds the installable web app into `dist/` (`scripts/build-web.mjs`: Expo export,
-  then writes the offline service worker `dist/sw.js` with the list of files to keep).
-- Web app files: `public/index.html` (page template: home-screen and full-screen settings),
-  `public/manifest.json`, `public/icons/` (made by `node scripts/make-icons.mjs`).
-- Publishing: Cloudflare is linked to GitHub. Every push to `main` builds (`npm run build:web`) and publishes
-  (`npx wrangler deploy`, settings in `wrangler.jsonc`) within minutes. So pushing to `main` = publishing to
-  players: check work on a branch first, and ask the user before every merge into `main`.
-  Installed iPhone copies pick up an update on the second opening after it goes live.
-- Starting the Expo dev server may rewrite `tsconfig.json` (drops the `.expo/types` and `expo-env.d.ts` lines).
-  Don't commit that change unless the user agrees.
-
-## Working setup
-- The user has a Windows PC and an iPhone. No Mac, no Android phone.
-- The user is new to Claude Code: explain steps plainly.
-- Work on branches. Ask before merging into `main`, pushing, or deleting branches.
-- Run the tests and typecheck before calling work finished.
-
-## Branches (checked 2026-12-19)
-`main` holds all work (rules engine, prototype, design pass 1, web app, night-choice fixes) and is what players get.
-The old branches `m2-engine-setup`, `m3-prototype` and `m3-design-fixes` (on GitHub) and the local branches
-`add-claude-md`, `web-app` and `fix-night-choices` are fully contained in `main`: they can be deleted (ask first).
-`wip-app-screens` was deleted on 2026-12-19 (it held nothing extra).
-
-## Rules
-- Renamed by the user 2026-12-20: the Parrot Wolf is called the **Echo Wolf** in the app (the rule documents may still say
-  Parrot Wolf). Its role id stays `parrot_wolf` so saved games keep working.
-Source of truth: `docs/rulebook.md`, `docs/narrator-guide.md` and `docs/role-compendium.md` (64 roles), exported from
-Claude Docs on 2026-12-19, plus `docs/app-spec.md`. They are on the user's PC only: `docs/` is in .gitignore because the
-GitHub project is public; never commit or push them. If the folder is missing, ask the user for the files.
-Read the role's sheet before changing a rule. If the documents don't settle it, ask the user. Never invent a rule.
-
-Open rule questions, with the provisional defaults in the code:
-- Doppelganger (copies on even nights: 2, 4, …) picks the Robber, Faceless Villager, Lady or Fool: nothing happens (`MIRROR_NEVER` in `nightPlan.ts`; the Priest can never be copied either, which is confirmed by the Narrator Guide).
-- Ghost killed at night: first letter comes at the next dawn, not the dawn his death is announced.
-- Confirmed by the user 2026-12-19: the Doppelganger's failed copy shows crossed arms only, not the target's card.
-- Confirmed by the user 2026-12-19: jail and Devil Wolf blocks can't stop the Cat's scratch ("a special case").
-  Read as: she still scratches; the jail still protects her. Ask before also stopping the Warden or Devil Wolf from
-  choosing her, or exempting her from a permanent block.
-- A Bear whose abilities were removed for good (permanent Devil Wolf block) is announced as silent.
-- Confirmed by the user 2026-12-19: the Witcher may trap himself, the Doctor examine himself, the P.I. check himself,
-  and the Lonely Wolf may kill other wolves.
-- The Dark Wolf may paralyse himself or a wolf (Compendium). The Lonely Wolf's hunt, a sword strike and the Avenger's
-  guess can't target the actor (not in the documents; self-targeting would be pointless).
-- Confirmed by the user 2026-12-19: the Devil Wolf cannot block himself; the Puppeteer may make the Seer check
-  herself and the Witch poison herself.
-- Not a bug: the Troublemaker wakes last (step 38), so the Witch (step 25) is shown the victim before a swap moves the attack.
-
-`randomGames.test.ts` plays random whole games through `dispatch` the way the screens do and fails on contradictions
-(crashes, frozen games, dead players acting or coming back, offered choices refused, wrong winners, save/load drift).
-`SIM_GAMES=5000 SIM_REPORT=1 npx jest randomGames` plays more and prints what each role was allowed to do.
-
-The night screen offers only the players the rules accept (`targetChoices` in `callForms.ts` asks
-`applyNightAction`), so a choice rule lives in one place: the engine. Fix rules there, with a test.
-
-## Design
-Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change both together).
-- Dark night background #12121A, red buttons #CB3530, disabled primary buttons #4A111A.
-- Palette in the code: #4A111A #711A1F #931515 #CB3530 #222233 #474B6B #6E7299 #B89B6D #E6D3A3, greys #161616 #2A2A2A #303030 #555555 #9A9AA8, text #FFFFFF.
-  The roadmap also lists #F8F3E6; it is not used in the code (main text is white). Ask before adding it.
-- Faint text #9A9AA8. Secondary button outline #B89B6D (was #6E7299 before 2026-12-20). Ink #12030A (button borders).
-- Cinzel for titles, role names, the card mark and button labels (decided 2026-12-20: labels are short, so
-  Cinzel stays readable). Inter for everything read aloud and for options, names and announcements.
-- Buttons in the "ink print" style (2026-12-20): blood-red #931515 or near-black face, ink border #12030A with
-  a thicker ledge underneath, thin gold inner line, halftone dots on primary, gold #B89B6D outline on secondary,
-  radius 4, labels in sand #E6D3A3. Not yet copied to the Figma file.
-- Art style (2026-12-20): all artwork looks like a printed comic engraving: ink outlines, flat shades,
-  halftone dots, wine-red / tan / cream palette, like the user's medieval presentation template.
-- Role cards (2026-12-20, `src/ui/RoleCard.tsx`, mockup "A: parchment"): wine back with printed dots, double gold frame,
-  the inked moon and the card mark; parchment face with brown ink frames, the role's picture (or, until it has one, its
-  first letter in a round seal), the name on a band in the team's colour (werewolf blood red, village
-  brown, neutral slate) and the team underneath (`card.team.*`). The name is measured and shrunk to fit its band.
-- Role pictures (2026-12-20, `assets/images/roles/<roleId>.webp`, listed in `src/ui/rolePictures.ts`): an inked portrait in a
-  thin round frame themed for the role, with one part breaking out of the frame (Witch's hat, Salvator's blessing hand, wolves'
-  ears, Hunter's crossbow...). 512 px WebP with transparency, about 40 KB; the frame fills the middle 1/1.3 of the square.
-  Made in the user's Gemini app (portraits and frames separately, then the frame break as an edit), framed and cut out with
-  scripts. Done: the 8 classic roles (Villager, Werewolf, Alpha Wolf, Dark Wolf, Seer, Witch, Salvator, Hunter) and 7 wolves
-  (Avenger, Devil, Dream, Mystic, Echo, Shadow, Sneaky). Since 2026-12-20 each picture is one Gemini request with a finished card
-  (the Witch) attached as style reference; Gemini's app allows only a few pictures before a cooldown.
-  The Salvator is a young, silver-haired, blessed man with a halo, not a warrior (user, 2026-12-20).
-- Player count screen (2026-12-20, `app/setup/players.tsx`, `src/ui/PlayerTable.tsx`): one small card back dealt around the
-  inked moon per player, turned to face the middle, the suggested wolves glowing red; the number sits on the moon. Holding
-  + or − (any `StepButton`) keeps counting fast.
-- Other setup screens (2026-12-20): Mode is two inked tiles with a fan of cards (`CardFan`: Classic shows real cards, Custom card
-  backs); Choose the roles shows the deck as role cards (× n badges; in Custom each card has its own − and +, unused ones dimmed)
-  under a panel with the card count and a wolves/village scale (`BalanceScale`); Settings puts each question in a panel; the deal's
-  pass-the-phone screens show the table (`PlayerTable` with `turn`: whose turn glows gold, players already dealt are dimmed).
-- Sentence-case labels, full-width bottom buttons.
-- The moon (`Moon` in `src/ui/kit.tsx`) is the inked moon picture `assets/images/moon.png` (512 px, rendered in Blender and
-  inked like the home-screen art, 2026-12-20) with a halo drawn in code.
-- Home screen (2026-12-20, `app/index.tsx`): `HomeScene` (sky, rising moon, `assets/images/village.webp`, fog, laid out
-  on the art's 360 × 740 grid and scaled to cover) and `BloodTitle` (the title with blood drips). The web app (iPhones) uses
-  `BloodTitle.web.tsx`, the approved preview's exact code (liquid filter, shine, falling drops, drips measured from the
-  letters); native uses `BloodTitle.tsx`, a close copy without the filter (drips fixed for "BLOOD MOON"). The art and
-  title start just below the status bar and are cut only at the bottom. A round menu button in the top corner (`CornerMenu`) opens
-  How to play (`app/rules/`: the Rulebook in 6 chapters, texts in `rules.*`, written for players from `docs/rulebook.md`,
-  plus "All the roles": every card by group, tap one for its quote and how it plays) and
-  Language (`app/language.tsx`: English, with French, German and Arabic shown as coming soon; the choice is saved). The moon rises and the drips grow once per app launch. `Screen` shows a corner moon by default; the start, deal and game-over screens turn it off.
-
-## Next steps
-1. The 20+ scripted test games (every role at least once).
-2. Done 2026-12-19: the web app works on the user's iPhone, offline too.
-3. Test Custom mode and special roles.
-4. Arabic: right-to-left layout, a font with Arabic letters, zero letter spacing.
-5. Get the user to confirm the draft narrator lines for Triple Face and Shadow Wolf.
-6. Log issue: the mayor election appears under "Night 1".
-7. Done 2026-12-20: role card redesign and pictures for the 8 classic roles and 7 wolves. Still to do: the Lonely Wolf, then the other 48 roles
-   (same process, in batches for the user to review); decide whether the start, deal and game-over screens also get the corner moon.
-8. Inked pictures for the 6 How to play chapters (they borrow role portraits for now, `src/ui/rulePictures.ts`).
-9. Translations, Play Store account and material, Google closed test, release.
-
-## Before release
-- Trademark check for "Blood Moon" (the user does this).
-- Choose the permanent app identifier before the first Android build (none is set in app.json yet).
-- Replace the placeholder icons (Expo's grid in `assets/`, the drawn moon in `public/icons/`).
-- Confirm source and licence of all pictures. The repo has the app icon, splash, favicon, the moon picture and the home-screen
-  village (`assets/images/`, rendered in Blender in this project; the werewolf shadow in the village was generated with
-  Gemini through Figma AI, so check its terms before release). The role pictures (`assets/images/roles/`) were generated with
-  Gemini (Figma AI and the user's Gemini app): check Google's terms for them too.
+@AGENTS.md
+
+# Blood Moon: Werewolf Game Master
+
+Narrator assistant app for the Blood Moon werewolf tabletop game.
+Taken from the project roadmap on 2026-12-19 and checked against the code (branch `m3-design-fixes`) the same day.
+The roadmap may lag behind the code: if they disagree, check the repo and ask the user.
+
+## Product decisions (do not change without asking)
+- Used by the narrator only, on one device. Phones only for v1 (`supportsTablet: false` in app.json).
+- Fully offline: no server, analytics, crash reporting or ads. The iPhone web app is plain static files
+  on free hosting; after the first visit it runs with no internet.
+- Free, no in-app purchases.
+- Languages: English, Arabic (right-to-left), French, German. The user reviews Arabic and French.
+  Only English exists so far (`src/i18n/en.json`).
+- iPhone: released as a free web app that people add to their home screen (decided 2026-12-19,
+  to avoid Apple's $99/year developer fee). No App Store for now.
+- Android: Play Store under the user's own name (one-time $25), unless the user decides otherwise.
+- Web app hosting: Cloudflare (free), at https://blood-moon.bloodmoon-game.workers.dev (Cloudflare project
+  `blood-moon`, account subdomain `bloodmoon-game`). Don't change the address: installed copies would lose saved games.
+- Later: a Mafia game on the same engine. Not part of v1.
+
+## Stack
+Expo SDK 57 (React Native 0.86, React 19.2), TypeScript 7 strict, Jest 29 (jest-expo), Expo Router.
+Check package.json for the actual versions.
+- `npm test` runs the tests, `npm run typecheck` the typecheck, `npm run web` the app in a browser.
+- `npm run build:web` builds the installable web app into `dist/` (`scripts/build-web.mjs`: Expo export,
+  then writes the offline service worker `dist/sw.js` with the list of files to keep).
+- Web app files: `public/index.html` (page template: home-screen and full-screen settings),
+  `public/manifest.json`, `public/icons/` (made by `node scripts/make-icons.mjs`).
+- Publishing: Cloudflare is linked to GitHub. Every push to `main` builds (`npm run build:web`) and publishes
+  (`npx wrangler deploy`, settings in `wrangler.jsonc`) within minutes. So pushing to `main` = publishing to
+  players: check work on a branch first, and ask the user before every merge into `main`.
+  Installed iPhone copies pick up an update on the second opening after it goes live.
+- Starting the Expo dev server may rewrite `tsconfig.json` (drops the `.expo/types` and `expo-env.d.ts` lines).
+  Don't commit that change unless the user agrees.
+
+## Working setup
+- The user has a Windows PC and an iPhone. No Mac, no Android phone.
+- The user is new to Claude Code: explain steps plainly.
+- Work on branches. Ask before merging into `main`, pushing, or deleting branches.
+- Run the tests and typecheck before calling work finished.
+
+## Branches (checked 2026-12-19)
+`main` holds all work (rules engine, prototype, design pass 1, web app, night-choice fixes) and is what players get.
+The old branches `m2-engine-setup`, `m3-prototype` and `m3-design-fixes` (on GitHub) and the local branches
+`add-claude-md`, `web-app` and `fix-night-choices` are fully contained in `main`: they can be deleted (ask first).
+`wip-app-screens` was deleted on 2026-12-19 (it held nothing extra).
+
+## Rules
+- Renamed by the user 2026-12-20: the Parrot Wolf is called the **Echo Wolf** in the app (the rule documents may still say
+  Parrot Wolf). Its role id stays `parrot_wolf` so saved games keep working.
+Source of truth: `docs/rulebook.md`, `docs/narrator-guide.md` and `docs/role-compendium.md` (64 roles), exported from
+Claude Docs on 2026-12-19, plus `docs/app-spec.md`. They are on the user's PC only: `docs/` is in .gitignore because the
+GitHub project is public; never commit or push them. If the folder is missing, ask the user for the files.
+Read the role's sheet before changing a rule. If the documents don't settle it, ask the user. Never invent a rule.
+
+Open rule questions, with the provisional defaults in the code:
+- Doppelganger (copies on even nights: 2, 4, …) picks the Robber, Faceless Villager, Lady or Fool: nothing happens (`MIRROR_NEVER` in `nightPlan.ts`; the Priest can never be copied either, which is confirmed by the Narrator Guide).
+- Ghost killed at night: first letter comes at the next dawn, not the dawn his death is announced.
+- Confirmed by the user 2026-12-19: the Doppelganger's failed copy shows crossed arms only, not the target's card.
+- Confirmed by the user 2026-12-19: jail and Devil Wolf blocks can't stop the Cat's scratch ("a special case").
+  Read as: she still scratches; the jail still protects her. Ask before also stopping the Warden or Devil Wolf from
+  choosing her, or exempting her from a permanent block.
+- A Bear whose abilities were removed for good (permanent Devil Wolf block) is announced as silent.
+- Confirmed by the user 2026-12-19: the Witcher may trap himself, the Doctor examine himself, the P.I. check himself,
+  and the Lonely Wolf may kill other wolves.
+- The Dark Wolf may paralyse himself or a wolf (Compendium). The Lonely Wolf's hunt, a sword strike and the Avenger's
+  guess can't target the actor (not in the documents; self-targeting would be pointless).
+- Confirmed by the user 2026-12-19: the Devil Wolf cannot block himself; the Puppeteer may make the Seer check
+  herself and the Witch poison herself.
+- Not a bug: the Troublemaker wakes last (step 38), so the Witch (step 25) is shown the victim before a swap moves the attack.
+
+`randomGames.test.ts` plays random whole games through `dispatch` the way the screens do and fails on contradictions
+(crashes, frozen games, dead players acting or coming back, offered choices refused, wrong winners, save/load drift).
+`SIM_GAMES=5000 SIM_REPORT=1 npx jest randomGames` plays more and prints what each role was allowed to do.
+
+The night screen offers only the players the rules accept (`targetChoices` in `callForms.ts` asks
+`applyNightAction`), so a choice rule lives in one place: the engine. Fix rules there, with a test.
+
+## Design
+Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change both together).
+- Dark night background #12121A, red buttons #CB3530, disabled primary buttons #4A111A.
+- Palette in the code: #4A111A #711A1F #931515 #CB3530 #222233 #474B6B #6E7299 #B89B6D #E6D3A3, greys #161616 #2A2A2A #303030 #555555 #9A9AA8, text #FFFFFF.
+  The roadmap also lists #F8F3E6; it is not used in the code (main text is white). Ask before adding it.
+- Faint text #9A9AA8. Secondary button outline #B89B6D (was #6E7299 before 2026-12-20). Ink #12030A (button borders).
+- Cinzel for titles, role names, the card mark and button labels (decided 2026-12-20: labels are short, so
+  Cinzel stays readable). Inter for everything read aloud and for options, names and announcements.
+- Buttons in the "ink print" style (2026-12-20): blood-red #931515 or near-black face, ink border #12030A with
+  a thicker ledge underneath, thin gold inner line, halftone dots on primary, gold #B89B6D outline on secondary,
+  radius 4, labels in sand #E6D3A3. Not yet copied to the Figma file.
+- Art style (2026-12-20): all artwork looks like a printed comic engraving: ink outlines, flat shades,
+  halftone dots, wine-red / tan / cream palette, like the user's medieval presentation template.
+- Role cards (2026-12-20, `src/ui/RoleCard.tsx`, mockup "A: parchment"): wine back with printed dots, double gold frame,
+  the inked moon and the card mark; parchment face with brown ink frames, the role's picture (or, until it has one, its
+  first letter in a round seal), the name on a band in the team's colour (werewolf blood red, village
+  brown, neutral slate) and the team underneath (`card.team.*`). The name is measured and shrunk to fit its band.
+- Role pictures (2026-12-20, `assets/images/roles/<roleId>.webp`, listed in `src/ui/rolePictures.ts`): an inked portrait in a
+  thin round frame themed for the role, with one part breaking out of the frame (Witch's hat, Salvator's blessing hand, wolves'
+  ears, Hunter's crossbow...). 512 px WebP with transparency, about 40 KB; the frame fills the middle 1/1.3 of the square.
+  Made in the user's Gemini app (portraits and frames separately, then the frame break as an edit), framed and cut out with
+  scripts. Done: the 8 classic roles (Villager, Werewolf, Alpha Wolf, Dark Wolf, Seer, Witch, Salvator, Hunter) and 7 wolves
+  (Avenger, Devil, Dream, Mystic, Echo, Shadow, Sneaky). Since 2026-12-20 each picture is one Gemini request with a finished card
+  (the Witch) attached as style reference; Gemini's app allows only a few pictures before a cooldown.
+  The Salvator is a young, silver-haired, blessed man with a halo, not a warrior (user, 2026-12-20).
+- Player count screen (2026-12-20, `app/setup/players.tsx`, `src/ui/PlayerTable.tsx`): one small card back dealt around the
+  inked moon per player, turned to face the middle, the suggested wolves glowing red; the number sits on the moon. Holding
+  + or − (any `StepButton`) keeps counting fast.
+- Other setup screens (2026-12-20): Mode is two inked tiles with a fan of cards (`CardFan`: Classic shows real cards, Custom card
+  backs); Choose the roles shows the deck as role cards (× n badges; in Custom each card has its own − and +, unused ones dimmed)
+  under a panel with the card count and a wolves/village scale (`BalanceScale`); Settings puts each question in a panel; the deal's
+  pass-the-phone screens show the table (`PlayerTable` with `turn`: whose turn glows gold, players already dealt are dimmed).
+- Narrator review after the deal (2026-12-20, `app/review.tsx`, `src/ui/RoleTile.tsx`): team counts in team-coloured pills, each
+  player as a tile with the role portrait and the role in its team colour, wolves on blood-red tiles. "Show one player" hides
+  every role (card backs with seat numbers, no red tiles) because a player is looking.
+- Player tiles in the game (`Seat` in kit.tsx, 2026-12-20): ink-print tiles, the seat number on a small card back, picked =
+  gold frame on a blood-red face. The mayor's tile carries a gold crown (`MayorBadge`) on every game screen; the mayor election
+  screen shows the big crown above its title.
+- Sentence-case labels, full-width bottom buttons.
+- The moon (`Moon` in `src/ui/kit.tsx`) is the inked moon picture `assets/images/moon.png` (512 px, rendered in Blender and
+  inked like the home-screen art, 2026-12-20) with a halo drawn in code.
+- Home screen (2026-12-20, `app/index.tsx`): `HomeScene` (sky, rising moon, `assets/images/village.webp`, fog, laid out
+  on the art's 360 × 740 grid and scaled to cover) and `BloodTitle` (the title with blood drips). The web app (iPhones) uses
+  `BloodTitle.web.tsx`, the approved preview's exact code (liquid filter, shine, falling drops, drips measured from the
+  letters); native uses `BloodTitle.tsx`, a close copy without the filter (drips fixed for "BLOOD MOON"). The art and
+  title start just below the status bar and are cut only at the bottom. A round menu button in the top corner (`CornerMenu`) opens
+  How to play (`app/rules/`: the Rulebook in 6 chapters, texts in `rules.*`, written for players from `docs/rulebook.md`,
+  plus "All the roles": every card by group, tap one for its quote and how it plays) and
+  Language (`app/language.tsx`: English, with French, German and Arabic shown as coming soon; the choice is saved). The moon rises and the drips grow once per app launch. `Screen` shows a corner moon by default; the start, deal and game-over screens turn it off.
+
+## Next steps
+1. The 20+ scripted test games (every role at least once).
+2. Done 2026-12-19: the web app works on the user's iPhone, offline too.
+3. Test Custom mode and special roles.
+4. Arabic: right-to-left layout, a font with Arabic letters, zero letter spacing.
+5. Get the user to confirm the draft narrator lines for Triple Face and Shadow Wolf.
+6. Log issue: the mayor election appears under "Night 1".
+7. Done 2026-12-20: role card redesign and pictures for the 8 classic roles and 7 wolves. Still to do: the Lonely Wolf, then the other 48 roles
+   (same process, in batches for the user to review); decide whether the start, deal and game-over screens also get the corner moon.
+8. Inked pictures for the 6 How to play chapters (they borrow role portraits for now, `src/ui/rulePictures.ts`).
+9. Translations, Play Store account and material, Google closed test, release.
+
+## Before release
+- Trademark check for "Blood Moon" (the user does this).
+- Choose the permanent app identifier before the first Android build (none is set in app.json yet).
+- Replace the placeholder icons (Expo's grid in `assets/`, the drawn moon in `public/icons/`).
+- Confirm source and licence of all pictures. The repo has the app icon, splash, favicon, the moon picture and the home-screen
+  village (`assets/images/`, rendered in Blender in this project; the werewolf shadow in the village was generated with
+  Gemini through Figma AI, so check its terms before release). The role pictures (`assets/images/roles/`) were generated with
+  Gemini (Figma AI and the user's Gemini app): check Google's terms for them too.

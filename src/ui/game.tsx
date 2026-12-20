@@ -21,13 +21,14 @@ export function SeatGrid(props: {
   details?: (seat: number) => string | undefined;
 }) {
   const { state, picked, onChange, max = 1, allowDead, only, details } = props;
+  const { t } = useNames(state);
   const toggle = (seat: number) => {
     if (picked.includes(seat)) return onChange(picked.filter((s) => s !== seat));
     if (max === 1) return onChange([seat]);
     onChange([...picked, seat].slice(-max));
   };
   return (
-    <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: space.sm }}>
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: space.sm }}>
       {state.players
         .filter((p) => !only || only.includes(p.seat))
         .map((p) => {
@@ -38,6 +39,7 @@ export function SeatGrid(props: {
               seat={p.seat}
               name={p.name}
               detail={details?.(p.seat)}
+              mayor={state.mayorSeat === p.seat ? t('seats.mayor') : undefined}
               state={picked.includes(p.seat) ? 'selected' : p.alive ? 'alive' : 'dead'}
               onPress={pickable ? () => toggle(p.seat) : undefined}
             />
