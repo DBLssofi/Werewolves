@@ -847,323 +847,887 @@
   "apprentice_seer": {
    "name": "Apprentice Seer",
    "quote": "Oh oh, he is a werewolf!",
-   "text": "You sleep while the Seer lives. When the Seer is eliminated, you become the new Seer."
+   "text": "You sleep while the Seer lives. When the Seer is eliminated, you become the new Seer.",
+   "brief": {
+    "tell": "The Apprentice Seer sleeps while the Seer is alive. When the Seer is eliminated, the Apprentice becomes the new Seer and is called in her place from the next night.",
+    "do": [
+     "Don't call her while the Seer lives.",
+     "The first night after the Seer is eliminated, tap her during the Seer's turn: from now on she is the Seer.",
+     "Then run her turn exactly like the Seer's."
+    ],
+    "know": [
+     "With no Seer in the game, she is a plain Villager all game.",
+     "An infected Seer is still alive, so there is no promotion.",
+     "If she was infected before her promotion, she still becomes the Seer, but checks for the wolves."
+    ]
+   }
   },
   "beholder": {
    "name": "Beholder",
    "quote": "My third eye will know.",
    "text": "On the first night, the narrator shows you who the Seer is.",
    "script": "Beholder, wake up… This is the Seer [point]…",
-   "sleep": "Beholder, go back to sleep."
+   "sleep": "Beholder, go back to sleep.",
+   "brief": {
+    "tell": "On the first night the Beholder wakes up and the narrator points out who the Seer is.",
+    "do": [
+     "Night 1 only: wake the Beholder and point at the Seer.",
+     "After that night the Beholder is never called again."
+    ],
+    "know": [
+     "Only the Seer dealt at the start is shown, never a later Apprentice or a copier.",
+     "The Beholder can only be in a game with a Seer."
+    ]
+   }
   },
   "aura_seer": {
    "name": "Aura Seer",
    "quote": "Everyone shines. Some shine brighter.",
    "text": "Each night, point to a player. The narrator shows you if they have a special ability.",
    "script": "Aura Seer, wake up… Point to a player… [thumb]…",
-   "sleep": "Aura Seer, go back to sleep."
+   "sleep": "Aura Seer, go back to sleep.",
+   "brief": {
+    "tell": "Each night the Aura Seer points at one player, and the narrator shows whether that player's card has a special ability: thumb up means yes, thumb down means no.",
+    "do": [
+     "Tap the player she points at. The app shows you which thumb to give.",
+     "Show the thumb without saying anything."
+    ],
+    "know": [
+     "She does not find wolves: plain Werewolves have no ability, but special wolves do.",
+     "No ability: Villager, plain Werewolf, Lycan, Mason, Minion, Beholder, Angel, Echo Wolf, Dream Wolf, a Cursed who hasn't turned, and copiers who haven't taken a role yet.",
+     "An ability that is used up still counts. An infected player shows their old role.",
+     "She can't check herself."
+    ]
+   }
   },
   "pi": {
    "name": "P.I.",
    "quote": "There must be a pattern.",
    "text": "Every other night, point to a player. The narrator shows you if there is a wolf among that player and their two neighbours.",
    "script": "P.I., wake up… Point to a player… [thumb]…",
-   "sleep": "P.I., go back to sleep."
+   "sleep": "P.I., go back to sleep.",
+   "brief": {
+    "tell": "Every other night (nights 1, 3, 5…) the P.I. points at a player. The narrator shows whether there is a wolf among that player and their two neighbours: thumb down means at least one wolf, thumb up means none.",
+    "do": [
+     "On odd nights, tap the player he points at. The app shows you which thumb to give.",
+     "Show the thumb without saying anything. He never learns which player or how many."
+    ],
+    "know": [
+     "He may point at himself.",
+     "Only living neighbours count, so the group gets smaller as players die.",
+     "Infected players, the Lycan and the Sneaky Wolf count as wolves; the Minion doesn't."
+    ]
+   }
   },
   "lycan": {
    "name": "Lycan",
    "quote": "I wish I hadn't taken that potion.",
-   "text": "You are a villager, but anyone checking for wolves sees you as one."
+   "text": "You are a villager, but anyone checking for wolves sees you as one.",
+   "brief": {
+    "tell": "The Lycan is a villager, but anyone who checks for wolves sees the Lycan as a wolf.",
+    "do": [
+     "The Lycan is never called at night.",
+     "When the Seer, P.I. or Bear checks the Lycan, the app gives the wolf answer."
+    ],
+    "know": [
+     "He wins with the village and may say \"I'm just a plain villager.\"",
+     "The Dictator, the Witcher's trap and the Guest don't treat him as a wolf."
+    ]
+   }
   },
   "mason": {
    "name": "Mason",
    "quote": "I trust only my partner, or should I?",
    "text": "On the first night, you wake up and see the other Masons.",
    "script": "Masons, wake up and look at each other…",
-   "sleep": "Masons, go back to sleep."
+   "sleep": "Masons, go back to sleep.",
+   "brief": {
+    "tell": "On the first night the Masons wake up together and see each other. After that they are villagers who know they can trust each other.",
+    "do": [
+     "Night 1 only: wake all the Masons and let them look at each other.",
+     "They are never called again."
+    ],
+    "know": [
+     "Saying \"I'm a Mason\" out loud breaks the rule against revealing your role.",
+     "If a Mason is infected, the other Masons are not told."
+    ]
+   }
   },
   "little_girl": {
    "name": "Little Girl",
    "quote": "I want to play outside.",
-   "text": "While the wolves are awake, you may secretly peek. If a wolf catches you, they attack you instead of their victim."
+   "text": "While the wolves are awake, you may secretly peek. If a wolf catches you, they attack you instead of their victim.",
+   "brief": {
+    "tell": "While the werewolves are awake, the Little Girl may secretly peek. If a wolf catches her, by pointing to their own eyes and then at her, she is attacked instead of the wolves' victim.",
+    "do": [
+     "The Little Girl is never called; watch her during the wolves' turn.",
+     "If a wolf points to their eyes and then at her, and she was peeking, choose \"Little Girl caught peeking\": she becomes the victim."
+    ],
+    "know": [
+     "Caught but not peeking: nothing happens, the original victim stands.",
+     "Peeking at any other time is a rule break.",
+     "If she is jailed or blocked, she may not peek.",
+     "Protection, healing and infection work on her as usual."
+    ]
+   }
   },
   "bear": {
    "name": "Bear",
    "quote": "Danger.",
-   "text": "Each morning, the narrator tells the village if the bear growls: a wolf is sitting next to you."
+   "text": "Each morning, the narrator tells the village if the bear growls: a wolf is sitting next to you.",
+   "brief": {
+    "tell": "Each morning the narrator tells the village whether the Bear growls. The Bear growls when a wolf sits right next to him.",
+    "do": [
+     "The Bear is never called. At dawn the app tells you to say \"The bear growls\" or \"The bear is silent\"."
+    ],
+    "know": [
+     "Only living neighbours count, after the night's deaths.",
+     "Jail and one-night blocks don't stop him. An infected Bear still tells the truth.",
+     "In Anonymous games a dead Bear is announced as silent every morning, so nobody knows he died."
+    ]
+   }
   },
   "owl": {
    "name": "Owl",
    "quote": "I saw everything.",
    "text": "Each night, point to a player. The narrator shows you if they were woken up tonight.",
    "script": "Owl, wake up… Point to a player… [thumb]…",
-   "sleep": "Owl, go back to sleep."
+   "sleep": "Owl, go back to sleep.",
+   "brief": {
+    "tell": "Each night the Owl wakes last and points at a player. The narrator shows whether that player was woken up during the night: thumb up means yes, thumb down means no.",
+    "do": [
+     "Call the Owl at the very end of the night and tap the player he points at.",
+     "The app shows you which thumb to give."
+    ],
+    "know": [
+     "Counted as woken: everyone called and woken, even with crossed arms (blocked, jailed or used up).",
+     "Not counted: roles skipped on a Priest night, a peeking Little Girl, and players who were only tapped.",
+     "He can't check himself."
+    ]
+   }
   },
   "prince": {
    "name": "Prince",
    "quote": "You can't touch me.",
-   "text": "Nothing can kill you at night. Only the village vote can remove you."
+   "text": "Nothing can kill you at night. Only the village vote can remove you.",
+   "brief": {
+    "tell": "Nothing can kill the Prince at night. Only the village can remove him, by day.",
+    "do": [
+     "The Prince is never called. If he is attacked at night, the app makes sure nothing happens."
+    ],
+    "know": [
+     "When the wolves choose him, the Witch is shown \"nobody\". Attackers are not told.",
+     "An infection or poison on him fails and is used up.",
+     "He can still be executed, shot by the Hunter or removed by a coup. With a Bodyguard in the game, the Bodyguard dies instead, once."
+    ]
+   }
   },
   "musketeer": {
    "name": "Musketeer",
    "quote": "My blade belongs to the crown.",
    "text": "On the first night, you learn who the Prince is. If the Prince is eliminated, you become the new Prince.",
    "script": "Musketeer, wake up… This is your Prince [point]…",
-   "sleep": "Musketeer, go back to sleep."
+   "sleep": "Musketeer, go back to sleep.",
+   "brief": {
+    "tell": "On the first night the Musketeer learns who the Prince is. If the Prince is eliminated, the Musketeer becomes the new Prince.",
+    "do": [
+     "Night 1 only: wake the Musketeer and point at the Prince.",
+     "When the Prince dies, the app makes the Musketeer the new Prince."
+    ],
+    "know": [
+     "If there is a Bodyguard, he saves the Prince first. The Musketeer is promoted only when the Prince actually dies.",
+     "The Musketeer can only be in a game with a Prince."
+    ]
+   }
   },
   "bodyguard": {
    "name": "Bodyguard",
    "quote": "His life before mine.",
    "text": "On the first night, you learn who the Prince is. If the Prince would be eliminated, you are eliminated instead.",
    "script": "Bodyguard, wake up… This is the one you protect [point]…",
-   "sleep": "Bodyguard, go back to sleep."
+   "sleep": "Bodyguard, go back to sleep.",
+   "brief": {
+    "tell": "On the first night the Bodyguard learns who the Prince is. If the Prince would be executed, shot or removed by a coup, the Bodyguard dies instead.",
+    "do": [
+     "Night 1 only: wake the Bodyguard and point at the Prince.",
+     "If a Musketeer later becomes the Prince, wake the Bodyguard once more and point at the new Prince."
+    ],
+    "know": [
+     "It works once, and the Bodyguard dies doing it. An execution saved this way still counts as the day's execution.",
+     "He doesn't save the Prince from a rule-break elimination.",
+     "The Bodyguard can only be in a game with a Prince."
+    ]
+   }
   },
   "knight": {
    "name": "Knight",
    "quote": "I will die for you.",
    "text": "Each night, choose a player to guard. If they are attacked tonight, the attack hits you instead.",
    "script": "Knight, wake up… Who do you guard tonight?…",
-   "sleep": "Knight, go back to sleep."
+   "sleep": "Knight, go back to sleep.",
+   "brief": {
+    "tell": "Each night the Knight chooses a player to guard. If that player is attacked tonight, the attack hits the Knight instead.",
+    "do": [
+     "Tap the player he points at."
+    ],
+    "know": [
+     "He can't guard himself, or the same player two nights in a row.",
+     "If other protection already stops the attack, nothing happens to the Knight.",
+     "The attack moves to him unchanged: a kill (which the Witch may heal) or an infection. Two attacks on the guarded player kill him only once."
+    ]
+   }
   },
   "forger": {
    "name": "Forger",
    "quote": "A shield or a weapon? What do you need?",
    "text": "At night, you may forge a shield or a sword and give it to another player. You have the number of each set by the narrator (normally 1 of each).",
    "script": "Forger, wake up… Shield [flat palm], sword [fist], or nothing?… Point to who receives it…",
-   "sleep": "Forger, go back to sleep."
+   "sleep": "Forger, go back to sleep.",
+   "brief": {
+    "tell": "At night the Forger may make a shield or a sword and give it to another player. A shield stops its holder's next night attack. A sword lets its holder strike one player at night. The Forger normally has one of each.",
+    "do": [
+     "Ask: shield (flat palm), sword (fist) or nothing? Then tap who receives it.",
+     "After he goes back to sleep, tap the receiver and show the sign: flat palm for a shield, fist for a sword.",
+     "Call him every night, even when he has nothing left."
+    ],
+    "know": [
+     "One item per night, never to himself. Items work from the next night.",
+     "The shield's holder is not told when it is used up.",
+     "Items are lost when their holder dies. Every night the app calls the sword holder, who may strike or keep the sword."
+    ]
+   }
   },
   "priest": {
    "name": "Priest",
    "quote": "Heaven, grant us one quiet night.",
    "text": "Once per game, at the start of a night, you may pray. That night nobody can be killed.",
    "script": "Priest, wake up… Do you pray tonight? (nod / shake)…",
-   "sleep": "Priest, go back to sleep."
+   "sleep": "Priest, go back to sleep.",
+   "brief": {
+    "tell": "The Priest wakes first every night. Once in the game, but not on the first night, he may pray: that night nobody can be killed.",
+    "do": [
+     "Call him first and ask: \"Do you pray tonight?\" (nod or shake).",
+     "If he prays, after he sleeps announce: \"Bells ring tonight. No blood will be spilled.\" The app then skips the roles that can't act."
+    ],
+    "know": [
+     "On a prayer night the wolves are woken with crossed arms: no kill or infection. The Dark Wolf and Mystic Wolf still act.",
+     "Skipped that night: the Witch, Avenger Wolf, Lonely Wolf's hunt, Guest, Cat, Hero, Thug and the sword holder.",
+     "Dawn opens with \"The night was quiet.\" Nobody can block his prayer."
+    ]
+   }
   },
   "warden": {
    "name": "Warden",
    "quote": "I will keep an eye on you.",
    "text": "Each night, lock a player in jail. Tonight they cannot use their ability, but nothing can hurt them.",
    "script": "Warden, wake up… Who do you lock up tonight?…",
-   "sleep": "Warden, go back to sleep."
+   "sleep": "Warden, go back to sleep.",
+   "brief": {
+    "tell": "Each night the Warden locks a player in jail. Tonight that player can't use their ability, but nothing can hurt them.",
+    "do": [
+     "Tap the player he points at.",
+     "When the prisoner's role is called later, wake them as usual and show crossed arms."
+    ],
+    "know": [
+     "He can't jail himself, or the same player two nights in a row.",
+     "A jailed wolf wakes with the pack but takes no part; if it is the only wolf, there is no kill.",
+     "Prisoners learn they were blocked, not by whom. Jailing the Devil Wolf is too late to stop tonight's block."
+    ]
+   }
   },
   "wise": {
    "name": "The Wise",
    "quote": "I can't die now. They need me.",
-   "text": "You survive the first wolf attack. If the wolves kill you later, they lose their special powers. If the village executes you, every villager loses their ability."
+   "text": "You survive the first wolf attack. If the wolves kill you later, they lose their special powers. If the village executes you, every villager loses their ability.",
+   "brief": {
+    "tell": "The Wise survives the first wolf attack. If the wolves kill the Wise later, they lose all their special powers. If the village executes the Wise, every villager loses their ability.",
+    "do": [
+     "The Wise is never called. The app tracks the extra life and its effects."
+    ],
+    "know": [
+     "After the first attack, nobody dies and the Witch is shown \"nobody\".",
+     "Wolves losing their powers keep their nightly kill.",
+     "Poison, a sword or the Hunter's shot kill the Wise normally, with no effect.",
+     "If the second attack is an infection, the Wise becomes a wolf and loses this power."
+    ]
+   }
   },
   "diseased": {
    "name": "Diseased",
    "quote": "Illness isn't a bad thing after all.",
-   "text": "If the wolves kill or infect you, they are too sick to hunt the next night."
+   "text": "If the wolves kill or infect you, they are too sick to hunt the next night.",
+   "brief": {
+    "tell": "If the wolves kill or infect the Diseased, they are too sick to hunt the next night.",
+    "do": [
+     "The Diseased is never called.",
+     "The next night, wake the wolves as usual and show crossed arms: no kill, no infection, and no special wolf powers."
+    ],
+    "know": [
+     "Nothing happens if the Diseased was protected or healed.",
+     "Infected players also lose their old village abilities that night."
+    ]
+   }
   },
   "hero": {
    "name": "Hero",
    "quote": "I will take you down with me.",
    "text": "Once per game, at night, point to a player. You attack them, and you die tonight no matter what.",
    "script": "Hero, wake up… Do you take someone with you tonight? Point, or shake your head…",
-   "sleep": "Hero, go back to sleep."
+   "sleep": "Hero, go back to sleep.",
+   "brief": {
+    "tell": "Once in the game, at night, the Hero may point at a player to attack them. The Hero dies at dawn, no matter what.",
+    "do": [
+     "Ask: \"Do you take someone with you tonight?\" He points or shakes his head.",
+     "Call him every night, even after he has used it."
+    ],
+    "know": [
+     "His own death can't be stopped. His attack can be (protection, healing...).",
+     "He can't target himself. He is skipped on a Priest night."
+    ]
+   }
   },
   "thug": {
    "name": "Thug",
    "quote": "A soul for a soul.",
    "text": "When one of your neighbours is eliminated, you get one kill. Use it on any night after that.",
    "script": "Thug, wake up… [thumb up / crossed arms]… Point to your target, or shake your head…",
-   "sleep": "Thug, go back to sleep."
+   "sleep": "Thug, go back to sleep.",
+   "brief": {
+    "tell": "When one of the Thug's neighbours is eliminated, the Thug gets one kill, to use on any later night.",
+    "do": [
+     "Call him every night. Show crossed arms while he is locked, and thumb up on his first unlocked night (the app tells you which).",
+     "Once unlocked he may point at a target or shake his head."
+    ],
+    "know": [
+     "Any neighbour's elimination unlocks him, whatever the cause.",
+     "His attack can be stopped by protection. He can't target himself.",
+     "He is skipped on a Priest night."
+    ]
+   }
   },
   "witcher": {
    "name": "Witcher",
    "quote": "I will hunt you.",
    "text": "Once, in the first 3 nights, set a trap on a player. If they are a wolf, or wolves attack them, a wolf dies.",
    "script": "Witcher, wake up… Do you set your trap? Point, or shake your head…",
-   "sleep": "Witcher, go back to sleep."
+   "sleep": "Witcher, go back to sleep.",
+   "brief": {
+    "tell": "Once in the first three nights, the Witcher sets a trap on a player. If that player is a wolf, or the wolves attack them, a wolf dies.",
+    "do": [
+     "Nights 1 to 3: ask if he sets his trap. Tap the player he points at, or Nobody."
+    ],
+    "know": [
+     "A trapped wolf dies at dawn. If the wolves attack the trapped player, the attack is stopped and their weakest wolf dies instead (a plain Werewolf if there is one).",
+     "He may trap himself. Trap deaths can't be stopped.",
+     "The Lycan is not a wolf for the trap; the Lonely Wolf is. If he is jailed or blocked on Night 3 without a trap, it is lost."
+    ]
+   }
   },
   "dictator": {
    "name": "Dictator",
    "quote": "Nobody knows how to make things better, but I can!",
    "text": "Once per game, before the vote, seize power and shoot one player. If they are a wolf, you become mayor. If not, you both die.",
-   "script": "The Dictator has seized power… [is / is not a wolf]… Night falls."
+   "script": "The Dictator has seized power… [is / is not a wolf]… Night falls.",
+   "brief": {
+    "tell": "Once in the game, before the vote, the Dictator may stand up, say \"I take power\" and shoot a player. If they are a wolf, they die and the Dictator becomes mayor. If not, both die. Either way there is no vote that day.",
+    "do": [
+     "During the day, before voting starts, use \"Dictator: coup\" in the app and tap his target.",
+     "Announce the result, then night falls."
+    ],
+    "know": [
+     "Infected and turned players count as wolves; the Lycan and the Minion don't.",
+     "He can't do it while paralysed. If he shoots the Prince, the Bodyguard steps in."
+    ]
+   }
   },
   "guest": {
    "name": "Guest",
    "quote": "Can I stay for the night?",
    "text": "At night, visit a player. If the wolves attack you or your host, you both die. If your host is a wolf, you die.",
    "script": "Guest, wake up… Who do you visit tonight?…",
-   "sleep": "Guest, go back to sleep."
+   "sleep": "Guest, go back to sleep.",
+   "brief": {
+    "tell": "Each night the Guest visits a player. If the wolves attack the Guest or the host, both die. If the host is a wolf, the Guest dies.",
+    "do": [
+     "Tap the player the Guest visits. They must visit someone."
+    ],
+    "know": [
+     "Only the pack's attack counts, and only if it isn't stopped or healed.",
+     "Infected and turned players count as wolves; the Lycan and the Minion are safe hosts.",
+     "With a Seer in the game, the Guest is only called on even nights. On a Priest night the Guest is skipped."
+    ]
+   }
   },
   "lawyer": {
    "name": "Lawyer",
    "quote": "They must be innocent.",
    "text": "On the first night, choose 2 clients. Keep them alive. If both of them die, you die too, and you lose.",
    "script": "Lawyer, wake up… Point to your two clients…",
-   "sleep": "Lawyer, go back to sleep."
+   "sleep": "Lawyer, go back to sleep.",
+   "brief": {
+    "tell": "On the first night the Lawyer chooses two clients. If both clients die, the Lawyer dies too and loses.",
+    "do": [
+     "Night 1 only: tap the two players he points at."
+    ],
+    "know": [
+     "Clients are not told, and may be wolves. He can't choose himself.",
+     "If he dies some other way first, he still wins with the village."
+    ]
+   }
   },
   "judge": {
    "name": "Judge",
    "quote": "Let there be justice.",
    "text": "Once per game, before the vote, give your secret sign. There is no vote today and night falls.",
    "script": "Judge, wake up… Show me your secret sign…",
-   "sleep": "Judge, go back to sleep."
+   "sleep": "Judge, go back to sleep.",
+   "brief": {
+    "tell": "Once in the game, before the vote, the Judge may give the narrator a secret sign. Then there is no vote that day and night falls.",
+    "do": [
+     "Night 1: wake the Judge and agree on a secret hand sign.",
+     "By day, if you see the sign before voting starts, use \"Judge: no vote today\" and announce: \"The judge has spoken. There will be no vote today.\" Don't say who."
+    ],
+    "know": [
+     "He can't do it while paralysed.",
+     "After a Dictator's coup there is no vote anyway."
+    ]
+   }
   },
   "doppelganger": {
    "name": "Doppelganger",
    "quote": "I am you.",
    "text": "Every other night, point to a player. Tonight only, you use their ability.",
    "script": "Doppelganger, wake up… Point to the player you become tonight… [show card]…",
-   "sleep": "Doppelganger, go back to sleep. [Call him again in that role's turn]"
+   "sleep": "Doppelganger, go back to sleep. [Call him again in that role's turn]",
+   "brief": {
+    "tell": "Every other night (nights 2, 4, 6…) the Doppelganger points at a player and uses that player's night ability for that night only.",
+    "do": [
+     "Call him every night. On odd nights show crossed arms.",
+     "On even nights, tap the player he points at and show him their card.",
+     "Call him again in that role's turn: the app does this for you."
+    ],
+    "know": [
+     "Nothing happens if the target has no night ability, is a wolf or a Neutral, or their role can't act tonight.",
+     "He can't copy the Priest. Copying the Robber, Faceless Villager, Lady or Fool does nothing.",
+     "He gets fresh uses for the night, like his own potion when copying the Witch."
+    ]
+   }
   },
   "faceless_villager": {
    "name": "Faceless Villager",
    "quote": "Who am I?",
    "text": "Once, in the first 3 nights, point to a player. You become their role. If they are a wolf, you become a wolf.",
    "script": "Faceless Villager, wake up… Do you take someone's face? Point, or shake your head… [show card]…",
-   "sleep": "Faceless Villager, go back to sleep."
+   "sleep": "Faceless Villager, go back to sleep.",
+   "brief": {
+    "tell": "Once in the first three nights, the Faceless Villager points at a player and becomes their role for good. If that player is a wolf, the Faceless Villager becomes a wolf.",
+    "do": [
+     "Nights 1 to 3: ask if he takes someone's face. Tap the player, then show him the card."
+    ],
+    "know": [
+     "Copying a wolf makes him a plain Werewolf; he joins the pack the next night.",
+     "Copying a Neutral fails and is used up: he stays a plain Villager.",
+     "A village role starts with fresh uses; the original keeps theirs. Never chosen: plain Villager."
+    ]
+   }
   },
   "robber": {
    "name": "Robber",
    "quote": "Sorry, but I need it to survive.",
    "text": "Once, in the first 3 nights, steal a villager's role. They become a plain Villager.",
    "script": "Robber, wake up… Do you rob someone? Point, or shake your head… [show card / crossed arms]…",
-   "sleep": "Robber, go back to sleep."
+   "sleep": "Robber, go back to sleep.",
+   "brief": {
+    "tell": "Once in the first three nights, the Robber may steal another villager's role. The victim becomes a plain Villager.",
+    "do": [
+     "Nights 1 to 3: ask if he robs someone. Tap the player.",
+     "Success: show him the card. After he sleeps, tap the victim and put a flat hand on your chest: \"you are now a plain Villager\".",
+     "Failure: show crossed arms; he may try again another night."
+    ],
+    "know": [
+     "It fails on a wolf, the Minion, a Neutral, an infected player or a role without an ability.",
+     "He gets only the uses that were left."
+    ]
+   }
   },
   "lady": {
    "name": "The Lady",
    "quote": "Family is important.",
    "text": "Once, in the first 3 nights, choose a husband. When he is eliminated, you take his role.",
    "script": "Lady, wake up… Do you choose your husband? Point, or shake your head…",
-   "sleep": "Lady, go back to sleep."
+   "sleep": "Lady, go back to sleep.",
+   "brief": {
+    "tell": "Once in the first three nights, the Lady chooses a husband. When he is eliminated, she takes his role.",
+    "do": [
+     "Nights 1 to 3: ask if she chooses her husband. Tap the player.",
+     "When the husband dies, tap her at the start of the next night and show her the card (the app reminds you)."
+    ],
+    "know": [
+     "The husband is not told.",
+     "She takes only the role, never his bonds (Lover, client, cult...). If he was infected, she gets his role without the infection.",
+     "If her husband was a wolf or a Neutral, she becomes that role."
+    ]
+   }
   },
   "fool": {
    "name": "The Fool",
    "quote": "Haha, I want to be this.",
    "text": "The narrator shows you 3 roles that aren't in the game. By the end of Night 3, pick one and become it.",
    "script": "Fool, wake up… These are your choices [show 3]… Point to one, or shake your head…",
-   "sleep": "Fool, go back to sleep."
+   "sleep": "Fool, go back to sleep.",
+   "brief": {
+    "tell": "The narrator shows the Fool three roles that aren't in the game. By the end of the third night, the Fool picks one and becomes it.",
+    "do": [
+     "Night 1: show the three roles the app offers.",
+     "Nights 1 to 3: ask him to point at one or shake his head. Tap his choice."
+    ],
+    "know": [
+     "The new role starts with fresh uses, from the next night.",
+     "Not chosen by Night 3: he stays a plain Villager."
+    ]
+   }
   },
   "drunk": {
    "name": "Drunk",
    "quote": "Oh! Right.",
-   "text": "You start as a plain Villager. When the first villager falls, you sober up and take their role."
+   "text": "You start as a plain Villager. When the first villager falls, you sober up and take their role.",
+   "brief": {
+    "tell": "The Drunk starts as a plain Villager. When the first villager falls, the Drunk sobers up and takes that player's role.",
+    "do": [
+     "The Drunk is never called until he sobers up. Then tap him at the start of the next night and show him the new card (the app reminds you)."
+    ],
+    "know": [
+     "Infected players don't count. If a plain Villager or Lycan falls first, he stays plain all game.",
+     "The role starts with fresh uses."
+    ]
+   }
   },
   "triple_face": {
    "name": "Triple Face",
    "quote": "I am a magical being.",
    "text": "Night 1 you are the Seer. Night 2 you are the Witch, with one heal and one poison for that night. From Night 3 on, you are the Hunter.",
    "script": "Triple Face, wake up… [Night 1: point to a player… thumb] [Night 2: this player is about to die… heal? poison?]…",
-   "sleep": "Triple Face, go back to sleep."
+   "sleep": "Triple Face, go back to sleep.",
+   "brief": {
+    "tell": "Triple Face has three faces. Night 1 she is the Seer and checks one player. Night 2 she is the Witch, with one heal and one poison for that night. From Night 3 she is the Hunter: when she is eliminated, she shoots a player.",
+    "do": [
+     "Night 1: call her in the Seer's turn and run a Seer check.",
+     "Night 2: call her in the Witch's turn. She may use both potions.",
+     "From Night 3: if she is eliminated, she shoots like the Hunter."
+    ],
+    "know": [
+     "Unused potions vanish after Night 2. If the Priest prays on Night 2, she loses her Witch night.",
+     "She doesn't count as the Seer for the Mystic Wolf.",
+     "Eliminated before Night 3: no shot."
+    ]
+   }
   },
   "cupid": {
    "name": "Cupid",
    "quote": "Fall in love, fall together.",
    "text": "Once, in the first 3 nights, choose 2 players to fall in love. You may choose yourself. If one Lover dies, the other dies too.",
    "script": "Cupid, wake up… Point to the two players who fall in love…",
-   "sleep": "Cupid, go back to sleep… [tap both] Lovers, open your eyes and see each other… Lovers, go back to sleep."
+   "sleep": "Cupid, go back to sleep… [tap both] Lovers, open your eyes and see each other… Lovers, go back to sleep.",
+   "brief": {
+    "tell": "Once in the first three nights, Cupid makes two players fall in love; Cupid may be one of them. If one Lover dies, the other dies too.",
+    "do": [
+     "Ask Cupid to point at the two players and tap them.",
+     "After Cupid sleeps, tap both Lovers: they open their eyes and see each other, then go back to sleep."
+    ],
+    "know": [
+     "The Lovers learn only who their partner is.",
+     "If they are on different teams, they win together as the last two alive. They aren't told this.",
+     "The second death can't be stopped."
+    ]
+   }
   },
   "cursed": {
    "name": "Cursed",
    "quote": "Don't kill me, I am cursed.",
-   "text": "You are a villager. If the wolves attack you, you don't die: you become a wolf."
+   "text": "You are a villager. If the wolves attack you, you don't die: you become a wolf.",
+   "brief": {
+    "tell": "The Cursed is a villager. If the wolves attack the Cursed, the Cursed doesn't die but becomes a wolf.",
+    "do": [
+     "The Cursed is never called at first.",
+     "If the wolves attack them, tap them at the end of the night and make the wolf sign (the app reminds you). From the next night they wake with the pack."
+    ],
+    "know": [
+     "Nobody dies from that attack; the Witch is shown \"nobody\".",
+     "If protected, they don't turn. Poison, a sword or an execution kill them normally.",
+     "Once turned, every check sees them as a wolf, even the Seer."
+    ]
+   }
   },
   "wild_child": {
    "name": "Wild Child",
    "quote": "I don't know what would happen if I lose my father.",
    "text": "On the first night, choose a father. If he is eliminated, you become a wolf.",
    "script": "Wild Child, wake up… Point to your father…",
-   "sleep": "Wild Child, go back to sleep."
+   "sleep": "Wild Child, go back to sleep.",
+   "brief": {
+    "tell": "On the first night the Wild Child chooses a father. If the father is eliminated, the Wild Child becomes a wolf.",
+    "do": [
+     "Night 1: tap the player the Wild Child points at.",
+     "When the father dies, tap the Wild Child at the start of the next night and make the wolf sign. From then on they wake with the pack."
+    ],
+    "know": [
+     "The father is not told. A wolf father still counts.",
+     "Once turned, every check sees them as a wolf, even the Seer."
+    ]
+   }
   },
   "ghost": {
    "name": "Ghost",
    "quote": "Wait, I am still here?",
    "text": "When you are eliminated, you stay as a ghost. Each morning, give the narrator one letter as a clue.",
    "script": "Ghost, wake up… Show me your letter…",
-   "sleep": "Ghost, go back to sleep."
+   "sleep": "Ghost, go back to sleep.",
+   "brief": {
+    "tell": "When the Ghost is eliminated, they stay as a ghost. Each morning the Ghost gives the narrator one letter as a clue.",
+    "do": [
+     "Each dawn after the Ghost's death, before the village wakes, let them point at one letter, and type it in the app.",
+     "Announce it after the deaths: \"The ghost whispers: R.\""
+    ],
+    "know": [
+     "One letter only: no words or signals, or that day's letter is cancelled.",
+     "The Ghost can't talk or vote. No ghost after a rule-break elimination.",
+     "An infected Ghost whispers for the wolves."
+    ]
+   }
   },
   "troublemaker": {
    "name": "Troublemaker",
    "quote": "Let there be chaos.",
    "text": "Each night, you wake last and choose 2 players. Any attack aimed at one of them tonight hits the other instead.",
    "script": "Troublemaker, wake up… Point to two players, or shake your head…",
-   "sleep": "Troublemaker, go back to sleep."
+   "sleep": "Troublemaker, go back to sleep.",
+   "brief": {
+    "tell": "Each night the Troublemaker wakes near the end and chooses two players. Any attack aimed at one of them tonight hits the other instead.",
+    "do": [
+     "Tap the two players, or Nobody if he shakes his head."
+    ],
+    "know": [
+     "Attacks move: the wolves' kill or infection, the lone hunt, poison, a sword, the Hero, the Thug.",
+     "Protection, heals, jail, shields and guards stay where they were.",
+     "He may include himself."
+    ]
+   }
   },
   "puppeteer": {
    "name": "Puppeteer",
    "quote": "Those who have power never use it well.",
    "text": "Once per game, take control: choose who the Seer checks, or who the Witch poisons, tonight.",
    "script": "Puppeteer, wake up… Thumb for sight, fist for poison, or shake your head… Point to the target…",
-   "sleep": "Puppeteer, go back to sleep."
+   "sleep": "Puppeteer, go back to sleep.",
+   "brief": {
+    "tell": "Once in the game, the Puppeteer may take control for one night: choose who the Seer checks, or who the Witch poisons.",
+    "do": [
+     "Ask: thumb for the Seer, fist for the poison, or a shake of the head. Then tap the target.",
+     "Seer control: in her turn, point at the Puppeteer's target, then show her the thumb.",
+     "Poison control: show the Witch a fist, then crossed arms. She can't heal that night."
+    ],
+    "know": [
+     "If that role is dead, blocked, out of poison or not acting tonight, show crossed arms: it isn't used up.",
+     "The Seer may be made to check herself, and the Witch to poison herself."
+    ]
+   }
   },
   "raven": {
    "name": "Raven",
    "quote": "I don't like you.",
    "text": "Each day, just before the vote, everyone naps and you choose a player. They start the vote with 2 votes against them.",
    "script": "Village, close your eyes… Raven, wake up and point…",
-   "sleep": "Raven, go back to sleep… Village, wake up."
+   "sleep": "Raven, go back to sleep… Village, wake up.",
+   "brief": {
+    "tell": "Each day, just before the vote, everyone naps and the Raven chooses a player. That player starts the vote with two votes against them.",
+    "do": [
+     "Before the vote: \"Village, close your eyes… Raven, wake up and point… Raven, go back to sleep… Village, wake up.\"",
+     "Use \"Raven: mark a player\" in the app, and announce: \"The raven sits on [name]'s roof: 2 votes against.\" Or \"No raven today\"."
+    ],
+    "know": [
+     "He may mark the same player on several days, but not himself.",
+     "The two votes count for the execution, but not toward the three votes needed for a defence speech."
+    ]
+   }
   },
   "cat": {
    "name": "Cat",
    "quote": "You think you can kill me and escape?",
    "text": "If the wolves attack you, you survive. The next night you see who the wolves are, choose one, and take them down with you.",
    "script": "Cat, wake up… These are the wolves [point]… Choose one…",
-   "sleep": "Cat, go back to sleep."
+   "sleep": "Cat, go back to sleep.",
+   "brief": {
+    "tell": "If the wolves attack the Cat, she survives. The next night she sees who the wolves are, chooses one, and both die at dawn.",
+    "do": [
+     "Announce at dawn: \"The cat was attacked and survived\", without her name.",
+     "The next night, wake her, point at every wolf, and tap the one she chooses. She must choose."
+    ],
+    "know": [
+     "If she is eliminated before scratching, she scratches right away: everyone closes their eyes, she sees the wolves and chooses one.",
+     "An infection counts as her attack: she isn't infected.",
+     "A second wolf attack kills her normally. She is skipped on a Priest night."
+    ]
+   }
   },
   "sheep": {
    "name": "Sheep",
    "quote": "You sacrifice me? You get cursed.",
    "text": "If a vote is tied, you are executed instead, and you name the next Sheep.",
-   "script": "The vote is tied. The Sheep is sacrificed. Sheep, point to the next Sheep."
+   "script": "The vote is tied. The Sheep is sacrificed. Sheep, point to the next Sheep.",
+   "brief": {
+    "tell": "If a vote is tied, the Sheep is executed instead and names the next Sheep.",
+    "do": [
+     "On a tie the app sacrifices the Sheep: \"The vote is tied. The Sheep is sacrificed.\"",
+     "Ask the Sheep to point at the next Sheep and tap them."
+    ],
+    "know": [
+     "Being the Sheep doesn't change your role or team.",
+     "If the Sheep dies another way, they still name the next one. After a rule break, the chain ends."
+    ]
+   }
   },
   "hoodlum": {
    "name": "Hoodlum",
    "quote": "Why? you ask.",
    "text": "On the first night, choose 2 players. If both are eliminated before the game ends and you are still alive, you win.",
    "script": "Hoodlum, wake up… Point to your two targets…",
-   "sleep": "Hoodlum, go back to sleep."
+   "sleep": "Hoodlum, go back to sleep.",
+   "brief": {
+    "tell": "On the first night the Hoodlum secretly chooses two players. If both are eliminated and the Hoodlum is still alive at the end, the Hoodlum wins too.",
+    "do": [
+     "Night 1 only: tap the two players he points at."
+    ],
+    "know": [
+     "The targets are not told. He can't choose himself.",
+     "He wins alongside the winning team, and doesn't stop anyone else from winning."
+    ]
+   }
   },
   "angel": {
    "name": "Angel",
    "quote": "Let me go and live in peace.",
-   "text": "If the village votes you out on the first voting day, you win alone and everyone else loses. If not, you become a plain villager."
+   "text": "If the village votes you out on the first voting day, you win alone and everyone else loses. If not, you become a plain villager.",
+   "brief": {
+    "tell": "If the village votes the Angel out on the first voting day, the Angel wins alone and everyone else loses. If not, the Angel becomes a plain villager.",
+    "do": [
+     "The Angel is never called. The app checks the first voting day."
+    ],
+    "know": [
+     "Only an execution by vote counts, not night kills, the Hunter's shot, a coup or a Sheep sacrifice.",
+     "A day cancelled by the Judge or a coup isn't the first voting day.",
+     "After surviving that day the Angel is a plain Villager, but isn't told."
+    ]
+   }
   },
   "sect_leader": {
    "name": "Sect Leader",
    "quote": "Join my cult.",
    "text": "Each night, secretly recruit a player into your cult. When every other living player belongs to the cult, you sacrifice them all and win alone.",
    "script": "Sect Leader, wake up… Who joins your cult tonight?…",
-   "sleep": "Sect Leader, go back to sleep."
+   "sleep": "Sect Leader, go back to sleep.",
+   "brief": {
+    "tell": "Each night the Sect Leader secretly recruits a player into the cult. When every other living player belongs to the cult, the Sect Leader wins alone.",
+    "do": [
+     "Tap the player he points at."
+    ],
+    "know": [
+     "Recruits are not told and keep playing for their team.",
+     "Protection doesn't stop a recruit, but jail or a block does.",
+     "If the Sect Leader dies, the cult is over."
+    ]
+   }
   },
   "dark_cupid": {
    "name": "Dark Cupid",
    "quote": "Spread love and kill it.",
    "text": "Once, in the first 3 nights, make 2 players fall in love. You win if both Lovers are dead before the game ends.",
    "script": "Dark Cupid, wake up… Point to the two players who fall in love…",
-   "sleep": "Dark Cupid, go back to sleep… [tap both] Lovers, open your eyes…"
+   "sleep": "Dark Cupid, go back to sleep… [tap both] Lovers, open your eyes…",
+   "brief": {
+    "tell": "Once in the first three nights, Dark Cupid makes two players fall in love. Dark Cupid wins if both Lovers die before the game ends.",
+    "do": [
+     "Tap the two players he points at.",
+     "After he sleeps, tap both Lovers: they see each other, then go back to sleep."
+    ],
+    "know": [
+     "His Lovers follow Cupid's rules: if one dies, the other dies too.",
+     "He can't choose himself or a player who is already a Lover.",
+     "He wins alongside the winning team, alive or dead."
+    ]
+   }
   },
   "rat": {
    "name": "Rat",
    "quote": "Let there be the plague.",
    "text": "Each night, infect a player with the plague. Three days later they die. If every other living player carries the plague, you win alone.",
    "script": "Rat, wake up… Who do you infect tonight?…",
-   "sleep": "Rat, go back to sleep."
+   "sleep": "Rat, go back to sleep.",
+   "brief": {
+    "tell": "Each night the Rat gives the plague to a player. Three nights later that player dies. If every other living player has the plague, the Rat wins alone.",
+    "do": [
+     "Tap the player he points at.",
+     "At dawn the app tells you who dies: \"[name] died of the plague.\""
+    ],
+    "know": [
+     "Plagued players are not told. Nothing stops it except the Doctor.",
+     "If the Rat dies, the plague still kills on schedule. A Priest night delays it by one night."
+    ]
+   }
   },
   "doctor": {
    "name": "Doctor",
    "quote": "Let me have a look at you.",
    "text": "Each night, examine a player. If they carry the plague, you cure them.",
    "script": "Doctor, wake up… Who do you examine tonight?… [thumb]…",
-   "sleep": "Doctor, go back to sleep."
+   "sleep": "Doctor, go back to sleep.",
+   "brief": {
+    "tell": "Each night the Doctor examines a player. If they have the plague, the Doctor cures them.",
+    "do": [
+     "Tap the player he points at. Show thumb up if they had the plague (now cured), thumb down if not."
+    ],
+    "know": [
+     "He may examine himself, and cure someone infected the same night.",
+     "A cured player can catch the plague again.",
+     "The Doctor can only be in a game with the Rat."
+    ]
+   }
   },
   "lonely_wolf": {
    "name": "Lonely Wolf",
    "quote": "I will kill them all.",
    "text": "You hunt with the wolves, but they don't know you're alone. Every other night, you also kill anyone you like. Be the last one alive.",
    "script": "Lonely Wolf, wake up… Choose your prey…",
-   "sleep": "Lonely Wolf, go back to sleep."
+   "sleep": "Lonely Wolf, go back to sleep.",
+   "brief": {
+    "tell": "The Lonely Wolf hunts with the pack, but the other wolves don't know the Lonely Wolf is playing alone. Every other night (nights 1, 3, 5…) the Lonely Wolf also kills anyone, even a wolf. To win, the Lonely Wolf must be the last player alive.",
+    "do": [
+     "Wake the Lonely Wolf with the pack like a normal wolf.",
+     "On odd nights, call them alone afterwards and tap their prey."
+    ],
+    "know": [
+     "Every check sees the Lonely Wolf as a wolf.",
+     "While the Lonely Wolf lives, no team can win.",
+     "The lone hunt is skipped on a Priest night."
+    ]
+   }
   },
   "minion": {
    "name": "Minion",
    "quote": "Let me help you, my lords.",
    "text": "You are human, but you serve the wolves. On the first night you learn who they are. They don't know who you are.",
    "script": "Wolves, keep your eyes closed and raise your thumb… Minion, wake up and see your masters…",
-   "sleep": "Minion, go back to sleep. Wolves, lower your thumbs."
+   "sleep": "Minion, go back to sleep. Wolves, lower your thumbs.",
+   "brief": {
+    "tell": "The Minion is human but serves the wolves. On the first night the Minion learns who the wolves are; the wolves don't know who the Minion is.",
+    "do": [
+     "Night 1 only: \"Wolves, keep your eyes closed and raise your thumb… Minion, wake up and see your masters… Minion, go back to sleep. Wolves, lower your thumbs.\""
+    ],
+    "know": [
+     "Every check sees the Minion as not a wolf. The wolves may kill the Minion.",
+     "The Minion wins with the wolves, alive or dead.",
+     "An infected Minion becomes a full wolf."
+    ]
+   }
   },
   "devil_wolf": {
    "name": "Devil Wolf",
