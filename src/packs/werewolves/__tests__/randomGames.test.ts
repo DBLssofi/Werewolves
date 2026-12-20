@@ -3,7 +3,7 @@
  * looking for contradictions: crashes, stuck games, dead players acting or coming back,
  * offered choices the rules then refuse, wrong win results.
  */
-import { createRng } from '@/engine/setup';
+import { createRng, validateSetup } from '@/engine/setup';
 import { isWolf, newPlayer, type GameState } from '@/engine/state';
 import { DEFAULT_SETTINGS } from '@/engine/types';
 import { callSpec, targetChoices, toAction } from '../callForms';
@@ -83,10 +83,41 @@ interface Finding {
   seed: number;
 }
 
-function play(seed: number, findings: Finding[]): { over: boolean; days: number } {
+/**
+ * Custom mode: any deck the setup screen accepts, however lopsided (no wolves, only wolves,
+ * mostly Neutrals, up to 50 players). Retries until `validateSetup` finds no problem.
+ */
+function customRoles(rng: Rng, n: number): string[] {
+  for (;;) {
+    const shape = rng();
+    const wolfCount = shape < 0.15 ? 0 : shape < 0.25 ? n : shape < 0.35 ? n - 1 : Math.floor(rng() * (n + 1));
+    const wolves = ROLES.filter((r) => r.team === 'werewolf');
+    const others = ROLES.filter((r) => r.team !== 'werewolf');
+    const neutralHeavy = rng() < 0.3;
+    const list: string[] = [];
+    const add = (id: string) => {
+      const r = getRole(id);
+      if (r.copies !== 'unlimited' && list.filter((x) => x === id).length >= r.copies) return;
+      const k = Math.max(1, list.includes(id) ? 1 : (r.minCopies ?? 1));
+      if (list.length + k > n) return;
+      for (let i = 0; i < k; i++) list.push(id);
+    };
+    let guard = 0;
+    while (list.length < wolfCount && guard++ < 300) add(pick(rng, wolves).id);
+    while (list.length < wolfCount) list.push('werewolf');
+    guard = 0;
+    const pool = neutralHeavy ? others.filter((r) => r.team === 'neutral') : others;
+    while (list.length < n && guard++ < 600) add(pick(rng, pool.length > 0 && rng() < 0.8 ? pool : others).id);
+    while (list.length < n) list.push(wolfCount === n ? 'werewolf' : 'villager');
+    const counts = [...new Set(list)].map((roleId) => ({ roleId, count: list.filter((x) => x === roleId).length }));
+    if (validateSetup(n, counts, (id) => ROLES.find((r) => r.id === id)).length === 0) return list;
+  }
+}
+
+function play(seed: number, findings: Finding[], custom = false): { over: boolean; days: number } {
   const rng = createRng(seed);
-  const n = 8 + Math.floor(rng() * 13);
-  const roles = randomRoles(rng, n);
+  const n = custom ? 8 + Math.floor(rng() * 43) : 8 + Math.floor(rng() * 13);
+  const roles = custom ? customRoles(rng, n) : randomRoles(rng, n);
   let s = newSession(gameOf(roles, seed, rng));
   const isOver = () => s.state.phase.kind === 'over';
   const note = (kind: string, detail: string) => findings.push({ kind, detail: `${detail} [roles: ${roles.join(',')}]`, seed });
@@ -300,16 +331,24 @@ function play(seed: number, findings: Finding[]): { over: boolean; days: number 
   return { over: true, days: 0 };
 }
 
-test('random games show no contradictions', () => {
+function runGames(custom: boolean, games: number) {
   const findings: Finding[] = [];
   let crashes = 0;
-  for (let seed = 1; seed <= GAMES; seed++) {
+  for (let seed = 1; seed <= games; seed++) {
     try {
-      play(seed, findings);
+      play(custom ? 100000 + seed : seed, findings, custom);
     } catch {
       crashes++;
     }
   }
+  return { findings, crashes };
+}
+
+test.each([
+  ['random games', false, GAMES],
+  ['Custom-mode games (lopsided decks, up to 50 players)', true, Math.ceil(GAMES / 2)],
+] as const)('%s show no contradictions', (_name, custom, games) => {
+  const { findings, crashes } = runGames(custom, games);
   const byKind = new Map<string, Finding[]>();
   for (const f of findings) byKind.set(f.kind, [...(byKind.get(f.kind) ?? []), f]);
   const report = [...byKind.entries()]
@@ -318,7 +357,7 @@ test('random games show no contradictions', () => {
   if (process.env.SIM_REPORT) {
     const nights = stats.rounds.sort((a, b) => a - b);
     console.log(
-      `games ${GAMES}, crashes ${crashes}\n${report}\n` +
+      `games ${games}, crashes ${crashes}\n${report}\n` +
         `results ${JSON.stringify(Object.fromEntries(stats.results))}\nnights: median ${nights[nights.length >> 1]}, max ${nights[nights.length - 1]}\n` +
         `self offered: ${[...stats.selfOffered].sort().join(' ')}\n` +
         `most uses in one game: ${[...stats.maxUses].sort().map(([k, v]) => `${k}=${v}`).join(' ')}`,

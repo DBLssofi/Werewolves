@@ -149,7 +149,9 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
 ## Next steps
 1. Done 2026-12-20: 28 scripted test games (`scriptedGames.test.ts`, harness `__tests__/table.ts`), every role at least once; a test fails if a role is left out.
 2. Done 2026-12-19: the web app works on the user's iPhone, offline too.
-3. Test Custom mode and special roles.
+3. Done 2026-12-20: Custom mode tested (random games now also play lopsided Custom decks up to 50 players; the setup screen
+   blocks bans correctly). Open: a deck with no wolves is allowed (Rulebook: "the narrator may pick any roles") and ends at
+   the first dawn; the spec's "saved presets" for Custom mode are not built yet.
 4. Arabic: right-to-left layout, a font with Arabic letters, zero letter spacing.
 5. Done 2026-12-20: the user confirmed the narrator lines for Triple Face and Shadow Wolf.
 6. Done 2026-12-20: the first mayor election is logged "Before the first night" (log time night 0), not under Night 1.
