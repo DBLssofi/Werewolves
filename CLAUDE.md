@@ -102,8 +102,8 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
   ears, Hunter's crossbow...). 512 px WebP with transparency, about 40 KB; the frame fills the middle 1/1.3 of the square.
   Made in the user's Gemini app (portraits and frames separately, then the frame break as an edit), framed and cut out with
   scripts. Done: the 8 classic roles (Villager, Werewolf, Alpha Wolf, Dark Wolf, Seer, Witch, Salvator, Hunter) and 7 wolves
-  (Avenger, Devil, Dream, Mystic, Echo, Shadow, Sneaky). Since 2026-12-20 each picture is one Gemini request with a finished card
-  (the Witch) attached as style reference; Gemini's app allows only a few pictures before a cooldown.
+  (Avenger, Devil, Dream, Mystic, Echo, Shadow, Sneaky); then (2026-12-20) the Lonely Wolf, Minion, Apprentice Seer, Beholder, Aura Seer and P.I. Since 2026-12-20 each picture is one Gemini request with a finished card
+  (the Witch) attached as style reference; Gemini's app allows only a few pictures before a cooldown; it often answers "out of tool calls" first, and a short "please create it now" retry in the same chat usually works. Its save dialog can't write to the scratchpad: save to Downloads, then move.
   The Salvator is a young, silver-haired, blessed man with a halo, not a warrior (user, 2026-12-20).
 - Player count screen (2026-12-20, `app/setup/players.tsx`, `src/ui/PlayerTable.tsx`): one small card back dealt around the
   inked moon per player, turned to face the middle, the suggested wolves glowing red; the number sits on the moon. Holding
@@ -153,7 +153,7 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
 4. Arabic: right-to-left layout, a font with Arabic letters, zero letter spacing.
 5. Done 2026-12-20: the user confirmed the narrator lines for Triple Face and Shadow Wolf.
 6. Done 2026-12-20: the first mayor election is logged "Before the first night" (log time night 0), not under Night 1.
-7. Done 2026-12-20: role card redesign and pictures for the 8 classic roles and 7 wolves. Still to do: the Lonely Wolf, then the other 48 roles
+7. Done 2026-12-20: role card redesign and pictures for the 8 classic roles and 7 wolves. Still to do: the other 43 roles, next the Lycan
    (same process, in batches for the user to review); decide whether the start, deal and game-over screens also get the corner moon.
 8. Inked pictures for the 6 How to play chapters (they borrow role portraits for now, `src/ui/rulePictures.ts`).
 9. Translations, Play Store account and material, Google closed test, release.
