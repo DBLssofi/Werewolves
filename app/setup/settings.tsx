@@ -2,17 +2,19 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { useGame } from '@/state/GameStore';
-import { Button, Counter, OptionRow, Screen, TopBar, Txt } from '@/ui/kit';
+import { Button, Counter, OptionRow, Panel, Screen, TopBar, Txt } from '@/ui/kit';
+import { space } from '@/ui/theme';
 import { useNames } from '@/ui/useNames';
 
+/** One question in an inked panel: the question in gold, the choices under it. */
 function Group(props: { title: string; children: React.ReactNode }) {
   return (
-    <View style={{ gap: 4 }}>
-      <Txt variant="label" tone="muted">
+    <Panel style={{ gap: space.xs }}>
+      <Txt variant="option" tone="gold" style={{ marginBottom: space.xs }}>
         {props.title}
       </Txt>
       {props.children}
-    </View>
+    </Panel>
   );
 }
 
@@ -38,7 +40,7 @@ export default function Settings() {
       top={<TopBar title={t('settings.title')} backLabel={t('common.back')} onBack={() => router.back()} />}
       bottom={<Button label={t('common.confirm')} onPress={() => router.push('/setup/mode')} />}
     >
-      <View style={{ marginTop: 80, gap: 24 }}>
+      <View style={{ gap: space.lg }}>
         <Group title={t('settings.timer')}>
           <OptionRow label={t('settings.timerOff')} selected={s.discussionTimer === 'off'} onPress={() => pick('discussionTimer', 'off')} />
           <OptionRow label={t('settings.timerPerPerson')} selected={s.discussionTimer === 'perPerson'} onPress={() => pick('discussionTimer', 'perPerson')} />

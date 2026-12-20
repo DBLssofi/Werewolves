@@ -2,7 +2,7 @@
  * The shared building blocks, matching the Figma components (Button, Option, Counter, Seat, Card, Top bar).
  * Layout uses start/end (not left/right) so screens mirror correctly in Arabic.
  */
-import React, { useId, useState, type ReactNode } from 'react';
+import React, { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
@@ -201,14 +201,37 @@ export function Counter(props: { value: number; min: number; max: number; onChan
   );
 }
 
-function StepButton(props: { glyph: string; label: string; onPress: () => void; disabled: boolean; small?: boolean }) {
-  const size = props.small ? 40 : touch;
+/**
+ * A + or − ink button. A tap steps once; holding it keeps stepping, fast, until released
+ * (going from 8 to 40 players one tap at a time is tedious).
+ */
+export function StepButton(props: { glyph: string; label: string; onPress: () => void; disabled: boolean; small?: boolean; size?: number }) {
+  const size = props.size ?? (props.small ? 40 : touch);
+  // The latest onPress: each step re-renders the parent with a new value, and the repeat must use it.
+  const step = useRef(props.onPress);
+  step.current = props.onPress;
+  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const stop = () => {
+    if (timer.current) clearInterval(timer.current);
+    timer.current = null;
+  };
+  useEffect(() => stop, []);
+  useEffect(() => {
+    if (props.disabled) stop();
+  }, [props.disabled]);
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={props.label}
       disabled={props.disabled}
       onPress={props.onPress}
+      onLongPress={() => {
+        step.current();
+        stop();
+        timer.current = setInterval(() => step.current(), 90);
+      }}
+      delayLongPress={350}
+      onPressOut={stop}
       hitSlop={6}
       style={({ pressed }) => [
         styles.step,

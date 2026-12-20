@@ -263,7 +263,7 @@
   }
  },
  "players": {
-  "title": "Select number of players",
+  "title": "How many players?",
   "hint": "{{wolves}} werewolves suggested"
  },
  "settings": {
@@ -328,7 +328,10 @@
    "tooManyCopies": "Too many copies of {{role}}.",
    "tooFewCopies": "{{role}} needs at least {{min}} copies.",
    "missingPartner": "{{role}} needs {{partner}} in the game."
-  }
+  },
+  "scaleWolves": "Wolves",
+  "scaleVillage": "Village",
+  "copies": "× {{n}}"
  },
  "deal": {
   "pass": "Give the phone to the player on your left",

@@ -5,6 +5,7 @@ import { confirmCard, isDealComplete, nextSeat, peekCard } from '@/engine/deal';
 import { getRole } from '@/packs/werewolves/roles';
 import { useGame } from '@/state/GameStore';
 import { Button, HoldToReveal, RoleCard, Screen, TopBar, Txt } from '@/ui/kit';
+import { PlayerTable, TableNumber } from '@/ui/PlayerTable';
 import { color, radius, space, text } from '@/ui/theme';
 import { useNames } from '@/ui/useNames';
 
@@ -23,12 +24,8 @@ export default function DealScreen() {
 
   if (isDealComplete(deal)) {
     return (
-      <Screen bottom={<Button label={t('common.ok')} onPress={() => router.replace('/review')} />}>
-        <View style={{ marginTop: 220 }}>
-          <Txt variant="label" tone="muted" center>
-            {t('deal.done')}
-          </Txt>
-        </View>
+      <Screen moon="none" bottom={<Button label={t('common.ok')} onPress={() => router.replace('/review')} />}>
+        <DealTable players={total} turn={total} label={t('deal.done')} />
       </Screen>
     );
   }
@@ -36,14 +33,11 @@ export default function DealScreen() {
   if (stage === 'pass') {
     return (
       <Screen
+        moon="none"
         top={<TopBar title={t('deal.seatOf', { n: seat + 1, total })} backLabel={t('common.back')} onBack={seat === 0 ? () => router.back() : undefined} />}
         bottom={<Button label={t('common.ok')} onPress={() => setStage('pick')} />}
       >
-        <View style={{ marginTop: 200 }}>
-          <Txt variant="label" tone="muted" center>
-            {seat === 0 ? t('deal.pass') : t('deal.passNext')}
-          </Txt>
-        </View>
+        <DealTable players={total} turn={seat} label={seat === 0 ? t('deal.pass') : t('deal.passNext')} />
       </Screen>
     );
   }
@@ -150,6 +144,30 @@ function RevealedRole({ roleId }: { roleId: string }) {
         “{t(`roles.${roleId}.quote`)}”
       </Txt>
       <Txt center>{t(`roles.${roleId}.text`)}</Txt>
+    </View>
+  );
+}
+
+/** The table during the deal: whose turn it is (gold, number on the moon) and who already has a role (dimmed). */
+function DealTable(props: { players: number; turn: number; label: string }) {
+  const [width, setWidth] = useState(0);
+  const size = Math.min(width, 320);
+  const done = props.turn >= props.players;
+  return (
+    <View style={{ alignItems: 'center', gap: space.xl, marginTop: space.xl }} onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
+      {size > 0 && (
+        <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
+          <PlayerTable players={props.players} wolves={0} size={size} turn={done ? undefined : props.turn} />
+          {!done && (
+            <View style={{ position: 'absolute' }}>
+              <TableNumber value={props.turn + 1} size={size} />
+            </View>
+          )}
+        </View>
+      )}
+      <Txt variant="option" tone="gold" center>
+        {props.label}
+      </Txt>
     </View>
   );
 }

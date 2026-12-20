@@ -1,15 +1,16 @@
 import { router } from 'expo-router';
 import { View } from 'react-native';
 import { balanceTotals, suggestedWolves, validateSetup, type SetupProblem } from '@/engine/setup';
-import type { RoleCount } from '@/engine/types';
 import { ROLE_GROUPS, ROLES } from '@/packs/werewolves/roles';
 import { useGame } from '@/state/GameStore';
-import { Button, Counter, Panel, Screen, TopBar, Txt } from '@/ui/kit';
+import { BalanceScale } from '@/ui/BalanceScale';
+import { Button, Panel, RoleCard, Screen, StepButton, TopBar, Txt } from '@/ui/kit';
+import { color, radius, space, text } from '@/ui/theme';
 import { useNames } from '@/ui/useNames';
 
 const lookup = (id: string) => ROLES.find((r) => r.id === id);
-const GROUPS = ROLE_GROUPS;
 
+/** The deck: in Classic mode the cards the app picked, in Custom mode every role with its own + and −. */
 export default function Roles() {
   const { t, role } = useNames();
   const { draft, updateDraft, beginDeal } = useGame();
@@ -34,7 +35,11 @@ export default function Roles() {
         return t(`custom.problem.${p.kind}`);
     }
   };
-  const list: RoleCount[] = editable ? [] : draft.roles;
+  const card = (id: string) => {
+    const def = lookup(id);
+    return <RoleCard face="revealed" roleId={id} roleName={role(id).toUpperCase()} team={def?.team} />;
+  };
+
   return (
     <Screen
       top={<TopBar title={t('custom.title')} backLabel={t('common.back')} onBack={() => router.back()} />}
@@ -49,18 +54,20 @@ export default function Roles() {
         />
       }
     >
-      <View style={{ marginTop: 80, gap: 4 }}>
-        <Txt variant="option">{t('custom.count', { chosen: cards, players: draft.players })}</Txt>
-        <Txt variant="small" tone="muted">
+      <Panel style={{ alignItems: 'center', gap: space.md }}>
+        <Txt style={[text.buttonLarge, { color: cards === draft.players ? color.textGold : color.textAccent }]}>
+          {t('custom.count', { chosen: cards, players: draft.players }).toUpperCase()}
+        </Txt>
+        <BalanceScale balance={balance} wolvesLabel={t('custom.scaleWolves')} villageLabel={t('custom.scaleVillage')} />
+        <Txt variant="small" tone="muted" center>
           {t('custom.balance', {
             score: balance > 0 ? `+${balance}` : balance,
             verdict: t(balance > 0 ? 'custom.balanceVillage' : balance < 0 ? 'custom.balanceWolves' : 'custom.balanceEven'),
           })}
-        </Txt>
-        <Txt variant="small" tone="muted">
+          {'\n'}
           {t('custom.suggested', { wolves: suggestedWolves(draft.players) })}
         </Txt>
-      </View>
+      </Panel>
       {problems.length > 0 && cards > 0 && (
         <Panel>
           <Txt variant="label" tone="accent">
@@ -73,42 +80,96 @@ export default function Roles() {
           ))}
         </Panel>
       )}
-      {!editable &&
-        list.map((r) => (
-          <View key={r.roleId} style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-            <Txt variant="option">{role(r.roleId)}</Txt>
-            <Txt variant="option" tone="muted">
-              × {r.count}
-            </Txt>
-          </View>
-        ))}
+      {!editable && (
+        <View style={styles.grid}>
+          {draft.roles.map((r) => (
+            <View key={r.roleId}>
+              {card(r.roleId)}
+              {r.count > 1 && <CopiesBadge label={t('custom.copies', { n: r.count })} />}
+            </View>
+          ))}
+        </View>
+      )}
       {editable &&
-        GROUPS.map((g) => (
-          <View key={g} style={{ gap: 8 }}>
-            <Txt variant="label" tone="muted">
+        ROLE_GROUPS.map((g) => (
+          <View key={g} style={{ gap: space.md }}>
+            <Txt variant="buttonMedium" tone="gold">
               {t(`custom.groups.${g}`)}
             </Txt>
-            {ROLES.filter((r) => r.group === g).map((r) => (
-              <View key={r.id} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-                <View style={{ flex: 1 }}>
-                  <Txt>{role(r.id)}</Txt>
-                  <Txt variant="small" tone="muted">
-                    {r.score > 0 ? `+${r.score}` : r.score}
-                  </Txt>
-                </View>
-                <Counter
-                  small
-                  value={count(r.id)}
-                  min={0}
-                  max={r.copies === 'unlimited' ? draft.players : r.copies}
-                  onChange={(n) => setCount(r.id, n)}
-                  minusLabel={t('common.minus')}
-                  plusLabel={t('common.plus')}
-                />
-              </View>
-            ))}
+            <View style={styles.grid}>
+              {ROLES.filter((r) => r.group === g).map((r) => {
+                const n = count(r.id);
+                const max = r.copies === 'unlimited' ? draft.players : r.copies;
+                return (
+                  <View key={r.id} style={{ width: 100, gap: space.xs }}>
+                    <View style={{ opacity: n > 0 ? 1 : 0.45 }}>
+                      {card(r.id)}
+                      <View style={styles.score}>
+                        <Txt variant="small" style={{ fontSize: 11, lineHeight: 14, color: color.textGold }}>
+                          {r.score > 0 ? `+${r.score}` : r.score}
+                        </Txt>
+                      </View>
+                    </View>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                      <StepButton
+                        glyph="−"
+                        size={30}
+                        label={`${t('common.minus')}: ${role(r.id)}`}
+                        disabled={n <= 0}
+                        onPress={() => setCount(r.id, Math.max(0, n - 1))}
+                      />
+                      <Txt variant="option" tone={n > 0 ? 'primary' : 'muted'}>
+                        {n}
+                      </Txt>
+                      <StepButton
+                        glyph="+"
+                        size={30}
+                        label={`${t('common.plus')}: ${role(r.id)}`}
+                        disabled={n >= max}
+                        onPress={() => setCount(r.id, Math.min(max, n + 1))}
+                      />
+                    </View>
+                  </View>
+                );
+              })}
+            </View>
           </View>
         ))}
     </Screen>
   );
 }
+
+function CopiesBadge({ label }: { label: string }) {
+  return (
+    <View
+      style={{
+        position: 'absolute',
+        top: -8,
+        end: -8,
+        minWidth: 34,
+        height: 26,
+        paddingHorizontal: 6,
+        borderRadius: radius.full,
+        backgroundColor: color.buttonFace,
+        borderWidth: 2,
+        borderColor: color.buttonInk,
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      <Txt style={[text.buttonMedium, { fontSize: 13, color: color.textGold }]}>{label}</Txt>
+    </View>
+  );
+}
+
+const styles = {
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md, justifyContent: 'center' } as const,
+  score: {
+    position: 'absolute',
+    top: 4,
+    start: 4,
+    paddingHorizontal: 5,
+    borderRadius: radius.full,
+    backgroundColor: color.buttonInk,
+  } as const,
+};
