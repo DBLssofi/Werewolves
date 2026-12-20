@@ -4,7 +4,7 @@
  */
 import React, { useId, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Circle, Defs, Pattern, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { color, font, radius, space, text, touch } from './theme';
@@ -39,33 +39,27 @@ export function Txt(props: {
 
 // ─── screen ────────────────────────────────────────────────
 
-/** A glowing blood moon, drawn in code (placeholder for the final artwork). */
+/** The inked blood moon (same picture as the home screen's), with a soft red halo. */
+const moonImage = require('../../assets/images/moon.png');
+
 export function Moon({ size = 200 }: { size?: number }) {
-  // Unique gradient ids: several moons can be mounted at once (screens stay in the stack).
+  // Unique gradient id: several moons can be mounted at once (screens stay in the stack).
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
   const glowId = `glow${uid}`;
-  const faceId = `face${uid}`;
   const glow = size * 1.6;
   return (
     <View style={{ width: glow, height: glow, alignItems: 'center', justifyContent: 'center' }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <Svg width={glow} height={glow}>
+      <Svg width={glow} height={glow} style={StyleSheet.absoluteFill}>
         <Defs>
           <RadialGradient id={glowId} cx="50%" cy="50%" r="50%">
-            <Stop offset="0.55" stopColor={color.accent} stopOpacity="0.45" />
+            <Stop offset="0.55" stopColor={color.accentPressed} stopOpacity="0.4" />
+            <Stop offset="0.8" stopColor={color.accentDeep} stopOpacity="0.15" />
             <Stop offset="1" stopColor={color.bgApp} stopOpacity="0" />
-          </RadialGradient>
-          <RadialGradient id={faceId} cx="40%" cy="38%" r="65%">
-            <Stop offset="0" stopColor="#E0605A" />
-            <Stop offset="0.7" stopColor={color.accent} />
-            <Stop offset="1" stopColor={color.accentDeep} />
           </RadialGradient>
         </Defs>
         <Circle cx={glow / 2} cy={glow / 2} r={glow / 2} fill={`url(#${glowId})`} />
-        <Circle cx={glow / 2} cy={glow / 2} r={size / 2} fill={`url(#${faceId})`} />
-        <Circle cx={glow / 2 - size * 0.15} cy={glow / 2 - size * 0.1} r={size * 0.09} fill={color.accentDeep} opacity={0.35} />
-        <Circle cx={glow / 2 + size * 0.18} cy={glow / 2 + size * 0.12} r={size * 0.13} fill={color.accentDeep} opacity={0.3} />
-        <Circle cx={glow / 2 + size * 0.05} cy={glow / 2 - size * 0.25} r={size * 0.05} fill={color.accentDeep} opacity={0.35} />
       </Svg>
+      <Image source={moonImage} style={{ width: size, height: size }} resizeMode="contain" />
     </View>
   );
 }

@@ -74,6 +74,8 @@ export const radius = { xs: 4, sm: 10, md: 16, full: 999 };
 /** Font family names as loaded in app/_layout.tsx. */
 export const font = {
   display: 'Cinzel_700Bold',
+  /** The home screen's big title only. */
+  displayBlack: 'Cinzel_900Black',
   body: 'Inter_400Regular',
   bodyMedium: 'Inter_500Medium',
   bodyBold: 'Inter_700Bold',

@@ -90,7 +90,13 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
 - Art style (2026-12-20): all artwork looks like a printed comic engraving: ink outlines, flat shades,
   halftone dots, wine-red / tan / cream palette, like the user's medieval presentation template.
 - Sentence-case labels, full-width bottom buttons.
-- The moon is drawn in code (`Moon` in `src/ui/kit.tsx`), a placeholder for final artwork. `Screen` shows a corner moon by default; the start, deal and game-over screens turn it off.
+- The moon (`Moon` in `src/ui/kit.tsx`) is the inked moon picture `assets/images/moon.png` (512 px, rendered in Blender and
+  inked like the home-screen art, 2026-12-20) with a halo drawn in code.
+- Home screen (2026-12-20, `app/index.tsx`): `HomeScene` (sky, rising moon, `assets/images/village.webp`, fog, laid out
+  on the art's 360 × 740 grid and scaled to cover) and `BloodTitle` (the title with blood drips). The web app (iPhones) uses
+  `BloodTitle.web.tsx`, the approved preview's exact code (liquid filter, shine, falling drops, drips measured from the
+  letters); native uses `BloodTitle.tsx`, a close copy without the filter (drips fixed for "BLOOD MOON"). The art and
+  title start just below the status bar and are cut only at the bottom. The moon rises and the drips grow once per app launch. `Screen` shows a corner moon by default; the start, deal and game-over screens turn it off.
 
 ## Next steps
 1. The 20+ scripted test games (every role at least once).
@@ -106,4 +112,6 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
 - Trademark check for "Blood Moon" (the user does this).
 - Choose the permanent app identifier before the first Android build (none is set in app.json yet).
 - Replace the placeholder icons (Expo's grid in `assets/`, the drawn moon in `public/icons/`).
-- Confirm source and licence of all pictures. The repo has only the app icon, splash and favicon; the moon is drawn in code, and no villager, Seer or Cupid pictures are in the repo yet.
+- Confirm source and licence of all pictures. The repo has the app icon, splash, favicon, the moon picture and the home-screen
+  village (`assets/images/`, rendered in Blender in this project; the werewolf shadow in the village was generated with
+  Gemini through Figma AI, so check its terms before release); no villager, Seer or Cupid pictures are in the repo yet.
