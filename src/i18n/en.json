@@ -372,7 +372,10 @@
   "read": "Read this to the players:",
   "line1": "Close your eyes. During the night, only open them when I call your role.",
   "line2": "Tonight’s settings: {{settings}}.",
-  "nightFalls": "Night falls"
+  "nightFalls": "Night falls",
+  "rolesTitle": "Roles in this game",
+  "rolesCount": "{{role}} × {{n}}",
+  "rolesLine": "{{role}}: {{text}}"
  },
  "night": {
   "title": "Night {{n}}",
@@ -694,54 +697,152 @@
   "villager": {
    "name": "Villager",
    "quote": "Let's burn them.",
-   "text": "You have no special ability. Listen, debate, and vote out the werewolves."
+   "text": "You have no special ability. Listen, debate, and vote out the werewolves.",
+   "brief": {
+    "tell": "Villagers have no special power. By day, listen, debate and vote to eliminate the werewolves. \"I'm just a plain villager\" is the only role anyone may say out loud.",
+    "do": [
+     "Villagers are never called at night: there is nothing to do for them."
+    ],
+    "know": [
+     "Saying any other role out loud is not allowed."
+    ]
+   }
   },
   "werewolf": {
    "name": "Werewolf",
    "quote": "Blood.",
    "text": "Each night, wake with the other wolves and choose one player to kill.",
    "script": "Werewolves, wake up and look at each other… Choose your victim…",
-   "sleep": "Werewolves, go back to sleep."
+   "sleep": "Werewolves, go back to sleep.",
+   "brief": {
+    "tell": "The werewolves wake up together every night. On the first night they open their eyes and see who the other wolves are. Then, without a sound, they point at one player who is not a wolf: that player is attacked. They must choose someone, and the majority decides.",
+    "do": [
+     "Night 1: give the wolves a few seconds to look at each other.",
+     "Watch where they point. When most of them agree, tap that player and press Confirm.",
+     "If they are split evenly, pick one of the tied players at random."
+    ],
+    "know": [
+     "A wolf who is jailed or blocked is still woken, but you show crossed arms: they take no part tonight.",
+     "On a Priest night, wake the wolves and show crossed arms: there is no kill."
+    ]
+   }
   },
   "alpha_wolf": {
    "name": "Alpha Wolf",
    "quote": "I am the alpha.",
    "text": "You hunt with the wolves. Once per game (unless the narrator says otherwise), you may infect the victim instead of killing them: they secretly become a werewolf.",
-   "script": "…Alpha, do you kill or infect? (thumb up = kill, fist = infect)…"
+   "script": "…Alpha, do you kill or infect? (thumb up = kill, fist = infect)…",
+   "brief": {
+    "tell": "The Alpha Wolf hunts with the pack. Once in the game, unless the settings allow more, after the wolves choose their victim the Alpha may infect them instead of killing them. Then nobody dies: the infected player secretly becomes a werewolf, keeps their old power and wakes with the pack from the next night.",
+    "do": [
+     "After the pack chooses, ask the Alpha: thumb up = kill, fist = infect.",
+     "If they infect, nobody dies at dawn. Just before the village wakes, tap the infected player and make the wolf sign (the app reminds you).",
+     "From the next night, the infected player wakes with the pack."
+    ],
+    "know": [
+     "The infection fails, and is still used up, on the Prince, a jailed player, a player protected by the Salvator or a shield, a wolf or the Lonely Wolf.",
+     "The Witch is not shown an infected player, and the Seer sees them as not a wolf.",
+     "Special targets: the Wise survives a first infection, the Cursed turns, the Cat counts it as her attack, and a player guarded by the Knight passes it to the Knight.",
+     "No infection on a Priest night. If the Alpha is eliminated, unused infections are lost."
+    ]
+   }
   },
   "dark_wolf": {
    "name": "Dark Wolf",
    "quote": "Hush.",
    "text": "You hunt with the wolves. Then you wake again alone and choose a player to paralyse: tomorrow they can't speak or vote.",
    "script": "Dark Wolf, wake up… Choose a player to silence tomorrow…",
-   "sleep": "Dark Wolf, go back to sleep."
+   "sleep": "Dark Wolf, go back to sleep.",
+   "brief": {
+    "tell": "The Dark Wolf hunts with the pack, then wakes again alone and chooses a player to silence: the next day that player can't speak or vote.",
+    "do": [
+     "After the pack's turn, call the Dark Wolf alone and tap the player he points at.",
+     "At dawn, the app tells you to announce who is paralysed."
+    ],
+    "know": [
+     "He can't choose the same player two nights in a row. He may choose himself or a wolf.",
+     "It has no effect if that player dies tonight.",
+     "He still acts on a Priest night, but not after the wolves eat the Diseased."
+    ]
+   }
   },
   "seer": {
    "name": "Seer",
    "quote": "Every mask slips at night.",
    "text": "Each night, point to a player. The narrator shows you if they are a wolf or not.",
    "script": "Seer, wake up… Point to a player… [thumb]…",
-   "sleep": "Seer, go back to sleep."
+   "sleep": "Seer, go back to sleep.",
+   "brief": {
+    "tell": "Each night the Seer points at one player, and the narrator silently shows her whether that player is a wolf: thumb down means a wolf, thumb up means not a wolf.",
+    "do": [
+     "Tap the player she points at. The app shows you which thumb to give.",
+     "Show the thumb without saying anything."
+    ],
+    "know": [
+     "She can't check herself, but she may check the same player again.",
+     "Some players fool her: the Sneaky Wolf and infected players look innocent, and the Lycan looks like a wolf.",
+     "If the Guest is in the game, the Seer is only called on odd nights."
+    ]
+   }
   },
   "witch": {
    "name": "Witch",
    "quote": "Not all witches are evil.",
    "text": "You have 1 healing potion and 1 poison potion for the whole game. Each night the narrator shows you who is about to die. You may heal them, poison someone, or do nothing, but only one potion per night.",
    "script": "Witch, wake up… This player is about to die [point / crossed arms]… Do you heal them?… Do you poison someone?…",
-   "sleep": "Witch, go back to sleep."
+   "sleep": "Witch, go back to sleep.",
+   "brief": {
+    "tell": "The Witch has two potions for the whole game: one heals, one poisons. Each night the narrator shows her who the wolves attacked. She may heal that player, poison someone, or do nothing, but she can use only one potion per night.",
+    "do": [
+     "Point at the wolves' victim the app shows you, or cross your arms if there is none.",
+     "Ask: \"Do you heal them?\", then \"Do you poison someone?\" and tap her answer.",
+     "Call her every night, even when both potions are used."
+    ],
+    "know": [
+     "She may heal herself if she is the one shown.",
+     "Only the wolves' attack is shown. Other night attacks are not shown and can't be healed, and an infection shows as crossed arms.",
+     "Protection stops her poison, and the poison is still used up.",
+     "She is not called on a Priest night."
+    ]
+   }
   },
   "salvator": {
    "name": "Salvator",
    "quote": "The darkness shall not pass.",
    "text": "Each night, choose a player to protect from all harm tonight. You may protect yourself. You can't protect the same player two nights in a row.",
    "script": "Salvator, wake up… Who do you protect tonight?…",
-   "sleep": "Salvator, go back to sleep."
+   "sleep": "Salvator, go back to sleep.",
+   "brief": {
+    "tell": "Each night the Salvator protects one player from every attack that night. He may protect himself, but never the same player two nights in a row.",
+    "do": [
+     "Tap the player he points at.",
+     "He is never told whether his protection saved anyone."
+    ],
+    "know": [
+     "It stops every night attack, including an infection or the Witch's poison.",
+     "It doesn't stop the day's execution or the Hunter's shot.",
+     "It lasts one night only."
+    ]
+   }
   },
   "hunter": {
    "name": "Hunter",
    "quote": "I'll die with honour — an eye for an eye.",
    "text": "When you are eliminated, you must immediately shoot another player. They are eliminated too.",
-   "script": "The Hunter has fallen. Hunter, point to the player you take with you."
+   "script": "The Hunter has fallen. Hunter, point to the player you take with you.",
+   "brief": {
+    "tell": "When the Hunter is eliminated, by night or by vote, he must immediately shoot another player, who is eliminated too.",
+    "do": [
+     "Killed at night: after you announce the deaths at dawn, ask the Hunter to point at his target. Tap them and press Confirm.",
+     "Executed by vote: he shoots right away.",
+     "The app asks for the shot when it is due."
+    ],
+    "know": [
+     "Nothing protects against the shot.",
+     "Eliminated for breaking a rule: no shot.",
+     "A paralysed Hunter can still point, and an infected Hunter shoots for the wolves."
+    ]
+   }
   },
   "apprentice_seer": {
    "name": "Apprentice Seer",
@@ -1069,45 +1170,137 @@
    "quote": "Stop.",
    "text": "You hunt with the wolves. You also take away a player's power: for one night, or for good, depending on the game's settings.",
    "script": "Devil Wolf, wake up… Whose power do you take?…",
-   "sleep": "Devil Wolf, go back to sleep."
+   "sleep": "Devil Wolf, go back to sleep.",
+   "brief": {
+    "tell": "The Devil Wolf hunts with the pack, and also wakes alone near the start of the night to take away one player's power. Depending on this game's settings, the block lasts one night, or it removes that player's powers for good (once, in the first three nights).",
+    "do": [
+     "Call him alone near the start of the night (after the Priest) and tap the player he chooses.",
+     "When that player's role is called later, wake them as usual and show crossed arms. They learn they were blocked, not by whom."
+    ],
+    "know": [
+     "He can only choose a player who isn't a wolf. A one-night block can't hit the same player two nights in a row.",
+     "A one-night block only stops powers that are used; powers that work by themselves (Prince, Wise, Bear, Cursed, Cat, Lycan) still work.",
+     "He can't block the Priest's prayer, and he still acts on a Priest night."
+    ]
+   }
   },
   "dream_wolf": {
    "name": "Dream Wolf",
    "quote": "Let me sleep.",
-   "text": "You are a wolf, but you sleep through the hunts. The other wolves know who you are. When all of them are gone, you wake up and hunt."
+   "text": "You are a wolf, but you sleep through the hunts. The other wolves know who you are. When all of them are gone, you wake up and hunt.",
+   "brief": {
+    "tell": "The Dream Wolf is a werewolf who sleeps through the hunts. The other wolves know who he is, but he doesn't know them. When no other wolf is left, he wakes up and hunts.",
+    "do": [
+     "Night 1: while the pack is awake, point out the Dream Wolf to them. He keeps his eyes closed.",
+     "Don't wake him with the pack.",
+     "Once the last other wolf is gone, tap him the next night. From then on he wakes in the pack's turn."
+    ],
+    "know": [
+     "He counts as a wolf for winning, all game long.",
+     "Infected players, a turned Cursed or Wild Child and a living Lonely Wolf still count as the pack, so he keeps sleeping."
+    ]
+   }
   },
   "sneaky_wolf": {
    "name": "Sneaky Wolf",
    "quote": "Seer, you can't see me.",
-   "text": "You hunt with the wolves. When the Seer looks at you, she sees an innocent."
+   "text": "You hunt with the wolves. When the Seer looks at you, she sees an innocent.",
+   "brief": {
+    "tell": "The Sneaky Wolf hunts with the pack like any werewolf, but when the Seer checks him, she is shown an innocent.",
+    "do": [
+     "Wake him with the pack like a normal wolf.",
+     "When the Seer checks him, show thumb up (not a wolf). The app does this for you."
+    ],
+    "know": [
+     "Only the Seer is fooled: every other check sees a wolf.",
+     "He loses this power if the wolves kill the Wise."
+    ]
+   }
   },
   "mystic_wolf": {
    "name": "Mystic Wolf",
    "quote": "I will find you, Seer.",
    "text": "You hunt with the wolves. Then you wake alone and point to a player: the narrator tells you if they are the Seer.",
    "script": "Mystic Wolf, wake up… Point to a player… [thumb]…",
-   "sleep": "Mystic Wolf, go back to sleep."
+   "sleep": "Mystic Wolf, go back to sleep.",
+   "brief": {
+    "tell": "The Mystic Wolf hunts with the pack, then wakes alone to search for the Seer: each night he points at one player, and the narrator shows him whether that player is the Seer.",
+    "do": [
+     "After the pack's turn, call him alone and tap the player he points at.",
+     "Show thumb up if it is the Seer, thumb down if not."
+    ],
+    "know": [
+     "One guess per night, at a player who isn't a wolf.",
+     "Once he has found her, he is still woken but gets no answer. He may point her out to the pack during their turn.",
+     "He still acts on a Priest night."
+    ]
+   }
   },
   "parrot_wolf": {
    "name": "Echo Wolf",
    "quote": "Say it again… say it again.",
    "text": "You hunt with the wolves. Each night you get a secret word. Say it out loud the next day, or you are eliminated.",
    "script": "Echo Wolf, wake up… This is your word [show]…",
-   "sleep": "Echo Wolf, go back to sleep."
+   "sleep": "Echo Wolf, go back to sleep.",
+   "brief": {
+    "tell": "The Echo Wolf hunts with the pack. Each night he is shown a secret word. The next day he must say it out loud before the vote starts, or he is eliminated.",
+    "do": [
+     "After the pack's turn, call him alone and show him the word on the phone.",
+     "The next day, listen for the word in his speaking turn or his defence speech.",
+     "If the vote starts and he hasn't said it, he is eliminated: mark it in the app."
+    ],
+    "know": [
+     "Saying it during the vote doesn't count. Saying it out of turn is a minor offence.",
+     "His removal sets off no powers, and the day's vote still happens.",
+     "If he is paralysed or there is no vote that day, there is no check."
+    ]
+   }
   },
   "shadow_wolf": {
    "name": "Shadow Wolf",
    "quote": "Where they fall, I rise.",
    "text": "You hunt with the wolves. Each time another wolf with a special power is eliminated, you gain that power.",
    "script": "Shadow Wolf, wake up… Use your gained power…",
-   "sleep": "Shadow Wolf, go back to sleep."
+   "sleep": "Shadow Wolf, go back to sleep.",
+   "brief": {
+    "tell": "The Shadow Wolf hunts with the pack. Each time another wolf with a special power is eliminated, he takes that power for himself, from the next night.",
+    "do": [
+     "When he gains a power, tap him at the start of the next night and show him the card (the app reminds you).",
+     "From then on, also call him in that power's turn."
+    ],
+    "know": [
+     "He can gain the Alpha's infection, the Dark Wolf's silence, the Devil Wolf's block, the Mystic Wolf's search, the Sneaky Wolf's hiding and the Avenger Wolf's revenge.",
+     "He gains nothing from plain werewolves, infected players, the Dream Wolf, the Echo Wolf or the Lonely Wolf.",
+     "He only gets the uses that were left, and his powers add up. He loses them all if the wolves kill the Wise."
+    ]
+   }
   },
   "avenger_wolf": {
    "name": "Avenger Wolf",
    "quote": "I will kill you, witch.",
    "text": "You hunt with the wolves. If the Witch's poison kills a wolf, the next night you get 2 guesses to find her. Guess right and she dies.",
    "script": "Avenger Wolf, wake up… Your pack was poisoned. Point to the one you blame… [thumb]… Once more?… [thumb]…",
-   "sleep": "Avenger Wolf, go back to sleep."
+   "sleep": "Avenger Wolf, go back to sleep.",
+   "brief": {
+    "tell": "The Avenger Wolf hunts with the pack. If the Witch's poison kills another wolf, the next night he wakes alone and gets two guesses to find the poisoner. If he guesses right, she dies at dawn.",
+    "do": [
+     "The night after a wolf is poisoned, call him alone.",
+     "He points: show thumb up if he is right (then stop), thumb down if he is wrong, and let him guess once more."
+    ],
+    "know": [
+     "A right guess kills the poisoner at dawn, and nothing can stop it.",
+     "If the poisoner is already dead, he gets no guesses.",
+     "On a Priest night he is skipped: his guesses wait a night."
+    ]
+   }
   }
+ },
+ "brief": {
+  "title": "Role briefing",
+  "tell": "Tell the players",
+  "do": "What you do",
+  "know": "Good to know",
+  "show": "Show",
+  "hide": "Hide"
  }
 }

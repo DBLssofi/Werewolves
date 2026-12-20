@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { getRole, ROLE_GROUPS, ROLES } from '@/packs/werewolves/roles';
 import { Button, RoleCard, Screen, TopBar, Txt } from '@/ui/kit';
 import { space } from '@/ui/theme';
+import { BriefingBody, hasBriefing } from '@/ui/RoleBriefing';
 import { useNames } from '@/ui/useNames';
 
 /** Library order: by group, as on the role library screen. */
@@ -43,6 +44,14 @@ export default function RolePage() {
         </Txt>
         <Txt>{t(`roles.${id}.text`)}</Txt>
       </View>
+      {hasBriefing(id) && (
+        <View style={{ gap: space.sm }}>
+          <Txt variant="buttonMedium" tone="gold">
+            {t('brief.title')}
+          </Txt>
+          <BriefingBody roleId={id} />
+        </View>
+      )}
     </Screen>
   );
 }

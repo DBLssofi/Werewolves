@@ -48,6 +48,7 @@ The old branches `m2-engine-setup`, `m3-prototype` and `m3-design-fixes` (on Git
 `wip-app-screens` was deleted on 2026-12-19 (it held nothing extra).
 
 ## Rules
+- Decided by the user 2026-12-20 (the documents don't settle it): the roles in play are announced to everyone before the first night ("Roles in this game" on the Before night falls screen), so the narrator may explain any role freely.
 - Renamed by the user 2026-12-20: the Parrot Wolf is called the **Echo Wolf** in the app (the rule documents may still say
   Parrot Wolf). Its role id stays `parrot_wolf` so saved games keep working.
 Source of truth: `docs/rulebook.md`, `docs/narrator-guide.md` and `docs/role-compendium.md` (64 roles), exported from
@@ -131,6 +132,7 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
   Nightfall mirrors it (`Nightfall` over the night screen, once per night): the day sky (or the ink before Night 1) darkens while
   the blood moon rises with the night's name, then it fades away; it never blocks a tap. Under the dawn and day skies, `Panel`
   and `Seat` turn warm brown (`warmSurface`, `warmBorder`, `warmDeep`) instead of the night's grey.
+- Role briefings (2026-12-20, `src/ui/RoleBriefing.tsx`, texts `roles.<id>.brief.{tell, do[], know[]}`, written from the Compendium): "Tell the players" on parchment, "What you do", "Good to know". Shown on night calls (open by itself until the role has acted in an earlier night, then one tap away; the pack's also covers the Alpha and, on Night 1, the Dream Wolf), on the Hunter's shot, on the review screen (tap a tile), in All the roles, and the "tell" part in Roles in this game. Done: the 8 classic roles and 7 wolves.
 - Sentence-case labels, full-width bottom buttons.
 - The moon (`Moon` in `src/ui/kit.tsx`) is the inked moon picture `assets/images/moon.png` (512 px, rendered in Blender and
   inked like the home-screen art, 2026-12-20) with a halo drawn in code.

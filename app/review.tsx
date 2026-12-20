@@ -5,6 +5,7 @@ import { getRole } from '@/packs/werewolves/roles';
 import { useGame } from '@/state/GameStore';
 import type { Team } from '@/engine/types';
 import { Button, HoldToReveal, RoleCard, Screen, TopBar, Txt } from '@/ui/kit';
+import { BriefingBody, hasBriefing } from '@/ui/RoleBriefing';
 import { RoleTile, teamInk } from '@/ui/RoleTile';
 import { font, radius, space, text } from '@/ui/theme';
 import { useNames } from '@/ui/useNames';
@@ -12,7 +13,7 @@ import { useNames } from '@/ui/useNames';
 export default function Review() {
   const { t, role } = useNames();
   const { deal, startGame } = useGame();
-  const [mode, setMode] = useState<'list' | 'pick' | 'show'>('list');
+  const [mode, setMode] = useState<'list' | 'pick' | 'show' | 'brief'>('list');
   const [seat, setSeat] = useState<number | null>(null);
   if (!deal) return null;
 
@@ -36,9 +37,30 @@ export default function Review() {
               roleName={role(e?.roleId ?? '').toUpperCase()}
               team={e?.roleId ? getRole(e.roleId).team : undefined}
             />
-            <Txt center>{t(`roles.${e?.roleId}.text`)}</Txt>
+            <Txt center>{e?.roleId && hasBriefing(e.roleId) ? t(`roles.${e.roleId}.brief.tell`) : t(`roles.${e?.roleId}.text`)}</Txt>
           </View>
         </HoldToReveal>
+      </Screen>
+    );
+  }
+
+  // The narrator taps a tile to read that role's briefing (the phone is still in the narrator's hands).
+  if (mode === 'brief' && seat !== null) {
+    const e = deal.entries[seat];
+    const id = e?.roleId ?? 'villager';
+    return (
+      <Screen
+        moon="none"
+        top={<TopBar title="" backLabel={t('common.back')} onBack={() => setMode('list')} />}
+        bottom={<Button label={t('review.back')} onPress={() => setMode('list')} />}
+      >
+        <View style={{ alignItems: 'center', gap: space.md }}>
+          <RoleCard face="revealed" size="small" roleId={id} roleName={role(id).toUpperCase()} team={getRole(id).team} />
+          <Txt tone="gold" center style={{ fontFamily: font.display, fontSize: 17 }}>
+            {e?.name}
+          </Txt>
+        </View>
+        {hasBriefing(id) ? <BriefingBody roleId={id} /> : <Txt>{t(`roles.${id}.text`)}</Txt>}
       </Screen>
     );
   }
@@ -112,14 +134,10 @@ export default function Review() {
             roleName={e.roleId ? role(e.roleId) : undefined}
             team={e.roleId ? getRole(e.roleId).team : undefined}
             hidden={mode === 'pick'}
-            onPress={
-              mode === 'pick'
-                ? () => {
-                    setSeat(i);
-                    setMode('show');
-                  }
-                : undefined
-            }
+            onPress={() => {
+              setSeat(i);
+              setMode(mode === 'pick' ? 'show' : 'brief');
+            }}
           />
         ))}
       </View>

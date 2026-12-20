@@ -12,6 +12,7 @@ import { GameTopBar, SeatGrid } from '@/ui/game';
 import { CallHero, Nightfall, Note, ReadAloud, SleepSheet } from '@/ui/Scroll';
 import { Button, Moon, Panel, Screen, Txt } from '@/ui/kit';
 import { color, space, text } from '@/ui/theme';
+import { RoleBriefing } from '@/ui/RoleBriefing';
 import { useNames } from '@/ui/useNames';
 import { parrotWord } from '@/ui/parrot';
 
@@ -180,6 +181,25 @@ function Night() {
   const holder = seat === undefined ? undefined : state.players[seat];
   const copying = holder && holder.roleId === 'doppelganger' && call.callId !== 'doppelganger';
   const title = copying ? t('night.asRole', { role: role('doppelganger'), copied: callName }) : callName;
+  // The briefing for this call: the pack's also covers the Alpha's choice and, on Night 1, pointing out the Dream Wolf.
+  const briefRoles =
+    item.kind === 'pack'
+      ? [
+          'werewolf',
+          ...(state.players.some((p) => p.alive && p.roleId === 'alpha_wolf') ? ['alpha_wolf'] : []),
+          ...(night === 1 && state.players.some((p) => p.alive && p.roleId === 'dream_wolf') ? ['dream_wolf'] : []),
+        ]
+      : call.callId === 'swordHolder'
+        ? []
+        : [call.callId];
+  // Open by itself the first time this call is played in the game.
+  const calledBefore = s.log.some(
+    (e) =>
+      e.event.kind === 'nightAction' &&
+      'night' in e.at &&
+      e.at.night < night &&
+      (item.kind === 'pack' ? e.event.action.kind === 'packVictim' : 'seat' in e.event.action && e.event.action.seat === seat),
+  );
   const woken = item.kind === 'pack' ? [...call.acting, ...call.crossed] : [seat as number];
   const spec = callSpec(call.callId, { state, night, step: call.step, seat });
   // On a Priest night the wolves wake without a victim.
@@ -247,6 +267,7 @@ function Night() {
         crossed={item.kind === 'pack' ? call.crossed.map(name) : acting ? [] : woken.map(name)}
       />
       {script ? <ReadAloud label={t('common.readAloud')} lines={[script]} /> : null}
+      <RoleBriefing key={item.key} roleIds={briefRoles} initiallyOpen={!calledBefore} />
       {acting && <Info s={s} call={call} seat={seat} />}
       {acting && forms.length > 1 && !done && (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>

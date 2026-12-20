@@ -7,6 +7,7 @@ import type { Prompt } from '@/packs/werewolves/elimination';
 import type { Command, LogEntry, SessionError } from '@/packs/werewolves/session';
 import { useGame } from '@/state/GameStore';
 import { Button, Panel, Seat, TopBar, Txt } from './kit';
+import { RoleBriefing } from './RoleBriefing';
 import { space } from './theme';
 import { useNames } from './useNames';
 
@@ -96,6 +97,7 @@ export function PromptPanel({ onError, onPending }: { onError: (e: SessionError)
   return (
     <Panel>
       <Txt variant="option">{label}</Txt>
+      {prompt.kind === 'hunterShot' && <RoleBriefing roleIds={['hunter']} initiallyOpen />}
       <SeatGrid state={s.state} picked={picked} onChange={setPicked} />
       {pending && (
         <Txt variant="small" tone="gold">
