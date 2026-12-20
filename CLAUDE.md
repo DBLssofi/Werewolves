@@ -48,6 +48,8 @@ The old branches `m2-engine-setup`, `m3-prototype` and `m3-design-fixes` (on Git
 `wip-app-screens` was deleted on 2026-12-19 (it held nothing extra).
 
 ## Rules
+- Renamed by the user 2026-12-20: the Parrot Wolf is called the **Echo Wolf** in the app (the rule documents may still say
+  Parrot Wolf). Its role id stays `parrot_wolf` so saved games keep working.
 Source of truth: `docs/rulebook.md`, `docs/narrator-guide.md` and `docs/role-compendium.md` (64 roles), exported from
 Claude Docs on 2026-12-19, plus `docs/app-spec.md`. They are on the user's PC only: `docs/` is in .gitignore because the
 GitHub project is public; never commit or push them. If the folder is missing, ask the user for the files.
@@ -97,7 +99,9 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
   thin round frame themed for the role, with one part breaking out of the frame (Witch's hat, Salvator's blessing hand, wolves'
   ears, Hunter's crossbow...). 512 px WebP with transparency, about 40 KB; the frame fills the middle 1/1.3 of the square.
   Made in the user's Gemini app (portraits and frames separately, then the frame break as an edit), framed and cut out with
-  scripts. Done: the 8 classic roles (Villager, Werewolf, Alpha Wolf, Dark Wolf, Seer, Witch, Salvator, Hunter).
+  scripts. Done: the 8 classic roles (Villager, Werewolf, Alpha Wolf, Dark Wolf, Seer, Witch, Salvator, Hunter) and 7 wolves
+  (Avenger, Devil, Dream, Mystic, Echo, Shadow, Sneaky). Since 2026-12-20 each picture is one Gemini request with a finished card
+  (the Witch) attached as style reference; Gemini's app allows only a few pictures before a cooldown.
   The Salvator is a young, silver-haired, blessed man with a halo, not a warrior (user, 2026-12-20).
 - Sentence-case labels, full-width bottom buttons.
 - The moon (`Moon` in `src/ui/kit.tsx`) is the inked moon picture `assets/images/moon.png` (512 px, rendered in Blender and
@@ -115,7 +119,7 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
 4. Arabic: right-to-left layout, a font with Arabic letters, zero letter spacing.
 5. Get the user to confirm the draft narrator lines for Triple Face and Shadow Wolf.
 6. Log issue: the mayor election appears under "Night 1".
-7. Done 2026-12-20: role card redesign and pictures for the 8 classic roles. Still to do: pictures for the other 56 roles
+7. Done 2026-12-20: role card redesign and pictures for the 8 classic roles and 7 wolves. Still to do: the Lonely Wolf, then the other 48 roles
    (same process, in batches for the user to review); decide whether the start, deal and game-over screens also get the corner moon.
 8. Translations, Play Store account and material, Google closed test, release.
 

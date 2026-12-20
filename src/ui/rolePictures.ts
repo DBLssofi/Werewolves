@@ -15,6 +15,13 @@ export const rolePictures: Partial<Record<string, ImageSourcePropType>> = {
   witch: require('../../assets/images/roles/witch.webp'),
   salvator: require('../../assets/images/roles/salvator.webp'),
   hunter: require('../../assets/images/roles/hunter.webp'),
+  avenger_wolf: require('../../assets/images/roles/avenger_wolf.webp'),
+  devil_wolf: require('../../assets/images/roles/devil_wolf.webp'),
+  dream_wolf: require('../../assets/images/roles/dream_wolf.webp'),
+  mystic_wolf: require('../../assets/images/roles/mystic_wolf.webp'),
+  parrot_wolf: require('../../assets/images/roles/parrot_wolf.webp'), // the Echo Wolf
+  shadow_wolf: require('../../assets/images/roles/shadow_wolf.webp'),
+  sneaky_wolf: require('../../assets/images/roles/sneaky_wolf.webp'),
 };
 
 /** How much bigger the whole picture is than its round frame. */

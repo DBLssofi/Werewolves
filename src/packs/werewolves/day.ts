@@ -161,7 +161,7 @@ export function dictatorCoup(state: GameState, dictatorSeat: number, target: num
 }
 
 /**
- * The Parrot Wolf's word, checked when voting starts. If he has not said it (and is not paralysed),
+ * The Echo Wolf's word (role id parrot_wolf; called the Parrot Wolf in the rule documents), checked when voting starts. If he has not said it (and is not paralysed),
  * he is removed cleanly before the vote, which still takes place.
  */
 export function parrotWordCheck(state: GameState, saidWord: boolean): DayOutcome | null {

@@ -1,4 +1,4 @@
-/** The Parrot Wolf's word for a night (fixed per game and night, from the translation file's word list). */
+/** The Echo Wolf (id parrot_wolf)'s word for a night (fixed per game and night, from the translation file's word list). */
 import type { GameState } from '@/engine/state';
 import i18n from '@/i18n';
 

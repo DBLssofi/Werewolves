@@ -290,7 +290,7 @@
   "raven": "Raven: mark a player (+2 votes)",
   "judge": "Judge: no vote today",
   "dictator": "Dictator: coup",
-  "parrot": "Parrot Wolf said the word?",
+  "parrot": "Echo Wolf said the word?",
   "parrotSaid": "Said it",
   "parrotNot": "Did not say it",
   "ruleBreak": "Rule break",
@@ -355,7 +355,7 @@
   "ravenMark": "Raven marked {{target}}",
   "judge": "Judge cancelled the vote",
   "coup": "Coup on {{target}}",
-  "parrotRemoved": "Parrot Wolf did not say the word",
+  "parrotRemoved": "Echo Wolf did not say the word",
   "ruleBreak": "{{name}} broke a rule",
   "ghostLetter": "Ghost: {{letter}}",
   "gameOver": "Game over",
@@ -378,7 +378,7 @@
    "execution": "executed",
    "coup": "coup",
    "ruleBreak": "rule break",
-   "parrotWord": "Parrot word",
+   "parrotWord": "Echo word",
    "revenge": "Avenger Wolf"
   }
  },
@@ -809,10 +809,10 @@
    "script": "Mystic Wolf, wake up… Point to a player… [thumb]… Mystic Wolf, go back to sleep."
   },
   "parrot_wolf": {
-   "name": "Parrot Wolf",
+   "name": "Echo Wolf",
    "quote": "Say it again… say it again.",
    "text": "You hunt with the wolves. Each night you get a secret word. Say it out loud the next day, or you are eliminated.",
-   "script": "Parrot Wolf, wake up… This is your word [show]… Parrot Wolf, go back to sleep."
+   "script": "Echo Wolf, wake up… This is your word [show]… Echo Wolf, go back to sleep."
   },
   "shadow_wolf": {
    "name": "Shadow Wolf",
