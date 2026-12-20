@@ -70,6 +70,7 @@ Open rule questions, with the provisional defaults in the code:
   guess can't target the actor (not in the documents; self-targeting would be pointless).
 - Confirmed by the user 2026-12-19: the Devil Wolf cannot block himself; the Puppeteer may make the Seer check
   herself and the Witch poison herself.
+- Robber: the theft counts from the next night for both players, so the robbed player still acts on the night of the theft (rule "a gained role works from the next night"; the documents don't say this for the victim). Ask the user.
 - Not a bug: the Troublemaker wakes last (step 38), so the Witch (step 25) is shown the victim before a swap moves the attack.
 
 `randomGames.test.ts` plays random whole games through `dispatch` the way the screens do and fails on contradictions
@@ -146,7 +147,7 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
   Language (`app/language.tsx`: English, with French, German and Arabic shown as coming soon; the choice is saved). The moon rises and the drips grow once per app launch. `Screen` shows a corner moon by default; the start, deal and game-over screens turn it off.
 
 ## Next steps
-1. The 20+ scripted test games (every role at least once).
+1. Done 2026-12-20: 28 scripted test games (`scriptedGames.test.ts`, harness `__tests__/table.ts`), every role at least once; a test fails if a role is left out.
 2. Done 2026-12-19: the web app works on the user's iPhone, offline too.
 3. Test Custom mode and special roles.
 4. Arabic: right-to-left layout, a font with Arabic letters, zero letter spacing.
