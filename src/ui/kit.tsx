@@ -3,13 +3,13 @@
  * Layout uses start/end (not left/right) so screens mirror correctly in Arabic.
  */
 import React, { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Image, Platform, Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
+import Svg, { Circle, Defs, LinearGradient, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { Halftone } from './Halftone';
 import { MayorBadge } from './MayorBadge';
 import { RoleCard } from './RoleCard';
-import { color, font, radius, space, text, touch } from './theme';
+import { color, font, radius, sky as skies, space, text, touch } from './theme';
 
 export { RoleCard };
 
@@ -68,11 +68,87 @@ export function Moon({ size = 200 }: { size?: number }) {
   );
 }
 
+/**
+ * A value that runs from 0 to 1 once, when the screen opens (the sunrise). It jumps straight to 1 when the
+ * phone asks for reduced motion.
+ */
+export function useEntrance(duration: number, delay = 0) {
+  const value = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    let stopped = false;
+    const run = Animated.timing(value, {
+      toValue: 1,
+      duration,
+      delay,
+      easing: Easing.inOut(Easing.cubic),
+      useNativeDriver: Platform.OS !== 'web',
+    });
+    AccessibilityInfo.isReduceMotionEnabled()
+      .catch(() => false)
+      .then((reduce) => {
+        if (stopped) return;
+        if (reduce) value.setValue(1);
+        else run.start();
+      });
+    return () => {
+      stopped = true;
+      run.stop();
+    };
+  }, [value, duration, delay]);
+  return value;
+}
+
+/**
+ * The sky behind dawn and day. It opens as the sky before it (dawn: the night's ink; day: the dawn) and
+ * slowly turns into its own colours.
+ */
+function Sky({ phase }: { phase: 'dawn' | 'day' }) {
+  const fade = useEntrance(phase === 'dawn' ? 2600 : 1600);
+  return (
+    <View style={StyleSheet.absoluteFill} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      {phase === 'day' ? <SkyGradient phase="dawn" /> : <View style={[StyleSheet.absoluteFill, { backgroundColor: color.bgApp }]} />}
+      <Animated.View style={[StyleSheet.absoluteFill, { opacity: fade }]}>
+        <SkyGradient phase={phase} />
+      </Animated.View>
+    </View>
+  );
+}
+
+/** A full-screen vertical gradient. */
+function SkyGradient({ phase }: { phase: 'dawn' | 'day' }) {
+  const id = `sky${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
+  return (
+    <View style={StyleSheet.absoluteFill}>
+      <Svg width="100%" height="100%" preserveAspectRatio="none">
+        <Defs>
+          <LinearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+            {skies[phase].map((s) => (
+              <Stop key={s.offset} offset={s.offset} stopColor={s.color} />
+            ))}
+          </LinearGradient>
+        </Defs>
+        <Rect x="0" y="0" width="100%" height="100%" fill={`url(#${id})`} />
+      </Svg>
+    </View>
+  );
+}
+
 /** Every screen: dark background, safe area, optional top bar, scrolling content and a bottom action area. */
-export function Screen(props: { top?: ReactNode; children: ReactNode; bottom?: ReactNode; scroll?: boolean; moon?: 'corner' | 'none' }) {
-  const { top, children, bottom, scroll = true, moon = 'corner' } = props;
+/** `overlay` is drawn over the whole screen (a sheet that slides up, with its own backdrop). */
+/** `sky` gives dawn and day their own background (a sunrise, warm daylight) instead of the night's ink. */
+export function Screen(props: {
+  top?: ReactNode;
+  children: ReactNode;
+  bottom?: ReactNode;
+  scroll?: boolean;
+  moon?: 'corner' | 'none';
+  overlay?: ReactNode;
+  sky?: 'dawn' | 'day';
+}) {
+  const { top, children, bottom, scroll = true, moon = 'corner', overlay, sky } = props;
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'bottom', 'left', 'right']}>
+      {sky && <Sky phase={sky} />}
       {moon === 'corner' && (
         <View style={[styles.cornerMoon, { opacity: 0.55 }]} pointerEvents="none">
           <Moon size={230} />
@@ -87,6 +163,7 @@ export function Screen(props: { top?: ReactNode; children: ReactNode; bottom?: R
         <View style={[styles.content, { flex: 1 }]}>{children}</View>
       )}
       {bottom && <View style={styles.bottom}>{bottom}</View>}
+      {overlay}
     </SafeAreaView>
   );
 }

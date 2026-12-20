@@ -6,7 +6,8 @@ import type { Command } from '@/packs/werewolves/session';
 import { useGame } from '@/state/GameStore';
 import { GameTopBar, PromptPanel, SeatGrid } from '@/ui/game';
 import { Button, Counter, Panel, Screen, Seat, Txt } from '@/ui/kit';
-import { space } from '@/ui/theme';
+import { space, text } from '@/ui/theme';
+import { Note, PhaseHero, ReadAloud } from '@/ui/Scroll';
 import { useNames } from '@/ui/useNames';
 import { parrotWord } from '@/ui/parrot';
 
@@ -78,7 +79,7 @@ export default function Day() {
   const blockingPrompts = s.prompts.some((p) => p.kind !== 'mayorSuccession' || p.mode === 'name');
 
   return (
-    <Screen
+    <Screen moon="none" sky="day"
       top={<GameTopBar title={t('day.title', { n: day })} />}
       bottom={
         <Button
@@ -90,9 +91,8 @@ export default function Day() {
         />
       }
     >
-      <Txt variant="small" tone="muted">
-        {state.mayorSeat === null ? t('day.noMayor') : t('day.speaking')}
-      </Txt>
+      <PhaseHero title={t('day.title', { n: day })} sunSize={96} rise="day" />
+      <ReadAloud label={t('common.readAloud')} lines={[state.mayorSeat === null ? t('day.noMayor') : t('day.speaking')]} />
       {paralysedSeat !== undefined && (
         <Txt variant="small" tone="gold">
           {t('dawn.paralysed', { name: name(paralysedSeat) })}
@@ -102,8 +102,8 @@ export default function Day() {
       {/* Day powers, before the vote */}
       {!voted && !s.revote && (
         <Panel>
-          <Txt variant="label" tone="muted">
-            {t('day.powers')}
+          <Txt style={[text.card, { fontSize: 14 }]} tone="gold">
+            {t('day.powers').toUpperCase()}
           </Txt>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
             {raven && <Button size="medium" kind={power === 'raven' ? 'primary' : 'secondary'} label={t('day.raven')} onPress={() => setPower('raven')} />}
@@ -164,13 +164,13 @@ export default function Day() {
       {/* The vote */}
       {!voted && !noVote && !blockingPrompts && (
         <Panel>
-          <Txt variant="label" tone="muted">
-            {s.revote ? t('day.revoteTitle') : t('day.voteTitle')}
+          <Txt style={[text.card, { fontSize: 14 }]} tone="gold">
+            {(s.revote ? t('day.revoteTitle') : t('day.voteTitle')).toUpperCase()}
           </Txt>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: space.sm }}>
           {mustVote.map((v) => (
             <Seat
               key={v}
-              wide
               seat={v}
               name={name(v)}
               mayor={state.mayorSeat === v ? t('seats.mayor') : undefined}
@@ -179,10 +179,11 @@ export default function Day() {
               onPress={() => setVoter(v)}
             />
           ))}
+          </View>
           {voter !== null && (
             <>
-              <Txt variant="label" tone="gold">
-                {name(voter)} {t('day.votesFor')}
+              <Txt style={[text.card, { fontSize: 14, marginTop: space.sm }]} tone="gold">
+                {`${name(voter)} ${t('day.votesFor')}`.toUpperCase()}
               </Txt>
               <SeatGrid
                 state={state}
@@ -235,16 +236,8 @@ export default function Day() {
         </Panel>
       )}
 
-      {notice && (
-        <Txt variant="option" tone="gold" center>
-          {notice}
-        </Txt>
-      )}
-      {resultText && (
-        <Panel>
-          <Txt variant="option">{resultText}</Txt>
-        </Panel>
-      )}
+      {notice && <Note lines={[notice]} />}
+      {resultText && <ReadAloud label={t('common.readAloud')} lines={[resultText]} />}
       {err && (
         <Txt tone="accent" center>
           {err}

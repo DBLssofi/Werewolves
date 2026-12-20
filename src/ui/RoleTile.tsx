@@ -24,6 +24,8 @@ export function RoleTile(props: {
   roleName?: string;
   team?: Team;
   hidden?: boolean;
+  /** Eliminated: faded, name struck through (game over). */
+  dead?: boolean;
   onPress?: () => void;
 }) {
   const { seat, name, roleId, roleName, team, hidden } = props;
@@ -79,7 +81,7 @@ export function RoleTile(props: {
         )}
       </View>
       <View style={{ flex: 1, minWidth: 0 }}>
-        <Txt numberOfLines={1} style={{ fontFamily: font.bodyBold }}>
+        <Txt numberOfLines={1} style={[{ fontFamily: font.bodyBold }, props.dead && { textDecorationLine: 'line-through', color: color.textMuted }]}>
           {name}
         </Txt>
         {!hidden && roleName ? (
@@ -109,6 +111,7 @@ export function RoleTile(props: {
     borderBottomWidth: 3,
     borderColor: wolf ? color.accentDeep : color.buttonInk,
     backgroundColor: wolf ? color.accentDarkest : color.bgSecondary,
+    opacity: props.dead ? 0.55 : 1,
   };
   if (!props.onPress) return <View style={style}>{content}</View>;
   return (

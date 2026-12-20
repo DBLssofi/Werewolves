@@ -30,7 +30,7 @@ export default function Seats() {
     return tags.join(' · ');
   };
   return (
-    <Screen top={<TopBar title={t('common.menu')} backLabel={t('common.back')} onBack={() => router.back()} />}>
+    <Screen moon="none" top={<TopBar title={t('common.menu')} backLabel={t('common.back')} onBack={() => router.back()} />}>
       <View style={{ flexDirection: 'row', gap: space.sm, justifyContent: 'center' }}>
         <Button size="medium" kind={tab === 'seats' ? 'primary' : 'secondary'} label={t('seats.title')} onPress={() => setTab('seats')} />
         <Button size="medium" kind={tab === 'log' ? 'primary' : 'secondary'} label={t('seats.log')} onPress={() => setTab('log')} />

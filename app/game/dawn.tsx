@@ -7,6 +7,7 @@ import { useGame } from '@/state/GameStore';
 import { GameTopBar, PromptPanel } from '@/ui/game';
 import { Button, Panel, Screen, Txt } from '@/ui/kit';
 import { color, radius, space, text } from '@/ui/theme';
+import { Note, PhaseHero, ReadAloud } from '@/ui/Scroll';
 import { useNames } from '@/ui/useNames';
 
 export default function Dawn() {
@@ -55,7 +56,7 @@ export default function Dawn() {
   };
 
   return (
-    <Screen
+    <Screen moon="none" sky="dawn"
       top={<GameTopBar title={t('dawn.title')} />}
       bottom={
         <Button
@@ -69,13 +70,8 @@ export default function Dawn() {
         />
       }
     >
-      {newWolves.length > 0 && (
-        <Panel>
-          <Txt variant="option" tone="gold">
-            {t('dawn.tapWolf', { names: newWolves.map((p) => p.name).join(', ') })}
-          </Txt>
-        </Panel>
-      )}
+      <PhaseHero title={t('dawn.title')} />
+      {newWolves.length > 0 && <Note lines={[t('dawn.tapWolf', { names: newWolves.map((p) => p.name).join(', ') })]} />}
       {ghosts.map((g) => {
         const said = whispered.find((e) => e.event.kind === 'ghostLetter' && e.event.seat === g);
         return (
@@ -111,16 +107,7 @@ export default function Dawn() {
           </Panel>
         );
       })}
-      <Txt variant="label" tone="muted">
-        {t('dawn.read')}
-      </Txt>
-      <Panel>
-        {announcements.flatMap(line).map((l, i) => (
-          <Txt key={i} variant="option">
-            {l}
-          </Txt>
-        ))}
-      </Panel>
+      <ReadAloud label={t('common.readAloud')} lines={announcements.flatMap(line)} />
       {err && (
         <Txt tone="accent" center>
           {err}

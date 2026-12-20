@@ -9,8 +9,9 @@ import { roleLinks } from '@/packs/werewolves/roleChange';
 import { callKey, currentCalls, currentTaps, type Session } from '@/packs/werewolves/session';
 import { useGame } from '@/state/GameStore';
 import { GameTopBar, SeatGrid } from '@/ui/game';
-import { Button, Panel, Screen, Txt } from '@/ui/kit';
-import { color, space } from '@/ui/theme';
+import { CallHero, Note, ReadAloud, SleepSheet } from '@/ui/Scroll';
+import { Button, Moon, Panel, Screen, Txt } from '@/ui/kit';
+import { color, space, text } from '@/ui/theme';
 import { useNames } from '@/ui/useNames';
 import { parrotWord } from '@/ui/parrot';
 
@@ -45,6 +46,8 @@ export default function Night() {
   const [form, setForm] = useState<CallForm | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  // The "go back to sleep" panel is up (opened by a choice, a skip or Next).
+  const [sleeping, setSleeping] = useState(false);
 
   const todo = s ? items(s).filter((i) => !s.nightDone.includes(i.key)) : [];
   const item = todo[0];
@@ -54,12 +57,15 @@ export default function Night() {
     setForm(null);
     setSubmitted(false);
     setErr(null);
+    setSleeping(false);
   }, [itemKey]);
 
   if (!s || !s.night) {
     return (
-      <Screen>
-        <Button label={t('common.continue')} onPress={() => router.replace('/game/dawn')} />
+      <Screen moon="none" bottom={<Button label={t('common.continue')} onPress={() => router.replace('/game/dawn')} />}>
+        <View style={{ alignItems: 'center', marginTop: 120 }}>
+          <Moon size={140} />
+        </View>
       </Screen>
     );
   }
@@ -74,7 +80,7 @@ export default function Night() {
   // ── all calls done ──
   if (!item) {
     return (
-      <Screen
+      <Screen moon="none"
         top={<GameTopBar title={t('night.title', { n: night })} />}
         bottom={
           <Button
@@ -87,9 +93,10 @@ export default function Night() {
           />
         }
       >
-        <View style={{ marginTop: 160 }}>
-          <Txt variant="label" tone="muted" center>
-            {t('night.nobodyActs')}
+        <View style={{ alignItems: 'center', gap: space.lg, marginTop: 100 }}>
+          <Moon size={140} />
+          <Txt style={[text.card, { fontSize: 15 }]} tone="gold" center>
+            {t('night.nobodyActs').toUpperCase()}
           </Txt>
         </View>
       </Screen>
@@ -100,11 +107,14 @@ export default function Night() {
   if (item.kind === 'taps') {
     const wildChildren = state.players.filter((p) => p.alive && p.roleId === 'wild_child' && p.memory['toldTurnedNight'] === night);
     return (
-      <Screen top={<GameTopBar title={t('night.title', { n: night })} />} bottom={<Button label={t('common.next')} onPress={() => finish([])} />}>
-        <Txt variant="label" tone="muted">
-          {t('night.taps')}
-        </Txt>
-        <Panel>
+      <Screen moon="none" top={<GameTopBar title={t('night.title', { n: night })} />} bottom={<Button label={t('common.next')} onPress={() => finish([])} />}>
+        <View style={{ alignItems: 'center', gap: space.sm, marginTop: space.lg }}>
+          <Moon size={110} />
+          <Txt style={[text.card, { fontSize: 15 }]} tone="gold" center>
+            {t('night.taps').toUpperCase()}
+          </Txt>
+        </View>
+        <Panel style={{ borderColor: color.selected }}>
           {currentTaps(s).map((tap) => (
             <Txt key={`${tap.seat}${tap.kind}`}>
               {tap.kind === 'newRole'
@@ -124,16 +134,29 @@ export default function Night() {
   const callName = call.callId === 'pack' ? t('calls.pack') : call.callId === 'swordHolder' ? t('calls.swordHolder') : role(call.callId);
   const script =
     call.callId === 'pack' ? t('calls.packScript') : call.callId === 'swordHolder' ? t('calls.swordHolderScript') : t(`roles.${call.callId}.script`, { defaultValue: '' });
+  const sleepLine =
+    call.callId === 'pack' ? t('calls.packSleep') : call.callId === 'swordHolder' ? t('calls.swordHolderSleep') : t(`roles.${call.callId}.sleep`, { defaultValue: '' });
+  const portrait = call.callId === 'pack' ? 'werewolf' : call.callId === 'swordHolder' ? undefined : call.callId;
 
   // ── a dead role in an Anonymous game: call aloud, nobody wakes ──
   if (item.kind === 'aloud') {
     return (
-      <Screen top={<GameTopBar title={callName} />} bottom={<Button label={t('common.next')} onPress={() => finish([])} />}>
-        <Txt variant="heading">{callName}</Txt>
-        <Txt tone="gold">{script}</Txt>
-        <Txt variant="label" tone="muted">
-          {t('night.aloud')}
-        </Txt>
+      <Screen
+        moon="none"
+        top={<GameTopBar title={t('night.title', { n: night })} />}
+        bottom={<Button label={t('common.next')} onPress={() => (sleepLine ? setSleeping(true) : finish([]))} />}
+        overlay={
+          <SleepSheet
+            visible={sleeping}
+            label={t('common.readAloud')}
+            lines={[sleepLine]}
+            button={<Button label={t('common.next')} onPress={() => finish([])} />}
+          />
+        }
+      >
+        <CallHero roleId={portrait} title={callName} acting={[]} />
+        {script ? <ReadAloud label={t('common.readAloud')} lines={[script]} /> : null}
+        <Note lines={[t('night.aloud')]} />
       </Screen>
     );
   }
@@ -172,7 +195,7 @@ export default function Night() {
   };
 
   return (
-    <Screen
+    <Screen moon="none"
       top={<GameTopBar title={t('night.title', { n: night })} />}
       bottom={
         <>
@@ -184,24 +207,32 @@ export default function Night() {
             />
           )}
           {!(mustAct && !done) && (
-            <Button kind={done || !acting || forms.length === 0 ? 'primary' : 'secondary'} label={done || !acting || forms.length === 0 ? t('common.next') : t('night.skip')} onPress={() => finish(woken)} />
+            <Button
+              kind={done || !acting || forms.length === 0 ? 'primary' : 'secondary'}
+              label={done || !acting || forms.length === 0 ? t('common.next') : t('night.skip')}
+              onPress={() => (sleepLine ? setSleeping(true) : finish(woken))}
+            />
           )}
         </>
       }
+      overlay={
+        <SleepSheet
+          visible={sleepLine !== '' && (sleeping || done)}
+          label={t('common.readAloud')}
+          lines={[sleepLine]}
+          result={submitted ? <LastResult /> : undefined}
+          button={<Button label={t('common.next')} onPress={() => finish(woken)} />}
+        />
+      }
     >
-      <Txt variant="heading">{title}</Txt>
-      <Txt tone="gold">{script}</Txt>
-      <Panel>
-        <Txt variant="label" tone="muted">
-          {acting ? t('night.acting') : t('night.crossed')}
-        </Txt>
-        <Txt variant="option">{woken.map(name).join(', ')}</Txt>
-        {item.kind === 'pack' && call.crossed.length > 0 && acting && (
-          <Txt variant="small" tone="muted">
-            {t('night.crossed')}: {call.crossed.map(name).join(', ')}
-          </Txt>
-        )}
-      </Panel>
+      <CallHero
+        roleId={copying ? 'doppelganger' : portrait}
+        title={title}
+        wakeLabel={acting ? t('night.acting') : t('night.crossed')}
+        acting={item.kind === 'pack' ? call.acting.map(name) : acting ? woken.map(name) : []}
+        crossed={item.kind === 'pack' ? call.crossed.map(name) : acting ? [] : woken.map(name)}
+      />
+      {script ? <ReadAloud label={t('common.readAloud')} lines={[script]} /> : null}
       {acting && <Info s={s} call={call} seat={seat} />}
       {acting && forms.length > 1 && !done && (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
@@ -233,7 +264,7 @@ export default function Night() {
       )}
       {acting && activeForm && !done && activeForm.id !== 'heal' && (
         <>
-          <Txt variant="label" tone="muted">
+          <Txt style={[text.card, { fontSize: 13 }]} tone="gold">
             {activeForm.input === 'role' ? t('night.pickRole') : activeForm.input === 'two' ? t('night.pickTwo') : activeForm.input === 'one' ? `${t(`forms.${activeForm.id}`)} · ${t('night.pickOne')}` : t(`forms.${activeForm.id}`)}
           </Txt>
           {activeForm.input === 'role' && seat !== undefined && (
@@ -260,7 +291,7 @@ export default function Night() {
           {err}
         </Txt>
       )}
-      {submitted && <LastResult />}
+      {submitted && !sleepLine && <LastResult />}
     </Screen>
   );
 }
@@ -299,15 +330,7 @@ function Info({ s, call, seat }: { s: Session; call: NightCall; seat?: number })
   if (spec.info === 'word') lines.push(t('night.word', { word: parrotWord(state, night) }));
   if (spec.info === 'secretSign') lines.push(t('night.secretSign'));
   if (lines.length === 0) return null;
-  return (
-    <Panel>
-      {lines.map((l) => (
-        <Txt key={l} variant="option" tone="gold">
-          {l}
-        </Txt>
-      ))}
-    </Panel>
-  );
+  return <Note lines={lines} />;
 }
 
 /** The result of the last action, read from the log (answers, cards to show, failures). */
@@ -325,14 +348,11 @@ function LastResult() {
   if (r.shownRole && !r.failed) lines.push(t('night.shown', { role: role(r.shownRole) }));
   if (r.linked && r.linked.length > 0) lines.push(t('night.linked', { names: r.linked.map(name).join(', ') }));
   if (r.tapped !== undefined) lines.push(t('night.tapped', { name: name(r.tapped) }));
-  if (lines.length === 0) lines.push(t('common.done'));
-  return (
-    <Panel style={{ borderColor: color.selected }}>
-      {lines.map((l) => (
-        <Txt key={l} variant="option" tone="gold">
-          {l}
-        </Txt>
-      ))}
-    </Panel>
-  );
+  if (lines.length === 0) {
+    // Nothing to show or answer: say who was chosen, so the narrator can check before moving on.
+    const act = last.action as { target?: number; a?: number; b?: number };
+    const chosen = [act.target, act.a, act.b].filter((x): x is number => typeof x === 'number' && x >= 0);
+    lines.push(chosen.length > 0 ? t('night.chosen', { names: chosen.map(name).join(', ') }) : t('common.done'));
+  }
+  return <Note lines={lines} />;
 }

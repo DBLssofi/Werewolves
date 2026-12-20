@@ -1,7 +1,9 @@
 import { router } from 'expo-router';
 import { View } from 'react-native';
 import { useGame } from '@/state/GameStore';
-import { Button, Panel, Screen, TopBar, Txt } from '@/ui/kit';
+import { Button, Moon, Screen, TopBar, Txt } from '@/ui/kit';
+import { ReadAloud } from '@/ui/Scroll';
+import { space, text } from '@/ui/theme';
 import { useNames } from '@/ui/useNames';
 
 export default function Instructions() {
@@ -16,20 +18,14 @@ export default function Instructions() {
     `${t('settings.day1Tie')}: ${s.day1Tie === 'noExecution' ? t('settings.day1NoExecution') : t('settings.day1Revote')}`,
   ];
   return (
-    <Screen top={<TopBar title={t('instructions.title')} backLabel={t('common.back')} />} bottom={<Button label={t('instructions.nightFalls')} onPress={() => router.replace('/game/night')} />}>
-      <View style={{ marginTop: 60, gap: 16 }}>
-        <Txt variant="label" tone="muted">
-          {t('instructions.read')}
+    <Screen moon="none" top={<TopBar title="" backLabel={t('common.back')} />} bottom={<Button label={t('instructions.nightFalls')} onPress={() => router.replace('/game/night')} />}>
+      <View style={{ alignItems: 'center', gap: space.md, marginTop: space.lg }}>
+        <Moon size={110} />
+        <Txt style={[text.card, { fontSize: 15 }]} tone="gold" center>
+          {t('instructions.title').toUpperCase()}
         </Txt>
-        <Panel>
-          <Txt>{t('instructions.line1')}</Txt>
-          {summary.map((line) => (
-            <Txt key={line} variant="small" tone="muted">
-              • {line}
-            </Txt>
-          ))}
-        </Panel>
       </View>
+      <ReadAloud label={t('instructions.read')} lines={[t('instructions.line1'), ...summary.map((l) => `• ${l}`)]} />
     </Screen>
   );
 }

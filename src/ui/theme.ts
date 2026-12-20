@@ -39,6 +39,16 @@ const primitives = {
   grey500: '#555555',
   grey300: '#9A9AA8',
   white: '#FFFFFF',
+  /** Dawn and day skies (2026-12-20, option A chosen by the user): a sunrise, then warm brown daylight. */
+  plum900: '#3A1424',
+  ember700: '#7A2E2A',
+  amber500: '#C2683A',
+  dusk950: '#2A1A1E',
+  dusk980: '#161114',
+  bark700: '#5A3A26',
+  bark800: '#3A2620',
+  bark900: '#221814',
+  bark950: '#1A1310',
 };
 
 export const color = {
@@ -79,6 +89,25 @@ export const color = {
   teamWerewolf: primitives.blood700,
   teamVillage: primitives.umber800,
   teamNeutral: primitives.dusk500,
+  /** The warm glow around the sun. */
+  sunGlow: primitives.amber500,
+};
+
+/** Background of the dawn and day screens, top to bottom (offsets 0–1). Night stays color.bgApp. */
+export const sky: Record<'dawn' | 'day', { offset: number; color: string }[]> = {
+  dawn: [
+    { offset: 0, color: primitives.plum900 },
+    { offset: 0.1, color: primitives.ember700 },
+    { offset: 0.2, color: primitives.amber500 },
+    { offset: 0.42, color: primitives.dusk950 },
+    { offset: 1, color: primitives.dusk980 },
+  ],
+  day: [
+    { offset: 0, color: primitives.bark700 },
+    { offset: 0.28, color: primitives.bark800 },
+    { offset: 0.6, color: primitives.bark900 },
+    { offset: 1, color: primitives.bark950 },
+  ],
 };
 
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, x2: 32 };
