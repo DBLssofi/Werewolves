@@ -89,6 +89,10 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
   radius 4, labels in sand #E6D3A3. Not yet copied to the Figma file.
 - Art style (2026-12-20): all artwork looks like a printed comic engraving: ink outlines, flat shades,
   halftone dots, wine-red / tan / cream palette, like the user's medieval presentation template.
+- Role cards (2026-12-20, `src/ui/RoleCard.tsx`, mockup "A: parchment"): wine back with printed dots, double gold frame,
+  the inked moon and the card mark; parchment face with brown ink frames, a round seal (the name's first letter for now:
+  each role gets an inked picture there later), the name on a band in the team's colour (werewolf blood red, village
+  brown, neutral slate) and the team underneath (`card.team.*`). The name is measured and shrunk to fit its band.
 - Sentence-case labels, full-width bottom buttons.
 - The moon (`Moon` in `src/ui/kit.tsx`) is the inked moon picture `assets/images/moon.png` (512 px, rendered in Blender and
   inked like the home-screen art, 2026-12-20) with a halo drawn in code.
@@ -105,7 +109,8 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
 4. Arabic: right-to-left layout, a font with Arabic letters, zero letter spacing.
 5. Get the user to confirm the draft narrator lines for Triple Face and Shadow Wolf.
 6. Log issue: the mayor election appears under "Night 1".
-7. Role card redesign; decide whether the start, deal and game-over screens also get the corner moon.
+7. Done 2026-12-20: role card redesign. Still to do: inked role pictures for the card seal; decide whether the start,
+   deal and game-over screens also get the corner moon.
 8. Translations, Play Store account and material, Google closed test, release.
 
 ## Before release

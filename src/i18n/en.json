@@ -21,6 +21,13 @@
   "seat": "Seat {{n}}",
   "undo": "Undo"
  },
+ "card": {
+  "team": {
+   "village": "The village",
+   "werewolf": "The pack",
+   "neutral": "Alone"
+  }
+ },
  "home": {
   "start": "Start",
   "resume": "Resume game",

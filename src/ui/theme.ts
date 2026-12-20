@@ -19,6 +19,10 @@ import type { TextStyle } from 'react-native';
 const primitives = {
   /** Ink lines of the printed art: button borders and ledges. */
   ink1000: '#12030A',
+  /** From the inked artwork: the wine of the night sky, and the brown ink of the engraving. */
+  wine800: '#4A0A10',
+  umber800: '#3A1D1C',
+  umber500: '#6E4A38',
   ink950: '#12121A',
   ink900: '#161616',
   ink850: '#222233',
@@ -66,6 +70,15 @@ export const color = {
   buttonInk: primitives.ink1000,
   buttonGoldLine: primitives.sand500,
   buttonOutline: primitives.sand500,
+  /** Role cards (2026-12-20): wine back with a gold frame; parchment face with brown ink and a team band. */
+  cardBack: primitives.wine800,
+  cardFrame: primitives.sand500,
+  cardFace: primitives.sand200,
+  cardInk: primitives.umber800,
+  cardDots: primitives.umber500,
+  teamWerewolf: primitives.blood700,
+  teamVillage: primitives.umber800,
+  teamNeutral: primitives.dusk500,
 };
 
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, x2: 32 };

@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { TextInput, View } from 'react-native';
 import { confirmCard, isDealComplete, nextSeat, peekCard } from '@/engine/deal';
+import { getRole } from '@/packs/werewolves/roles';
 import { useGame } from '@/state/GameStore';
 import { Button, HoldToReveal, RoleCard, Screen, TopBar, Txt } from '@/ui/kit';
 import { color, radius, space, text } from '@/ui/theme';
@@ -144,7 +145,7 @@ function RevealedRole({ roleId }: { roleId: string }) {
   const { t, role } = useNames();
   return (
     <View style={{ alignItems: 'center', gap: space.lg }}>
-      <RoleCard face="revealed" size="large" roleName={role(roleId).toUpperCase()} />
+      <RoleCard face="revealed" size="large" roleName={role(roleId).toUpperCase()} team={roleId ? getRole(roleId).team : undefined} />
       <Txt variant="small" tone="gold" center style={{ fontStyle: 'italic' }}>
         “{t(`roles.${roleId}.quote`)}”
       </Txt>

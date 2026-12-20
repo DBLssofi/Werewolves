@@ -3,11 +3,14 @@
  * Layout uses start/end (not left/right) so screens mirror correctly in Arabic.
  */
 import React, { useId, useState, type ReactNode } from 'react';
-import { useTranslation } from 'react-i18next';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import Svg, { Circle, Defs, Pattern, RadialGradient, Rect, Stop } from 'react-native-svg';
+import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
+import { Halftone } from './Halftone';
+import { RoleCard } from './RoleCard';
 import { color, font, radius, space, text, touch } from './theme';
+
+export { RoleCard };
 
 // ─── text ──────────────────────────────────────────────────
 
@@ -157,21 +160,6 @@ export function Button(props: {
   );
 }
 
-/** The fine printed dots on primary buttons (same texture as the artwork's shadows). */
-function Halftone() {
-  const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
-  return (
-    <Svg width="100%" height="100%" style={StyleSheet.absoluteFill} pointerEvents="none">
-      <Defs>
-        <Pattern id={`dots${uid}`} width={3.2} height={3.2} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <Circle cx={1.6} cy={1.6} r={0.95} fill={color.accentDarkest} opacity={0.55} />
-        </Pattern>
-      </Defs>
-      <Rect width="100%" height="100%" fill={`url(#dots${uid})`} />
-    </Svg>
-  );
-}
-
 export function OptionRow(props: { label: string; selected: boolean; onPress: () => void; hint?: string }) {
   return (
     <Pressable accessibilityRole="radio" accessibilityState={{ selected: props.selected }} onPress={props.onPress} style={styles.option}>
@@ -260,36 +248,6 @@ export function Seat(props: { seat: number; name: string; state?: 'alive' | 'sel
   return (
     <Pressable accessibilityRole="button" accessibilityState={{ selected: state === 'selected', disabled: dead }} onPress={onPress} style={style}>
       {content}
-    </Pressable>
-  );
-}
-
-/** A role card, face down (all identical) or revealed. */
-export function RoleCard(props: { face: 'back' | 'revealed'; roleName?: string; onPress?: () => void; size?: 'small' | 'large'; label?: string }) {
-  const { t } = useTranslation();
-  const large = props.size === 'large';
-  const w = large ? 220 : 100;
-  const h = large ? 300 : 136;
-  const body =
-    props.face === 'back' ? (
-      <>
-        <Svg width={large ? 96 : 44} height={large ? 96 : 44}>
-          <Circle cx="50%" cy="50%" r="46%" fill={color.accentDeep} stroke={color.accent} strokeWidth={2} />
-        </Svg>
-        <Txt variant="card" tone="gold" center>
-          {t('app.cardMark')}
-        </Txt>
-      </>
-    ) : (
-      <Txt variant={large ? 'heading' : 'card'} tone="gold" center>
-        {props.roleName ?? ''}
-      </Txt>
-    );
-  const style = [styles.card, { width: w, height: h }];
-  if (!props.onPress) return <View style={style}>{body}</View>;
-  return (
-    <Pressable accessibilityRole="button" accessibilityLabel={props.label} onPress={props.onPress} style={({ pressed }) => [style, pressed && { opacity: 0.8 }]}>
-      {body}
     </Pressable>
   );
 }

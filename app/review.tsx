@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
+import { getRole } from '@/packs/werewolves/roles';
 import { useGame } from '@/state/GameStore';
 import { Button, HoldToReveal, RoleCard, Screen, Seat, TopBar, Txt } from '@/ui/kit';
 import { space } from '@/ui/theme';
@@ -22,7 +23,7 @@ export default function Review() {
         </Txt>
         <HoldToReveal hint={t('deal.hold')}>
           <View style={{ alignItems: 'center', gap: space.lg }}>
-            <RoleCard face="revealed" size="large" roleName={role(e?.roleId ?? '').toUpperCase()} />
+            <RoleCard face="revealed" size="large" roleName={role(e?.roleId ?? '').toUpperCase()} team={e?.roleId ? getRole(e.roleId).team : undefined} />
             <Txt center>{t(`roles.${e?.roleId}.text`)}</Txt>
           </View>
         </HoldToReveal>
