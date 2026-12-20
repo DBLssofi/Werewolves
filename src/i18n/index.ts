@@ -2,6 +2,7 @@
  * Translations. English is the source language; every screen text lives in en.json.
  * French, German and Arabic are added as fr.json, de.json and ar.json (milestone 6).
  */
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { getLocales } from 'expo-localization';
@@ -10,11 +11,28 @@ import en from './en.json';
 export const LANGUAGES = ['en'] as const;
 export type Language = (typeof LANGUAGES)[number];
 
+/**
+ * The languages on the Language screen, each written in its own language (so not translated).
+ * Only those in LANGUAGES can be chosen; the others are shown as coming soon.
+ */
+export const LANGUAGE_CHOICES: { code: string; name: string }[] = [
+  { code: 'en', name: 'English' },
+  { code: 'fr', name: 'Français' },
+  { code: 'de', name: 'Deutsch' },
+  { code: 'ar', name: 'العربية' },
+];
+
+export function isAvailable(code: string): code is Language {
+  return (LANGUAGES as readonly string[]).includes(code);
+}
+
+const LANGUAGE_KEY = 'blood-moon.language';
+
 /** The phone's language if we have it, otherwise English. */
 function deviceLanguage(): Language {
   for (const locale of getLocales()) {
     const code = locale.languageCode;
-    if (code && (LANGUAGES as readonly string[]).includes(code)) return code as Language;
+    if (code && isAvailable(code)) return code;
   }
   return 'en';
 }
@@ -27,5 +45,16 @@ void i18n.use(initReactI18next).init({
   initAsync: false,
   returnObjects: false,
 });
+
+/** A language chosen on the Language screen wins over the phone's language. */
+export async function loadSavedLanguage(): Promise<void> {
+  const saved = await AsyncStorage.getItem(LANGUAGE_KEY).catch(() => null);
+  if (saved && isAvailable(saved) && saved !== i18n.language) await i18n.changeLanguage(saved);
+}
+
+export async function chooseLanguage(code: Language): Promise<void> {
+  await i18n.changeLanguage(code);
+  await AsyncStorage.setItem(LANGUAGE_KEY, code).catch(() => undefined);
+}
 
 export default i18n;

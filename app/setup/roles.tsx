@@ -1,14 +1,14 @@
 import { router } from 'expo-router';
 import { View } from 'react-native';
 import { balanceTotals, suggestedWolves, validateSetup, type SetupProblem } from '@/engine/setup';
-import type { RoleCount, RoleGroup } from '@/engine/types';
-import { ROLES } from '@/packs/werewolves/roles';
+import type { RoleCount } from '@/engine/types';
+import { ROLE_GROUPS, ROLES } from '@/packs/werewolves/roles';
 import { useGame } from '@/state/GameStore';
 import { Button, Counter, Panel, Screen, TopBar, Txt } from '@/ui/kit';
 import { useNames } from '@/ui/useNames';
 
 const lookup = (id: string) => ROLES.find((r) => r.id === id);
-const GROUPS: RoleGroup[] = ['core', 'info', 'protector', 'killer', 'copier', 'bond', 'animal', 'neutral', 'wolf'];
+const GROUPS = ROLE_GROUPS;
 
 export default function Roles() {
   const { t, role } = useNames();

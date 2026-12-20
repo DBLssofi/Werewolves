@@ -110,7 +110,10 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
   on the art's 360 × 740 grid and scaled to cover) and `BloodTitle` (the title with blood drips). The web app (iPhones) uses
   `BloodTitle.web.tsx`, the approved preview's exact code (liquid filter, shine, falling drops, drips measured from the
   letters); native uses `BloodTitle.tsx`, a close copy without the filter (drips fixed for "BLOOD MOON"). The art and
-  title start just below the status bar and are cut only at the bottom. The moon rises and the drips grow once per app launch. `Screen` shows a corner moon by default; the start, deal and game-over screens turn it off.
+  title start just below the status bar and are cut only at the bottom. A round menu button in the top corner (`CornerMenu`) opens
+  How to play (`app/rules/`: the Rulebook in 6 chapters, texts in `rules.*`, written for players from `docs/rulebook.md`,
+  plus "All the roles": every card by group, tap one for its quote and how it plays) and
+  Language (`app/language.tsx`: English, with French, German and Arabic shown as coming soon; the choice is saved). The moon rises and the drips grow once per app launch. `Screen` shows a corner moon by default; the start, deal and game-over screens turn it off.
 
 ## Next steps
 1. The 20+ scripted test games (every role at least once).
@@ -121,7 +124,8 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
 6. Log issue: the mayor election appears under "Night 1".
 7. Done 2026-12-20: role card redesign and pictures for the 8 classic roles and 7 wolves. Still to do: the Lonely Wolf, then the other 48 roles
    (same process, in batches for the user to review); decide whether the start, deal and game-over screens also get the corner moon.
-8. Translations, Play Store account and material, Google closed test, release.
+8. Inked pictures for the 6 How to play chapters (they borrow role portraits for now, `src/ui/rulePictures.ts`).
+9. Translations, Play Store account and material, Google closed test, release.
 
 ## Before release
 - Trademark check for "Blood Moon" (the user does this).

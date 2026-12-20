@@ -3,7 +3,7 @@
  * Source of truth: the Role Compendium and the Narrator Guide (night order, section 3).
  * Scores are provisional until playtested.
  */
-import type { RoleDefinition, SeenAs, WakeSchedule } from '@/engine/types';
+import type { RoleDefinition, RoleGroup, SeenAs, WakeSchedule } from '@/engine/types';
 
 const EVERY: WakeSchedule = { kind: 'every' };
 const NEVER: WakeSchedule = { kind: 'never' };
@@ -58,6 +58,9 @@ function neutral(r: Base): RoleDefinition {
     ...r,
   };
 }
+
+/** The order role groups are listed in (role choice, role library). */
+export const ROLE_GROUPS: readonly RoleGroup[] = ['core', 'info', 'protector', 'killer', 'copier', 'bond', 'animal', 'neutral', 'wolf'];
 
 export const ROLES: readonly RoleDefinition[] = [
   // ── Core set ─────────────────────────────────────────────

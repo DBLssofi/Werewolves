@@ -35,6 +35,233 @@
   "resumeDay": "Day {{day}} · {{alive}} players alive",
   "discard": "Discard saved game"
  },
+ "menu": {
+  "open": "Menu",
+  "close": "Close menu",
+  "rules": "How to play",
+  "language": "Language"
+ },
+ "language": {
+  "title": "Language",
+  "soon": "Coming soon",
+  "hint": "The app uses your phone's language when it has it."
+ },
+ "rules": {
+  "title": "How to play",
+  "intro": "Tap a chapter to read it. The narrator's ruling is always final.",
+  "next": "Next chapter",
+  "done": "Back to chapters",
+  "chapters": {
+   "game": {
+    "title": "The game",
+    "teaser": "Werewolves hide in the village",
+    "sections": [
+     {
+      "body": "Blood Moon is played by 8 to 50 players and one narrator, who does not play. The village of Cruenta hides werewolves among its people."
+     },
+     {
+      "heading": "Night and day",
+      "body": "The game starts with Night 1, then Day 1, Night 2, Day 2, and so on. At night, the wolves and the special roles act in secret. The wolves may already kill on Night 1. During the day, everyone talks, accuses and votes to execute one suspect."
+     },
+     {
+      "heading": "Your card",
+      "body": "Each player gets a secret role card. Look at it, then keep it hidden for the whole game. It tells you your team and what you can do. When a card and these rules disagree, the card wins."
+     },
+     {
+      "heading": "Who wins",
+      "points": [
+       "The village wins by eliminating every wolf.",
+       "The werewolves win by matching the village in numbers.",
+       "Neutral players chase their own goals."
+      ]
+     }
+    ]
+   },
+   "teams": {
+    "title": "Teams and winning",
+    "teaser": "Village, werewolves, neutrals and lovers",
+    "sections": [
+     {
+      "body": "You win or lose with your team, alive or dead. Teams can change during the game: a player infected by the Alpha Wolf joins the werewolves, and you then win or lose with your new team."
+     },
+     {
+      "heading": "The village",
+      "body": "Wins when no wolf is left alive (and no Lonely Wolf, and no lovers from different teams)."
+     },
+     {
+      "heading": "The werewolves",
+      "body": "The wolves and the Minion. They win when the living wolves are as many as all the other living players, but only once no village player still has an unused killing power, such as the Witch's poison or the Hunter's shot."
+     },
+     {
+      "heading": "Neutral roles",
+      "body": "Each has its own goal, written on its card. Most win alongside whichever team wins. The Angel, the Sect Leader and the Rat can win alone: when one reaches their goal, the game ends at once and everyone else loses."
+     },
+     {
+      "heading": "The Lonely Wolf",
+      "body": "While he is alive, neither the village nor the werewolves can win. He wins only as the last player alive."
+     },
+     {
+      "heading": "Lovers",
+      "body": "Lovers always die together. Lovers from different teams leave their teams: they win only as the last two players alive, and while both live nobody else can win."
+     },
+     {
+      "heading": "Nobody wins",
+      "body": "If every remaining player is eliminated at the same moment, the game is a draw."
+     }
+    ]
+   },
+   "night": {
+    "title": "The night",
+    "teaser": "Eyes closed, roles wake in secret",
+    "sections": [
+     {
+      "body": "At nightfall everyone closes their eyes. The narrator calls the roles one by one. Open your eyes only when your role is called, act without a sound, and close them when told."
+     },
+     {
+      "heading": "Silent signs",
+      "signs": [
+       {
+        "sign": "Pointing",
+        "meaning": "Choosing a player"
+       },
+       {
+        "sign": "Nod or shake of the head",
+        "meaning": "Yes or no, or \"I pass\""
+       },
+       {
+        "sign": "Thumb up or down",
+        "meaning": "The answer to a check (each card says which is which)"
+       },
+       {
+        "sign": "Crossed arms",
+        "meaning": "Nothing happens, or you can't act tonight"
+       },
+       {
+        "sign": "A tap on the shoulder",
+        "meaning": "The narrator has news for you: open your eyes and look"
+       }
+      ]
+     },
+     {
+      "heading": "No clues from sounds",
+      "body": "A role is called every night its card says it wakes, even when its power is used up or it was blocked: the narrator then shows crossed arms. In anonymous games, roles are called even after their player has died."
+     },
+     {
+      "heading": "Bells",
+      "body": "If the Priest prays, the narrator announces: \"Bells ring tonight. No blood will be spilled.\" That night nobody can be killed or infected."
+     },
+     {
+      "heading": "Dawn",
+      "body": "Everything that happened in the night takes effect together at dawn, and protection beats an attack. The narrator wakes the village and says who was eliminated, but never how or by whom (plague deaths are the exception). The narrator also announces who is paralysed and any public signs, like the Bear's growl or the Ghost's letter."
+     }
+    ]
+   },
+   "day": {
+    "title": "The day and the vote",
+    "teaser": "Talk, accuse, and execute one suspect",
+    "sections": [
+     {
+      "heading": "Step by step",
+      "points": [
+       "Dawn: the narrator announces the night's results.",
+       "If the mayor died, a successor is named or a new mayor is elected.",
+       "Discussion: the mayor picks who speaks first and in which direction. Each living player speaks once; the mayor speaks last and sums up.",
+       "The vote.",
+       "The player with the most votes is executed. Abilities that trigger on elimination happen now, like the Hunter's shot.",
+       "Night falls."
+      ],
+      "numbered": true
+     },
+     {
+      "heading": "Voting",
+      "body": "Every living player must vote; nobody may abstain, and you may vote for yourself. In open voting, players say their vote aloud in the speaking order and the mayor votes last, counting twice. In anonymous voting, everyone closes their eyes and raises a hand when the narrator calls the name they vote for; only the totals are announced."
+     },
+     {
+      "heading": "Defence speech",
+      "body": "If the game uses defence speeches (open voting only), voting pauses the moment a player reaches 3 votes. That player may ask for a short speech to those who haven't voted yet. On Days 1 to 3 the mayor must allow it; from Day 4 the mayor decides. One speech per player per day."
+     },
+     {
+      "heading": "Ties",
+      "body": "On Day 1, the game's setting decides: nobody is executed, or there is a revote. From Day 2, each tied player gives a short defence, then only the other players vote again between them. Still tied: nobody is executed and night falls."
+     },
+     {
+      "heading": "Paralysed",
+      "body": "A player paralysed by the Dark Wolf can't speak or vote the next day, but can still be voted against. Each time they speak anyway, they get one extra vote against them."
+     },
+     {
+      "heading": "Roles that change the day",
+      "body": "The Judge and the Dictator can cancel the vote, the Echo Wolf must say his secret word, the Raven marks a player with 2 extra votes, and the Sheep changes what happens in a tie. Their cards explain how."
+     }
+    ]
+   },
+   "mayor": {
+    "title": "The mayor",
+    "teaser": "A double vote and the last word",
+    "sections": [
+     {
+      "heading": "Electing the mayor",
+      "body": "After everyone has seen their card, before Night 1:",
+      "points": [
+       "Volunteers raise their hands. If more than 3 do, the narrator picks 3 at random. A single volunteer becomes mayor without a vote; with none, the narrator picks a random player.",
+       "Each candidate gives a short speech.",
+       "Every player votes for one candidate; candidates may vote too.",
+       "Most votes wins. A tie means a revote between the tied candidates; still tied, the narrator picks one at random."
+      ],
+      "numbered": true
+     },
+     {
+      "heading": "What the mayor does",
+      "points": [
+       "The mayor's vote counts twice.",
+       "Each day the mayor picks who speaks first and in which direction, speaks last, then opens the vote and votes last.",
+       "From Day 4, the mayor decides on defence speeches."
+      ]
+     },
+     {
+      "body": "The mayor can be on any team: the office changes nothing else."
+     },
+     {
+      "heading": "When the mayor dies",
+      "body": "When cards are revealed on elimination, a village mayor names a successor before going silent, and a werewolf or neutral mayor is replaced by a new election. When cards stay hidden, every mayor is replaced by a new election."
+     }
+    ]
+   },
+   "table": {
+    "title": "Table rules",
+    "teaser": "What you may say, and what gets you out",
+    "sections": [
+     {
+      "heading": "Never say your role",
+      "body": "Never say a role name about yourself (\"I am the Seer\"), true or false, and never show your card: either means immediate elimination. You may say \"I'm just a plain villager\", hint at what you can do without naming a role, and guess other players' roles out loud."
+     },
+     {
+      "heading": "Immediate elimination",
+      "points": [
+       "Saying your role or showing your card.",
+       "Swearing an oath, like \"I swear to God\", \"wallah\" or \"on my mother's life\", in any language. During the day, that day's vote is also cancelled and night falls.",
+       "Peeking at night when your role was not called (the Little Girl may peek during the wolves' turn)."
+      ]
+     },
+     {
+      "heading": "Warnings",
+      "body": "Talking out of turn, commenting while voting, and making noise at night: the first time in a day earns a warning; every further time that day adds one vote against you in the next vote."
+     },
+     {
+      "heading": "Out of the game",
+      "body": "A player eliminated for breaking a rule is removed cleanly: their abilities don't trigger (but a Lover still dies with them). Eliminated players stay silent for the rest of the game: no hints, reactions or signals."
+     }
+    ]
+   }
+  },
+  "roles": {
+   "title": "All the roles",
+   "teaser": "Every card and how it plays",
+   "intro": "Tap a card to learn how it plays.",
+   "what": "How it plays",
+   "nextCard": "Next card",
+   "quote": "“{{quote}}”"
+  }
+ },
  "players": {
   "title": "Select number of players",
   "hint": "{{wolves}} werewolves suggested"

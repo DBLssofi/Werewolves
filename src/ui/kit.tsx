@@ -160,14 +160,23 @@ export function Button(props: {
   );
 }
 
-export function OptionRow(props: { label: string; selected: boolean; onPress: () => void; hint?: string }) {
+export function OptionRow(props: { label: string; selected: boolean; onPress: () => void; hint?: string; disabled?: boolean }) {
   return (
-    <Pressable accessibilityRole="radio" accessibilityState={{ selected: props.selected }} onPress={props.onPress} style={styles.option}>
+    <Pressable
+      accessibilityRole="radio"
+      accessibilityState={{ selected: props.selected, disabled: !!props.disabled }}
+      disabled={props.disabled}
+      onPress={props.onPress}
+      style={[styles.option, props.disabled && { opacity: 0.45 }]}
+    >
       <View style={[styles.mark, props.selected && { borderWidth: 2, borderColor: color.selected }]}>
         {props.selected && <View style={styles.dot} />}
       </View>
       <View style={{ flex: 1 }}>
-        <Txt variant="option">{props.label}</Txt>
+        {/* alignSelf: a label in another script (العربية) still starts at the same edge as the others. */}
+        <Txt variant="option" style={{ alignSelf: 'flex-start' }}>
+          {props.label}
+        </Txt>
         {props.hint ? (
           <Txt variant="small" tone="muted">
             {props.hint}

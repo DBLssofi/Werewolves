@@ -1,12 +1,12 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useGame } from '@/state/GameStore';
 import { BloodTitle } from '@/ui/BloodTitle';
 import { artStage, BottomShade, HomeScene } from '@/ui/HomeScene';
 import { Button, styles, Txt } from '@/ui/kit';
-import { color } from '@/ui/theme';
+import { color, font, radius, space } from '@/ui/theme';
 import { useNames } from '@/ui/useNames';
 import { routeFor } from '@/ui/routeFor';
 
@@ -19,6 +19,7 @@ export default function Home() {
   const phase = saved?.state.phase;
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [bottomHeight, setBottomHeight] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
   const insets = useSafeAreaInsets();
   const stage = artStage(size.width, size.height, insets.top);
 
@@ -63,6 +64,82 @@ export default function Home() {
           />
         </View>
       </SafeAreaView>
+      <CornerMenu
+        top={insets.top + space.xs}
+        open={menuOpen}
+        onToggle={() => setMenuOpen((o) => !o)}
+        items={[
+          { label: t('menu.rules'), route: '/rules' },
+          { label: t('menu.language'), route: '/language' },
+        ]}
+        openLabel={t('menu.open')}
+        closeLabel={t('menu.close')}
+      />
     </View>
+  );
+}
+
+/** The menu in the top corner: an inked round button that opens a short list (How to play, Language). */
+function CornerMenu(props: {
+  top: number;
+  open: boolean;
+  onToggle: () => void;
+  items: { label: string; route: '/rules' | '/language' }[];
+  openLabel: string;
+  closeLabel: string;
+}) {
+  const { top, open, onToggle, items } = props;
+  return (
+    <>
+      {open && <Pressable accessibilityLabel={props.closeLabel} onPress={onToggle} style={{ position: 'absolute', top: 0, bottom: 0, start: 0, end: 0 }} />}
+      <View style={{ position: 'absolute', top, end: space.xs, alignItems: 'flex-end', gap: space.sm }}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={open ? props.closeLabel : props.openLabel}
+          accessibilityState={{ expanded: open }}
+          onPress={onToggle}
+          hitSlop={8}
+          style={({ pressed }) => ({
+            // Small enough to stay clear of the title's tagline; hitSlop keeps the touch area at 48.
+            width: 36,
+            height: 36,
+            borderRadius: radius.full,
+            alignItems: 'center',
+            justifyContent: 'center',
+            backgroundColor: pressed ? color.bgSecondaryPressed : 'rgba(18,3,10,0.72)',
+            borderWidth: 1,
+            borderColor: color.buttonGoldLine,
+          })}
+        >
+          <Text style={{ color: color.textGold, fontSize: 17, lineHeight: 19 }}>{open ? '✕' : '☰'}</Text>
+        </Pressable>
+        {open && (
+          <View
+            style={{
+              minWidth: 200,
+              paddingVertical: space.xs,
+              borderRadius: radius.xs,
+              borderWidth: 1,
+              borderColor: color.buttonGoldLine,
+              backgroundColor: 'rgba(18,3,10,0.94)',
+            }}
+          >
+            {items.map((item) => (
+              <Pressable
+                key={item.route}
+                accessibilityRole="button"
+                onPress={() => {
+                  onToggle();
+                  router.push(item.route);
+                }}
+                style={({ pressed }) => ({ paddingHorizontal: space.lg, paddingVertical: space.md, backgroundColor: pressed ? color.bgSecondaryPressed : 'transparent' })}
+              >
+                <Text style={{ fontFamily: font.display, fontSize: 15, letterSpacing: 1, color: color.textGold }}>{item.label.toUpperCase()}</Text>
+              </Pressable>
+            ))}
+          </View>
+        )}
+      </View>
+    </>
   );
 }
