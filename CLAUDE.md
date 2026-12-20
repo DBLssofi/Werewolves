@@ -153,7 +153,7 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
 4. Arabic: right-to-left layout, a font with Arabic letters, zero letter spacing.
 5. Done 2026-12-20: the user confirmed the narrator lines for Triple Face and Shadow Wolf.
 6. Done 2026-12-20: the first mayor election is logged "Before the first night" (log time night 0), not under Night 1.
-7. Done 2026-12-20: role card redesign and pictures for the 8 classic roles and 7 wolves. Still to do: the other 43 roles, next the Lycan
+7. Done 2026-12-20: role card redesign and pictures for the 8 classic roles and 7 wolves. Still to do: redo the Lonely Wolf (user, 2026-12-20: a buff, white wolf with a much scarier look, because he is dangerous), then the other 43 roles, next the Lycan
    (same process, in batches for the user to review); decide whether the start, deal and game-over screens also get the corner moon.
 8. Inked pictures for the 6 How to play chapters (they borrow role portraits for now, `src/ui/rulePictures.ts`).
 9. Translations, Play Store account and material, Google closed test, release.
