@@ -127,7 +127,10 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
   `Sun`'s warm glow). Their background is a sky (`Screen sky="dawn" | "day"`, colours in `sky` in theme.ts, chosen 2026-12-20):
   dawn a red-to-amber sunrise fading to dark, day warm brown. Night stays ink #12121A.
   Both animate when they open (`useEntrance` in kit.tsx, skipped when the phone asks for reduced motion): at dawn the sky
-  warms from the night's ink over 2.6 s while the sun rises from behind a horizon; the day fades from the dawn sky and the sun climbs a little.
+  warms from the night's ink over 2.6 s while the sun rises from behind a horizon; the day fades from the dawn sky and the sun climbs a little.
+  Nightfall mirrors it (`Nightfall` over the night screen, once per night): the day sky (or the ink before Night 1) darkens while
+  the blood moon rises with the night's name, then it fades away; it never blocks a tap. Under the dawn and day skies, `Panel`
+  and `Seat` turn warm brown (`warmSurface`, `warmBorder`, `warmDeep`) instead of the night's grey.
 - Sentence-case labels, full-width bottom buttons.
 - The moon (`Moon` in `src/ui/kit.tsx`) is the inked moon picture `assets/images/moon.png` (512 px, rendered in Blender and
   inked like the home-screen art, 2026-12-20) with a halo drawn in code.
@@ -146,7 +149,7 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
 3. Test Custom mode and special roles.
 4. Arabic: right-to-left layout, a font with Arabic letters, zero letter spacing.
 5. Get the user to confirm the draft narrator lines for Triple Face and Shadow Wolf.
-6. Log issue: the mayor election appears under "Night 1".
+6. Done 2026-12-20: the first mayor election is logged "Before the first night" (log time night 0), not under Night 1.
 7. Done 2026-12-20: role card redesign and pictures for the 8 classic roles and 7 wolves. Still to do: the Lonely Wolf, then the other 48 roles
    (same process, in batches for the user to review); decide whether the start, deal and game-over screens also get the corner moon.
 8. Inked pictures for the 6 How to play chapters (they borrow role portraits for now, `src/ui/rulePictures.ts`).

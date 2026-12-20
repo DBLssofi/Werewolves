@@ -49,6 +49,9 @@ const primitives = {
   bark800: '#3A2620',
   bark900: '#221814',
   bark950: '#1A1310',
+  /** Boxes and player tiles under the dawn and day skies. */
+  bark850: '#2A1C17',
+  bark600: '#4A3328',
 };
 
 export const color = {
@@ -91,6 +94,10 @@ export const color = {
   teamNeutral: primitives.dusk500,
   /** The warm glow around the sun. */
   sunGlow: primitives.amber500,
+  /** Under the dawn and day skies, boxes and player tiles are warm brown instead of the night's grey. */
+  warmSurface: primitives.bark850,
+  warmBorder: primitives.bark600,
+  warmDeep: primitives.bark950,
 };
 
 /** Background of the dawn and day screens, top to bottom (offsets 0–1). Night stays color.bgApp. */

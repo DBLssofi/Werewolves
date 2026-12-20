@@ -52,7 +52,7 @@ describe('a whole core game', () => {
     expect(afterDay1.state.players[0]?.alive).toBe(false);
     expect(afterDay1.state.phase).toEqual({ kind: 'night', night: 2 });
     const kinds = afterDay1.log.map((e) => e.event.kind);
-    expect(kinds).toEqual(['nightStart', 'mayor', 'nightAction', 'nightAction', 'nightAction', 'dawn', 'dayStart', 'vote', 'execution', 'nightStart']);
+    expect(kinds).toEqual(['mayor', 'nightStart', 'nightAction', 'nightAction', 'nightAction', 'dawn', 'dayStart', 'vote', 'execution', 'nightStart']);
     const check = afterDay1.log.find((e) => e.event.kind === 'nightAction' && e.event.action.kind === 'seerCheck');
     expect(check?.event).toMatchObject({ result: { answer: 'thumbDown' } });
     expect(afterDay1.log.find((e) => e.event.kind === 'execution')?.event).toEqual({
@@ -298,5 +298,24 @@ describe('saving and loading', () => {
     const unknownRole = JSON.parse(saveSession(s));
     unknownRole.session.state.players[3].roleId = 'dragon';
     expect(loadSession(JSON.stringify(unknownRole))).toBe('damaged');
+  });
+});
+
+describe('the game log', () => {
+  it('logs the first mayor election before the first night, not under Night 1', () => {
+    const s = run(newSession(gameOf(CORE)), [{ kind: 'setMayor', seat: 2, how: 'elected' }]);
+    expect(s.log.map((e) => [e.event.kind, e.at])).toEqual([
+      ['mayor', { night: 0 }],
+      ['nightStart', { night: 1 }],
+    ]);
+  });
+
+  it('logs a mayor chosen once the first night has begun under that night', () => {
+    const s = run(newSession(gameOf(CORE)), [
+      { kind: 'setMayor', seat: 2, how: 'elected' },
+      { kind: 'nightAction', action: { kind: 'protect', seat: 4, target: 6 } },
+      { kind: 'setMayor', seat: 3, how: 'elected' },
+    ]);
+    expect(s.log[s.log.length - 1]).toEqual({ at: { night: 1 }, event: { kind: 'mayor', seat: 3, how: 'elected' } });
   });
 });

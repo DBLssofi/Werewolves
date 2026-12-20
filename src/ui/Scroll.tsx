@@ -8,7 +8,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Animated, Easing, Image, StyleSheet, View } from 'react-native';
 import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
-import { Moon, Txt, useEntrance } from './kit';
+import { Moon, SkyGradient, Txt, useEntrance } from './kit';
 import { PICTURE_TO_FRAME, rolePictures } from './rolePictures';
 import { color, font, radius, space, text } from './theme';
 
@@ -235,6 +235,44 @@ export function Sun(props: { size?: number }) {
       </Svg>
       <Image source={sunImage} style={{ width: size, height: size }} resizeMode="contain" />
     </View>
+  );
+}
+
+/**
+ * Nightfall, the mirror of the sunrise: drawn over the first night screen, the day's warm sky fades to the
+ * night's ink while the blood moon rises with the night's name, then the whole picture fades away. It never
+ * blocks a tap, and it is skipped when the phone asks for reduced motion.
+ */
+export function Nightfall(props: { title: string; fromDay: boolean }) {
+  const t = useEntrance(3200);
+  const skyOut = t.interpolate({ inputRange: [0, 0.45], outputRange: [1, 0], extrapolate: 'clamp' });
+  const rise = t.interpolate({ inputRange: [0, 0.6], outputRange: [220, 0], extrapolate: 'clamp' });
+  const moonIn = t.interpolate({ inputRange: [0, 0.35], outputRange: [0, 1], extrapolate: 'clamp' });
+  const words = t.interpolate({ inputRange: [0.45, 0.62], outputRange: [0, 1], extrapolate: 'clamp' });
+  const all = t.interpolate({ inputRange: [0, 0.8, 1], outputRange: [1, 1, 0] });
+  return (
+    <Animated.View
+      pointerEvents="none"
+      style={[StyleSheet.absoluteFill, { backgroundColor: color.bgApp, opacity: all, alignItems: 'center', justifyContent: 'center' }]}
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+    >
+      {props.fromDay && (
+        <Animated.View style={[StyleSheet.absoluteFill, { opacity: skyOut }]}>
+          <SkyGradient phase="day" />
+        </Animated.View>
+      )}
+      <View style={{ alignItems: 'center', gap: space.md, marginBottom: 120 }}>
+        <Animated.View style={{ opacity: moonIn, transform: [{ translateY: rise }] }}>
+          <Moon size={170} />
+        </Animated.View>
+        <Animated.View style={{ opacity: words }}>
+          <Txt variant="heading" tone="gold" center>
+            {props.title}
+          </Txt>
+        </Animated.View>
+      </View>
+    </Animated.View>
   );
 }
 

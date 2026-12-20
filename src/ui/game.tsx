@@ -122,7 +122,12 @@ export function useLogText(state: GameState | undefined) {
     ds.length === 0 ? t('log.none') : ds.map((d) => `${name(d.seat)} (${t(`log.cause.${d.cause}`)})`).join(', ');
   return (entry: LogEntry): string => {
     const e = entry.event;
-    const when = 'night' in entry.at ? t('night.title', { n: entry.at.night }) : t('day.title', { n: entry.at.day });
+    const when =
+      'night' in entry.at
+        ? entry.at.night === 0
+          ? t('log.beforeNight1')
+          : t('night.title', { n: entry.at.night })
+        : t('day.title', { n: entry.at.day });
     let line: string;
     switch (e.kind) {
       case 'nightStart':

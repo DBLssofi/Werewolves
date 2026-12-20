@@ -241,7 +241,15 @@ function apply(s: Session, c: Command): Session | SessionError {
       if (c.seat !== null && !s.state.players[c.seat]?.alive) return 'dead';
       // Answers a pending succession, if any.
       const answered = takePrompt(s, (p) => p.kind === 'mayorSuccession') ?? s;
-      return log({ ...answered, state: setMayor(answered.state, c.seat) }, { kind: 'mayor', seat: c.seat, how: c.how });
+      const next = { ...answered, state: setMayor(answered.state, c.seat) };
+      const event: LogEvent = { kind: 'mayor', seat: c.seat, how: c.how };
+      // The first election is held before night falls (Rulebook §7): log it before Night 1, as "night 0".
+      if (s.log.every((e) => e.event.kind === 'nightStart' || (e.event.kind === 'mayor' && 'night' in e.at && e.at.night === 0))) {
+        const before = s.log.filter((e) => e.event.kind === 'mayor');
+        const rest = s.log.filter((e) => e.event.kind !== 'mayor');
+        return { ...next, log: [...before, { at: { night: 0 }, event }, ...rest] };
+      }
+      return log(next, event);
     }
 
     case 'nightAction': {

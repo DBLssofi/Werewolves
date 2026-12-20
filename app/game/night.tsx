@@ -9,7 +9,7 @@ import { roleLinks } from '@/packs/werewolves/roleChange';
 import { callKey, currentCalls, currentTaps, type Session } from '@/packs/werewolves/session';
 import { useGame } from '@/state/GameStore';
 import { GameTopBar, SeatGrid } from '@/ui/game';
-import { CallHero, Note, ReadAloud, SleepSheet } from '@/ui/Scroll';
+import { CallHero, Nightfall, Note, ReadAloud, SleepSheet } from '@/ui/Scroll';
 import { Button, Moon, Panel, Screen, Txt } from '@/ui/kit';
 import { color, space, text } from '@/ui/theme';
 import { useNames } from '@/ui/useNames';
@@ -38,7 +38,21 @@ function items(s: Session): Item[] {
   return list;
 }
 
-export default function Night() {
+/** The night, with nightfall drawn over its first screen (once per night: this route stays open all night). */
+export default function NightScreen() {
+  const game = useGame();
+  const { t } = useNames(game.session?.state);
+  const phase = game.session?.state.phase;
+  const n = phase?.kind === 'night' ? phase.night : 0;
+  return (
+    <View style={{ flex: 1 }}>
+      <Night />
+      {n > 0 && <Nightfall key={n} title={t('night.title', { n })} fromDay={n > 1} />}
+    </View>
+  );
+}
+
+function Night() {
   const game = useGame();
   const s = game.session;
   const { t, name, role, error } = useNames(s?.state);

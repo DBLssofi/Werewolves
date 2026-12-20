@@ -2,7 +2,7 @@
  * The shared building blocks, matching the Figma components (Button, Option, Counter, Seat, Card, Top bar).
  * Layout uses start/end (not left/right) so screens mirror correctly in Arabic.
  */
-import React, { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import React, { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, Animated, Easing, Image, Platform, Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Circle, Defs, LinearGradient, RadialGradient, Rect, Stop } from 'react-native-svg';
@@ -114,8 +114,12 @@ function Sky({ phase }: { phase: 'dawn' | 'day' }) {
   );
 }
 
+/** Which sky the current screen has: boxes and player tiles turn warm under the dawn and day skies. */
+const SkyTone = createContext<'night' | 'dawn' | 'day'>('night');
+const useWarm = () => useContext(SkyTone) !== 'night';
+
 /** A full-screen vertical gradient. */
-function SkyGradient({ phase }: { phase: 'dawn' | 'day' }) {
+export function SkyGradient({ phase }: { phase: 'dawn' | 'day' }) {
   const id = `sky${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   return (
     <View style={StyleSheet.absoluteFill}>
@@ -154,6 +158,7 @@ export function Screen(props: {
           <Moon size={230} />
         </View>
       )}
+      <SkyTone.Provider value={sky ?? 'night'}>
       {top}
       {scroll ? (
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
@@ -164,6 +169,7 @@ export function Screen(props: {
       )}
       {bottom && <View style={styles.bottom}>{bottom}</View>}
       {overlay}
+      </SkyTone.Provider>
     </SafeAreaView>
   );
 }
@@ -346,6 +352,7 @@ export function Seat(props: {
   const { seat, name, state = 'alive', detail, onPress, wide, mayor } = props;
   const dead = state === 'dead';
   const selected = state === 'selected';
+  const warm = useWarm();
   const content = (
     <>
       <View style={[styles.seatNo, dead && { opacity: 0.4 }]}>
@@ -376,9 +383,10 @@ export function Seat(props: {
   );
   const style = [
     styles.seat,
+    warm && { backgroundColor: color.warmSurface },
     wide && { width: '100%' as const },
     selected && styles.seatSelected,
-    dead && { backgroundColor: color.bgApp, borderColor: color.border },
+    dead && { backgroundColor: warm ? color.warmDeep : color.bgApp, borderColor: warm ? color.warmBorder : color.border },
   ];
   const label = mayor ? `${name}, ${mayor}` : name;
   if (!onPress)
@@ -420,7 +428,8 @@ export function Gap({ h = space.lg }: { h?: number }) {
 }
 
 export function Panel(props: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
-  return <View style={[styles.panel, props.style]}>{props.children}</View>;
+  const warm = useWarm();
+  return <View style={[styles.panel, warm && { backgroundColor: color.warmSurface, borderColor: color.warmBorder }, props.style]}>{props.children}</View>;
 }
 
 export const styles = StyleSheet.create({

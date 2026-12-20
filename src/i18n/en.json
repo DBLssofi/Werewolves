@@ -575,6 +575,7 @@
   "plague": "Plague"
  },
  "log": {
+  "beforeNight1": "Before the first night",
   "nightStart": "Night falls",
   "dayStart": "Day breaks",
   "mayor": "Mayor: {{name}}",
