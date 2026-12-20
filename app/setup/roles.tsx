@@ -2,9 +2,11 @@ import { router } from 'expo-router';
 import { View } from 'react-native';
 import { balanceTotals, suggestedWolves, validateSetup, type SetupProblem } from '@/engine/setup';
 import { deckWarnings } from '@/packs/werewolves/deckCheck';
+import { deckSize } from '@/packs/werewolves/presets';
 import { ROLE_GROUPS, ROLES } from '@/packs/werewolves/roles';
 import { useGame } from '@/state/GameStore';
 import { BalanceScale } from '@/ui/BalanceScale';
+import { DeckPicker } from '@/ui/DeckPicker';
 import { Button, Panel, RoleCard, Screen, StepButton, TopBar, Txt } from '@/ui/kit';
 import { color, radius, space, text } from '@/ui/theme';
 import { useNames } from '@/ui/useNames';
@@ -70,6 +72,13 @@ export default function Roles() {
           {t('custom.suggested', { wolves: suggestedWolves(draft.players) })}
         </Txt>
       </Panel>
+      {editable && (
+        <DeckPicker
+          roles={draft.roles}
+          canSave={cards > 0 && problems.length === 0}
+          onPick={(roles) => updateDraft({ roles, players: deckSize(roles) })}
+        />
+      )}
       {problems.length > 0 && cards > 0 && (
         <Panel>
           <Txt variant="label" tone="accent">

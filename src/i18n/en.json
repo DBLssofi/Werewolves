@@ -339,6 +339,50 @@
   "scaleVillage": "Village",
   "copies": "× {{n}}"
  },
+ "presets": {
+  "title": "Ready-made decks",
+  "hint": "Choosing a deck sets the number of players to match.",
+  "players": "{{n}} players",
+  "yours": "Your decks",
+  "none": "Decks you save appear here.",
+  "save": "Save this deck",
+  "namePlaceholder": "Deck name",
+  "saveConfirm": "Save",
+  "cancel": "Cancel",
+  "delete": "Delete {{name}}",
+  "decks": {
+   "first_blood": {
+    "name": "First Blood",
+    "pitch": "A gentle first game: just enough powers to learn the night.",
+    "about": "Only two night calls, so a new narrator can learn the rhythm. The Lycan gives the Seer her first false alarm: is it a wolf, or just a hairy villager?"
+   },
+   "whispers": {
+    "name": "Whispers in the Dark",
+    "pitch": "Three seers hunt two wolves who are hunting them back.",
+    "about": "Everything is about information. The Mystic Wolf hunts for the Seer, the Sneaky Wolf reads as innocent to her, and the Lycan reads as a wolf. The seers have to compare notes without exposing themselves."
+   },
+   "blood_bonds": {
+    "name": "Blood Bonds",
+    "pitch": "Love, curses and loyalties that can flip at any moment.",
+    "about": "Nobody is sure what team anyone will end on. A Wild Child can turn wolf, the Cursed can be turned, and Cupid may pair a wolf with a villager, giving them a team of their own. The Ghost keeps whispering letters from beyond."
+   },
+   "pack_rises": {
+    "name": "The Pack Rises",
+    "pitch": "The classic game with a stronger pack and a Knight.",
+    "about": "A step up from Classic. The Alpha can infect a villager to grow the pack, and the Dark Wolf silences one voice each day. The Salvator and the Knight protect the village in two different ways."
+   },
+   "court": {
+    "name": "Court Intrigue",
+    "pitch": "A royal court of day powers: coups, pardons and bodyguards.",
+    "about": "Most of the drama happens by day. The Prince can't die at night, so the wolves have to get him voted out. The Judge can cancel a vote, the Dictator can seize power, and the Devil Wolf blocks powers at night."
+   },
+   "madness": {
+    "name": "Full Moon Madness",
+    "pitch": "Chaos night: plague, an Angel who wants out, and swapped attacks.",
+    "about": "For experienced tables. The Rat spreads a plague that only the Doctor can cure, and the Angel wins alone if voted out on day one. The Troublemaker swaps attacks, the Robber and Drunk change roles, and the Bear growls at wolves."
+   }
+  }
+ },
  "deal": {
   "pass": "Give the phone to the player on your left",
   "passNext": "Give the phone to the next player on the left",
