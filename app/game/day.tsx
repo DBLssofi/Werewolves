@@ -19,6 +19,7 @@ export default function Day() {
   const { t, name, error } = useNames(s?.state);
   const [votes, setVotes] = useState<Record<number, number>>({});
   const [voter, setVoter] = useState<number | null>(null);
+  const [pending, setPending] = useState(false);
   const [penalties, setPenalties] = useState<Record<number, number>>({});
   const [power, setPower] = useState<Power>(null);
   const [picked, setPicked] = useState<number[]>([]);
@@ -84,7 +85,7 @@ export default function Day() {
       bottom={
         <Button
           label={t('day.nightFalls')}
-          disabled={blockingPrompts || s.revote !== null || (!voted && !noVote)}
+          disabled={pending || blockingPrompts || s.revote !== null || (!voted && !noVote)}
           onPress={() => {
             if (run({ kind: 'endDay' })) router.replace('/game/night');
           }}
@@ -243,7 +244,7 @@ export default function Day() {
           {err}
         </Txt>
       )}
-      <PromptPanel onError={(e) => setErr(error(e))} />
+      <PromptPanel onError={(e) => setErr(error(e))} onPending={setPending} />
     </Screen>
   );
 }

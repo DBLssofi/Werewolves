@@ -16,6 +16,7 @@ export default function Dawn() {
   const { t, name, role, error } = useNames(s?.state);
   const [letter, setLetter] = useState('');
   const [err, setErr] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
   const over = s?.state.phase.kind === 'over';
   useEffect(() => {
     if (over) router.replace('/game/over');
@@ -61,7 +62,7 @@ export default function Dawn() {
       bottom={
         <Button
           label={t('dawn.startDay')}
-          disabled={s.prompts.some((p) => p.kind !== 'mayorSuccession' || p.mode === 'name')}
+          disabled={pending || s.prompts.some((p) => p.kind !== 'mayorSuccession' || p.mode === 'name')}
           onPress={() => {
             const e = game.run({ kind: 'startDay' });
             if (e) setErr(error(e));
@@ -113,7 +114,7 @@ export default function Dawn() {
           {err}
         </Txt>
       )}
-      <PromptPanel onError={(e) => setErr(error(e))} />
+      <PromptPanel onError={(e) => setErr(error(e))} onPending={setPending} />
     </Screen>
   );
 }

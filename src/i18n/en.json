@@ -513,7 +513,8 @@
    "catScratchNow": "{{name}} (Cat) takes a wolf with her: tap the wolf",
    "sheepNames": "{{name}} (Sheep) names the next Sheep",
    "mayorName": "{{name}} names the new mayor",
-   "mayorElection": "Hold a mayor election and tap the winner"
+   "mayorElection": "Hold a mayor election and tap the winner",
+   "confirmFirst": "Press Confirm to make this choice count."
   }
  },
  "day": {

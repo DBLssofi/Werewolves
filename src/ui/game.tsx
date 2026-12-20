@@ -1,6 +1,6 @@
 /** Pieces shared by the game screens: seat picker, prompt answers, log lines. */
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import type { GameState } from '@/engine/state';
 import type { Prompt } from '@/packs/werewolves/elimination';
@@ -65,12 +65,20 @@ export function GameTopBar({ title }: { title: string }) {
 }
 
 /** Answer the pending prompts (Hunter's shot, Cat, Sheep, mayor). */
-export function PromptPanel({ onError }: { onError: (e: SessionError) => void }) {
+/**
+ * Answers the first open prompt (a last shot, a new mayor...). `onPending` says whether a player is picked but not yet
+ * confirmed, so the screen can hold its main button: a highlighted name is easy to take for a done choice.
+ */
+export function PromptPanel({ onError, onPending }: { onError: (e: SessionError) => void; onPending?: (pending: boolean) => void }) {
   const { t, name } = useNames(useGame().session?.state);
   const game = useGame();
   const s = game.session;
   const [picked, setPicked] = useState<number[]>([]);
   const prompt = s?.prompts[0];
+  const pending = !!prompt && picked.length > 0;
+  useEffect(() => {
+    onPending?.(pending);
+  }, [pending, onPending]);
   if (!s || !prompt) return null;
   const label = promptLabel(prompt, name, t);
   const command = (target: number): Command => {
@@ -89,6 +97,11 @@ export function PromptPanel({ onError }: { onError: (e: SessionError) => void })
     <Panel>
       <Txt variant="option">{label}</Txt>
       <SeatGrid state={s.state} picked={picked} onChange={setPicked} />
+      {pending && (
+        <Txt variant="small" tone="gold">
+          {t('dawn.prompt.confirmFirst')}
+        </Txt>
+      )}
       <Button
         label={t('common.confirm')}
         disabled={picked.length !== 1}
