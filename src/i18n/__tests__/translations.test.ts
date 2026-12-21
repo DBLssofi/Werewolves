@@ -45,8 +45,6 @@ describe('French', () => {
 
 describe('Arabic', () => {
   const arabic = leaves(ar);
-  /** Sections translated so far: nothing may be missing in them. Add a section here when it is done. */
-  const done = ['app', 'common', 'card', 'language', 'instructions', 'night', 'forms', 'calls', 'dawn', 'day', 'seats', 'parrotWords'];
   /** Arabic counts in six ways (none, one, two, few, many, other); "one vote" and "two votes" need no number. */
   const plural = /_(zero|one|two|few|many|other)$/;
 
@@ -60,9 +58,8 @@ describe('Arabic', () => {
     expect(wrong).toEqual([]);
   });
 
-  test('finished sections are complete, and every role has its name, quote and night lines', () => {
-    const needed = [...source.keys()].filter((p) => done.includes(p.split('.')[0] as string) || /^roles\.\w+\.(name|quote|script|sleep)$/.test(p));
-    expect(needed.filter((p) => !arabic.has(p))).toEqual([]);
+  test('is complete: every English text has an Arabic one', () => {
+    expect([...source.keys()].filter((path) => !arabic.has(path))).toEqual([]);
   });
 
   test('every counted text has all six forms', () => {

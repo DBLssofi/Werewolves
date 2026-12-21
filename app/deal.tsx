@@ -141,7 +141,7 @@ function RevealedRole({ roleId }: { roleId: string }) {
     <View style={{ alignItems: 'center', gap: space.lg }}>
       <RoleCard face="revealed" size="large" roleId={roleId} roleName={role(roleId).toUpperCase()} team={roleId ? getRole(roleId).team : undefined} />
       <Txt variant="small" tone="gold" center style={{ fontStyle: 'italic' }}>
-        “{t(`roles.${roleId}.quote`)}”
+        {t('rules.roles.quote', { quote: t(`roles.${roleId}.quote`) })}
       </Txt>
       <Txt center>{t(`roles.${roleId}.text`)}</Txt>
     </View>

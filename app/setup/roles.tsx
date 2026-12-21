@@ -4,6 +4,7 @@ import { balanceTotals, suggestedWolves, validateSetup, type SetupProblem } from
 import { deckWarnings } from '@/packs/werewolves/deckCheck';
 import { deckSize } from '@/packs/werewolves/presets';
 import { ROLE_GROUPS, ROLES } from '@/packs/werewolves/roles';
+import { signed } from '@/i18n/direction';
 import { useGame } from '@/state/GameStore';
 import { BalanceScale } from '@/ui/BalanceScale';
 import { DeckPicker } from '@/ui/DeckPicker';
@@ -65,7 +66,7 @@ export default function Roles() {
         <BalanceScale balance={balance} wolvesLabel={t('custom.scaleWolves')} villageLabel={t('custom.scaleVillage')} />
         <Txt variant="small" tone="muted" center>
           {t('custom.balance', {
-            score: balance > 0 ? `+${balance}` : balance,
+            score: signed(balance),
             verdict: t(balance > 0 ? 'custom.balanceVillage' : balance < 0 ? 'custom.balanceWolves' : 'custom.balanceEven'),
           })}
           {'\n'}
@@ -129,7 +130,7 @@ export default function Roles() {
                       {card(r.id)}
                       <View style={styles.score}>
                         <Txt variant="small" style={{ fontSize: 11, lineHeight: 14, color: color.textGold }}>
-                          {r.score > 0 ? `+${r.score}` : r.score}
+                          {signed(r.score)}
                         </Txt>
                       </View>
                     </View>
