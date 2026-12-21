@@ -12,7 +12,7 @@ The roadmap may lag behind the code: if they disagree, check the repo and ask th
   on free hosting; after the first visit it runs with no internet.
 - Free, no in-app purchases.
 - Languages: English, Arabic (right-to-left), French, German. The user reviews Arabic and French.
-  English and French exist so far (`src/i18n/en.json`, `fr.json`).
+  English, French and Arabic exist so far (`src/i18n/en.json`, `fr.json`, `ar.json`).
 - iPhone: released as a free web app that people add to their home screen (decided 2026-12-19,
   to avoid Apple's $99/year developer fee). No App Store for now.
 - Android: Play Store under the user's own name (one-time $25), unless the user decides otherwise.
@@ -158,7 +158,7 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
   title start just below the status bar and are cut only at the bottom. A round menu button in the top corner (`CornerMenu`) opens
   How to play (`app/rules/`: the Rulebook in 6 chapters, texts in `rules.*`, written for players from `docs/rulebook.md`,
   plus "All the roles": every card by group, tap one for its quote and how it plays) and
-  Language (`app/language.tsx`: English and French, with German and Arabic shown as coming soon; the choice is saved). The moon rises and the drips grow once per app launch. `Screen` shows a corner moon by default; the start, deal and game-over screens turn it off.
+  Language (`app/language.tsx`: English, French and Arabic, with German shown as coming soon; the choice is saved). The moon rises and the drips grow once per app launch. `Screen` shows a corner moon by default; the start, deal and game-over screens turn it off.
 
 ## Next steps
 1. Done 2026-12-20: 28 scripted test games (`scriptedGames.test.ts`, harness `__tests__/table.ts`), every role at least once; a test fails if a role is left out.
@@ -169,9 +169,9 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
    (`deckCheck.ts`). Done 2026-12-21: 6 ready-made decks chosen by the user (`presets.ts`, texts `presets.decks.*`) and
    saved decks (`src/state/savedDecks.ts`, on the phone only), as tiles at the top of Choose the roles (`DeckPicker`).
    Picking a deck sets the player count to match.
-4. Arabic fully translated 2026-12-21 (`src/i18n/ar.json`, every text; development version only: `LANGUAGES`), with the right-to-left layout
+4. Arabic fully translated 2026-12-21 (`src/i18n/ar.json`, every text), with the right-to-left layout
    (`dir` / `direction` set in `app/_layout.tsx`) and its fonts. The user approved the style of part 1 and still has to review the rest
-   (`docs/arabic-review-1.md` and `-2.md`, on the PC only); not given to players yet: ask first.
+   (`docs/arabic-review-1.md` and `-2.md`, on the PC only). Given to players on 2026-12-21, before that review, at the user's request.
    Names chosen by the user (2026-12-21): Alpha Wolf الذئب الأب, Cupid ملاك الحب, Dark Cupid شيطان الحب; Lycan المشبوه; the Wild Child's parent is قدوة (role model), never أب, because of الذئب الأب.
    Style: standard Arabic, the role's own gender in its lines, Western digits, no line assumes a player's gender. How it works: every text goes through
    `src/ui/AppText.tsx` (never React Native's `Text`), which drops letter spacing and sets the direction; join names with `joinNames`, take a seal's

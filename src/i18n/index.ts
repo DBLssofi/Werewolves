@@ -1,6 +1,6 @@
 /**
  * Translations. English is the source language; every screen text lives in en.json.
- * French, German and Arabic are added as fr.json, de.json and ar.json (milestone 6).
+ * French and Arabic are complete (fr.json, ar.json); German is still to come.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import i18n from 'i18next';
@@ -14,10 +14,8 @@ export type Language = 'en' | 'fr' | 'ar';
 
 /**
  * The languages players can choose. A phone set to one of them gets it by itself (deviceLanguage).
- * Arabic is still being translated and reviewed (since 2026-12-21), so only the development version offers it;
- * texts it doesn't have yet appear in English.
  */
-export const LANGUAGES: readonly Language[] = __DEV__ ? ['en', 'fr', 'ar'] : ['en', 'fr'];
+export const LANGUAGES: readonly Language[] = ['en', 'fr', 'ar'];
 
 /**
  * The languages on the Language screen, each written in its own language (so not translated).
