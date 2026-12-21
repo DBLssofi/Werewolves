@@ -38,6 +38,29 @@ describe('the plague passes on by contact', () => {
     expect(n.results[0]?.spread).toBe(7);
   });
 
+  test('a healthy Guest catches it from a sick host', () => {
+    const g = withPlayer(night(3), 7, { plagueNight: 1 });
+    const n = act(g, startNightRecord(3, NO_FACTS), [{ kind: 'guestVisit', seat: 3, target: 7 }]);
+    expect(plague(3, n.state)).toBe(3);
+    expect(plague(7, n.state)).toBe(1);
+    expect(n.results[0]?.spread).toBe(3);
+    const healthy = act(night(2), startNightRecord(2, NO_FACTS), [{ kind: 'guestVisit', seat: 3, target: 7 }]);
+    expect(plague(3, healthy.state)).toBeNull();
+    expect(plague(7, healthy.state)).toBeNull();
+  });
+
+  test('a sick Salvator infects the player he blesses; blessing a sick player does nothing to him', () => {
+    const table = night(2, gameOf([...TABLE, 'salvator']));
+    const s = TABLE.length;
+    const sick = act(withPlayer(table, s, { plagueNight: 1 }), startNightRecord(2, NO_FACTS), [{ kind: 'protect', seat: s, target: 7 }]);
+    expect(plague(7, sick.state)).toBe(2);
+    expect(sick.results[0]?.spread).toBe(7);
+    const self = act(withPlayer(table, s, { plagueNight: 1 }), startNightRecord(2, NO_FACTS), [{ kind: 'protect', seat: s, target: s }]);
+    expect(plague(s, self.state)).toBe(1);
+    const healthy = act(withPlayer(table, 7, { plagueNight: 1 }), startNightRecord(2, NO_FACTS), [{ kind: 'protect', seat: s, target: 7 }]);
+    expect(plague(s, healthy.state)).toBeNull();
+  });
+
   test('someone who already has it keeps their own date, and the Rat never catches it', () => {
     const g = withPlayer(withPlayer(night(3), 3, { plagueNight: 1 }), 7, { plagueNight: 2 });
     const twice = act(g, startNightRecord(3, NO_FACTS), [{ kind: 'guestVisit', seat: 3, target: 7 }]);

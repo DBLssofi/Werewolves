@@ -74,8 +74,9 @@ Open rule questions, with the provisional defaults in the code:
 - Decided by the user 2026-12-21 (not in the documents): the Witch can't poison the player she is shown (`shownToWitch`). Shown nobody,
   she may poison anyone, so a refusal never gives a secret away. The Puppeteer's forced poison is unchanged.
 - Decided by the user 2026-12-21 (not in the documents): the plague spreads by contact (`touched` in `nightActions.ts`). A sick Witch infects
-  the player she heals, a sick Guest infects the host; it counts from that night and the Doctor can cure it the same night. Provisional
-  defaults: the Rat never catches it, and someone already sick keeps their date. The narrator gets a private note. More carriers: ask first.
+  the player she heals, a sick Salvator the player he protects, and the Guest and the host infect each other; it counts from that night and the Doctor can cure it the same night. Provisional
+  defaults: the Rat never catches it, and someone already sick keeps their date. The narrator gets a private note. The Cat's scratch
+  can't carry it (she and the wolf die at that dawn anyway). More carriers: ask first.
 - Not a bug: the Troublemaker wakes last (step 38), so the Witch (step 25) is shown the victim before a swap moves the attack.
 
 `randomGames.test.ts` plays random whole games through `dispatch` the way the screens do and fails on contradictions

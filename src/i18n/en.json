@@ -894,7 +894,8 @@
     "know": [
      "It stops every night attack, including an infection or the Witch's poison.",
      "It doesn't stop the day's execution or the Hunter's shot.",
-     "It lasts one night only."
+     "It lasts one night only.",
+     "If the Salvator has the plague, the player he protects catches it: protection doesn't stop the plague."
     ]
    }
   },
@@ -1327,7 +1328,7 @@
     "know": [
      "Only the pack's attack counts, and only if it isn't stopped or healed.",
      "Infected and turned players count as wolves; the Lycan and the Minion are safe hosts.",
-     "If the Guest has the plague, the host catches it too.",
+     "If the Guest or the host has the plague, the other one catches it.",
      "With a Seer in the game, the Guest is only called on even nights. On a Priest night the Guest is skipped."
     ]
    }
@@ -1737,14 +1738,14 @@
    "script": "Rat, wake up… Who do you infect tonight?…",
    "sleep": "Rat, go back to sleep.",
    "brief": {
-    "tell": "Each night the Rat gives the plague to a player. Three nights later that player dies. The plague spreads: a sick Witch infects the player she heals, and a sick Guest infects the host. If every other living player has the plague, the Rat wins alone.",
+    "tell": "Each night the Rat gives the plague to a player. Three nights later that player dies. The plague spreads: a sick Witch infects the player she heals, a sick Salvator the player he protects, and the Guest and the host infect each other. If every other living player has the plague, the Rat wins alone.",
     "do": [
      "Tap the player he points at.",
      "At dawn the app tells you who dies: \"[name] died of the plague.\""
     ],
     "know": [
      "Plagued players are not told. Nothing stops it except the Doctor.",
-     "The plague spreads: a sick Witch infects the player she heals, and a sick Guest infects the host. The app keeps track. The Rat never catches it.",
+     "The plague spreads: a sick Witch infects the player she heals, a sick Salvator the player he protects, and the Guest and the host infect each other. The app keeps track. The Rat never catches it.",
      "If the Rat dies, the plague still kills on schedule. A Priest night delays it by one night."
     ]
    }

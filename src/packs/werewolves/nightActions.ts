@@ -299,12 +299,15 @@ export function applyNightAction(state: GameState, record: NightRecord, action: 
   const ok = (s: GameState, r: NightRecord, extra: Partial<ActionOk> = {}): ActionOk => ({ state: s, record: r, ...extra });
   /**
    * The plague passes on by contact (user, 2026-12-21): a sick actor infects the player they touched, from tonight.
-   * Someone already sick keeps their own date; the Rat, who carries it, never falls ill.
+   * Someone already sick keeps their own date; the Rat, who carries it, never falls ill. With `bothWays` a healthy
+   * actor also catches it from a sick player (the Guest from the host).
    */
-  const touched = (s: GameState, r: NightRecord, target: number): ActionOk => {
+  const touched = (s: GameState, r: NightRecord, target: number, bothWays = false): ActionOk => {
     const t = player(s, target);
-    if (!actor || actor.plagueNight === null || !t || t.seat === actor.seat || t.plagueNight !== null || t.roleId === 'rat') return ok(s, r);
-    return ok(setPlayer(s, t.seat, { plagueNight: night }), r, { spread: t.seat });
+    if (!actor || !t) return ok(s, r);
+    const catches = (from: Player, to: Player) => from.plagueNight !== null && to.plagueNight === null && to.roleId !== 'rat';
+    const caught = catches(actor, t) ? t : bothWays && catches(t, actor) ? actor : null;
+    return caught ? ok(setPlayer(s, caught.seat, { plagueNight: night }), r, { spread: caught.seat }) : ok(s, r);
   };
 
   switch (action.kind) {
@@ -352,7 +355,7 @@ export function applyNightAction(state: GameState, record: NightRecord, action: 
       if (e) return e;
       const t = targetOf(action.target);
       if (typeof t === 'string') return t;
-      return ok(remember(state, action.target), { ...record, protect: [...record.protect, action.target] });
+      return touched(remember(state, action.target), { ...record, protect: [...record.protect, action.target] }, t.seat);
     }
 
     case 'guard': {
@@ -555,7 +558,7 @@ export function applyNightAction(state: GameState, record: NightRecord, action: 
       if (action.target === action.seat) return 'notSelf';
       const t = targetOf(action.target);
       if (typeof t === 'string') return t;
-      return touched(state, { ...record, guest: [...record.guest, { guest: action.seat, host: action.target }] }, t.seat);
+      return touched(state, { ...record, guest: [...record.guest, { guest: action.seat, host: action.target }] }, t.seat, true);
     }
 
     case 'auraCheck': {
