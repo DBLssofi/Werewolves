@@ -11,11 +11,8 @@ import fr from './fr.json';
 
 export type Language = 'en' | 'fr';
 
-/**
- * The languages players can choose. French is complete but still being reviewed (since 2026-12-21), so only the
- * development version offers it.
- */
-export const LANGUAGES: readonly Language[] = __DEV__ ? ['en', 'fr'] : ['en'];
+/** The languages players can choose. A phone set to one of them gets it by itself (deviceLanguage). */
+export const LANGUAGES: readonly Language[] = ['en', 'fr'];
 
 /**
  * The languages on the Language screen, each written in its own language (so not translated).

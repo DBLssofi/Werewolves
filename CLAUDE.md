@@ -12,7 +12,7 @@ The roadmap may lag behind the code: if they disagree, check the repo and ask th
   on free hosting; after the first visit it runs with no internet.
 - Free, no in-app purchases.
 - Languages: English, Arabic (right-to-left), French, German. The user reviews Arabic and French.
-  Only English exists so far (`src/i18n/en.json`).
+  English and French exist so far (`src/i18n/en.json`, `fr.json`).
 - iPhone: released as a free web app that people add to their home screen (decided 2026-12-19,
   to avoid Apple's $99/year developer fee). No App Store for now.
 - Android: Play Store under the user's own name (one-time $25), unless the user decides otherwise.
@@ -155,7 +155,7 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
   title start just below the status bar and are cut only at the bottom. A round menu button in the top corner (`CornerMenu`) opens
   How to play (`app/rules/`: the Rulebook in 6 chapters, texts in `rules.*`, written for players from `docs/rulebook.md`,
   plus "All the roles": every card by group, tap one for its quote and how it plays) and
-  Language (`app/language.tsx`: English, with French, German and Arabic shown as coming soon; the choice is saved). The moon rises and the drips grow once per app launch. `Screen` shows a corner moon by default; the start, deal and game-over screens turn it off.
+  Language (`app/language.tsx`: English and French, with German and Arabic shown as coming soon; the choice is saved). The moon rises and the drips grow once per app launch. `Screen` shows a corner moon by default; the start, deal and game-over screens turn it off.
 
 ## Next steps
 1. Done 2026-12-20: 28 scripted test games (`scriptedGames.test.ts`, harness `__tests__/table.ts`), every role at least once; a test fails if a role is left out.
@@ -176,9 +176,9 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
    (same process, in batches for the user to review); decide whether the start, deal and game-over screens also get the corner moon.
 8. Inked pictures for the 6 How to play chapters (they borrow role portraits for now, `src/ui/rulePictures.ts`).
    French fully translated 2026-12-21 (`src/i18n/fr.json`, every text); the user approved the tone of part 1 and still has to review the rest
-   (`docs/french-review-1.md` and `-2.md`, on the PC only). To give it to players: add it to `LANGUAGES` for released versions. Style: "tu" to
+   (`docs/french-review-1.md` and `-2.md`, on the PC only). Given to players on 2026-12-21, before that review, at the user's request. Style: "tu" to
    one player, "vous" to several; no line assumes a player's gender ("Le village perd {{name}}", "Son rôle : ...") and no "de"
-   before a name. Only the development version offers French (`LANGUAGES` in `src/i18n/index.ts`); checked by `translations.test.ts`.
+   before a name. Languages on offer: `LANGUAGES` in `src/i18n/index.ts`; checked by `translations.test.ts`.
 9. Translations, Play Store account and material, Google closed test, release.
 
 ## Before release
