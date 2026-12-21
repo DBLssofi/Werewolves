@@ -71,7 +71,7 @@ describe('Arabic', () => {
     const names = Object.values(ar.roles).map((r) => r.name);
     expect(new Set(names).size).toBe(names.length);
     expect(initial('القطة')).toBe('ق');
-    expect(initial('كيوبيد')).toBe('ك');
+    expect(initial('ملاك الحب')).toBe('م');
     expect(initial('Seer')).toBe('S');
   });
 
