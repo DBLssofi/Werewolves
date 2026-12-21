@@ -12,8 +12,8 @@ import fr from './fr.json';
 export type Language = 'en' | 'fr';
 
 /**
- * The languages players can choose. French is still being translated and reviewed (since 2026-12-21), so only the
- * development version offers it; texts it doesn't have yet appear in English.
+ * The languages players can choose. French is complete but still being reviewed (since 2026-12-21), so only the
+ * development version offers it.
  */
 export const LANGUAGES: readonly Language[] = __DEV__ ? ['en', 'fr'] : ['en'];
 

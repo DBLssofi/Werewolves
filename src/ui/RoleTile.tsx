@@ -85,7 +85,7 @@ export function RoleTile(props: {
           {name}
         </Txt>
         {!hidden && roleName ? (
-          <Txt variant="small" numberOfLines={1} style={{ color: wolf ? color.textGold : team ? teamInk[team] : color.textMuted }}>
+          <Txt variant="small" numberOfLines={2} style={{ color: wolf ? color.textGold : team ? teamInk[team] : color.textMuted }}>
             {roleName}
           </Txt>
         ) : null}

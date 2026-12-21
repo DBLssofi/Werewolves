@@ -14,9 +14,6 @@ const placeholders = (text: string) => [...text.matchAll(/\{\{(\w+)\}\}/g)].map(
 const source = leaves(en);
 const french = leaves(fr);
 
-/** Sections translated so far: nothing may be missing in them. Add a section here when it is done. */
-const DONE_FR = ['app', 'common', 'card', 'instructions', 'night', 'forms', 'calls', 'dawn', 'day', 'seats', 'parrotWords'];
-
 describe('French', () => {
   test('has only texts that exist in English, with the same placeholders', () => {
     const wrong = [...french].filter(([path, text]) => {
@@ -26,9 +23,8 @@ describe('French', () => {
     expect(wrong).toEqual([]);
   });
 
-  test('finished sections are complete, and every role has its name, quote and night lines', () => {
-    const needed = [...source.keys()].filter((p) => DONE_FR.includes(p.split('.')[0] as string) || /^roles\.\w+\.(name|quote|script|sleep)$/.test(p));
-    expect(needed.filter((p) => !french.has(p))).toEqual([]);
+  test('is complete: every English text has a French one', () => {
+    expect([...source.keys()].filter((path) => !french.has(path))).toEqual([]);
   });
 
   test('role names are all different', () => {

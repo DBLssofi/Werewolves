@@ -29,6 +29,393 @@
    "neutral": "Solitaire"
   }
  },
+ "home": {
+  "start": "Commencer",
+  "resume": "Reprendre la partie",
+  "resumeHint": "Nuit {{night}} · {{alive}} joueurs en vie",
+  "resumeDay": "Jour {{day}} · {{alive}} joueurs en vie",
+  "discard": "Supprimer la partie sauvegardée"
+ },
+ "menu": {
+  "open": "Menu",
+  "close": "Fermer le menu",
+  "rules": "Comment jouer",
+  "language": "Langue"
+ },
+ "language": {
+  "title": "Langue",
+  "soon": "Bientôt disponible",
+  "hint": "L’application utilise la langue de ton téléphone si elle est disponible."
+ },
+ "rules": {
+  "title": "Comment jouer",
+  "intro": "Touche un chapitre pour le lire. Le narrateur a toujours le dernier mot.",
+  "next": "Chapitre suivant",
+  "done": "Retour aux chapitres",
+  "chapters": {
+   "game": {
+    "title": "Le jeu",
+    "teaser": "Des loups-garous se cachent dans le village",
+    "sections": [
+     {
+      "body": "Blood Moon se joue de 8 à 50 joueurs, avec un narrateur qui ne joue pas. Parmi les habitants du village de Cruenta se cachent des loups-garous."
+     },
+     {
+      "heading": "La nuit et le jour",
+      "body": "La partie commence par la Nuit 1, puis le Jour 1, la Nuit 2, le Jour 2, et ainsi de suite. La nuit, les loups et les rôles spéciaux agissent en secret. Les loups peuvent tuer dès la Nuit 1. Le jour, tout le monde discute, accuse et vote pour exécuter un suspect."
+     },
+     {
+      "heading": "Ta carte",
+      "body": "Chaque joueur reçoit une carte de rôle secrète. Regarde-la, puis garde-la cachée toute la partie. Elle t’indique ton camp et ce que tu peux faire. Si une carte contredit ces règles, c’est la carte qui compte."
+     },
+     {
+      "heading": "Qui gagne ?",
+      "points": [
+       "Le village gagne en éliminant tous les loups.",
+       "Les loups-garous gagnent quand ils sont aussi nombreux que le reste du village.",
+       "Les joueurs neutres poursuivent leur propre but."
+      ]
+     }
+    ]
+   },
+   "teams": {
+    "title": "Les camps et la victoire",
+    "teaser": "Village, loups-garous, neutres et amoureux",
+    "sections": [
+     {
+      "body": "Tu gagnes ou tu perds avec ton camp, que tu sois en vie ou non. On peut changer de camp en cours de partie : un joueur infecté par le Loup Alpha rejoint les loups-garous, et gagne ou perd désormais avec eux."
+     },
+     {
+      "heading": "Le village",
+      "body": "Il gagne quand il ne reste plus aucun loup en vie (ni Loup Solitaire, ni amoureux de camps différents)."
+     },
+     {
+      "heading": "Les loups-garous",
+      "body": "Ce sont les loups et le Sbire. Ils gagnent quand les loups en vie sont aussi nombreux que tous les autres joueurs en vie, mais seulement si plus aucun villageois n’a de pouvoir mortel inutilisé, comme le poison de la Sorcière ou le tir du Chasseur."
+     },
+     {
+      "heading": "Les rôles neutres",
+      "body": "Chacun a son propre but, écrit sur sa carte. La plupart gagnent en même temps que le camp vainqueur. L’Ange, le Gourou et le Rat peuvent gagner seuls : dès que l’un d’eux atteint son but, la partie s’arrête et tous les autres perdent."
+     },
+     {
+      "heading": "Le Loup Solitaire",
+      "body": "Tant qu’il est en vie, ni le village ni les loups-garous ne peuvent gagner. Il ne gagne que s’il est le dernier joueur en vie."
+     },
+     {
+      "heading": "Les Amoureux",
+      "body": "Les Amoureux meurent toujours ensemble. S’ils sont de camps différents, ils quittent leur camp : ils ne gagnent que s’ils sont les deux derniers en vie, et tant qu’ils vivent tous les deux, personne d’autre ne peut gagner."
+     },
+     {
+      "heading": "Personne ne gagne",
+      "body": "Si tous les joueurs restants sont éliminés en même temps, la partie est nulle."
+     }
+    ]
+   },
+   "night": {
+    "title": "La nuit",
+    "teaser": "Yeux fermés, les rôles se réveillent en secret",
+    "sections": [
+     {
+      "body": "À la tombée de la nuit, tout le monde ferme les yeux. Le narrateur appelle les rôles un par un. N’ouvre les yeux que lorsque ton rôle est appelé, agis sans un bruit et referme-les quand on te le dit."
+     },
+     {
+      "heading": "Les signes silencieux",
+      "signs": [
+       {
+        "sign": "Désigner du doigt",
+        "meaning": "Choisir un joueur"
+       },
+       {
+        "sign": "Oui ou non de la tête",
+        "meaning": "Oui ou non, ou « je passe »"
+       },
+       {
+        "sign": "Pouce levé ou baissé",
+        "meaning": "La réponse à une vérification (chaque carte explique le sens)"
+       },
+       {
+        "sign": "Bras croisés",
+        "meaning": "Il ne se passe rien, ou tu ne peux pas agir cette nuit"
+       },
+       {
+        "sign": "Une tape sur l’épaule",
+        "meaning": "Le narrateur a une nouvelle pour toi : ouvre les yeux et regarde"
+       }
+      ]
+     },
+     {
+      "heading": "Aucun indice au bruit",
+      "body": "Un rôle est appelé chaque nuit où sa carte le prévoit, même si son pouvoir est épuisé ou bloqué : le narrateur montre alors les bras croisés. Dans les parties anonymes, les rôles sont appelés même après la mort de leur joueur."
+     },
+     {
+      "heading": "Les cloches",
+      "body": "Si le Prêtre prie, le narrateur annonce : « Les cloches sonnent cette nuit. Aucun sang ne sera versé. » Cette nuit-là, personne ne peut être tué ni infecté."
+     },
+     {
+      "heading": "L’aube",
+      "body": "Tout ce qui s’est passé la nuit prend effet en même temps à l’aube, et une protection l’emporte sur une attaque. Le narrateur réveille le village et dit qui est éliminé, mais jamais comment ni par qui (sauf pour les morts de la peste). Il annonce aussi qui est paralysé et les signes publics, comme le grognement de l’Ours ou la lettre du Fantôme."
+     }
+    ]
+   },
+   "day": {
+    "title": "Le jour et le vote",
+    "teaser": "Discuter, accuser et exécuter un suspect",
+    "sections": [
+     {
+      "heading": "Étape par étape",
+      "points": [
+       "Aube : le narrateur annonce les événements de la nuit.",
+       "Si le maire est mort, un successeur est désigné ou un nouveau maire est élu.",
+       "Discussion : le maire choisit qui parle en premier et dans quel sens on tourne. Chaque joueur en vie parle une fois ; le maire parle en dernier et résume.",
+       "Le vote.",
+       "Le joueur qui a le plus de voix est exécuté. Les pouvoirs qui se déclenchent à l’élimination agissent maintenant, comme le tir du Chasseur.",
+       "La nuit tombe."
+      ],
+      "numbered": true
+     },
+     {
+      "heading": "Voter",
+      "body": "Chaque joueur en vie doit voter ; personne ne peut s’abstenir, et tu peux voter pour toi-même. Si le vote est ouvert, chacun annonce son vote à voix haute dans l’ordre de parole, et le maire vote en dernier : sa voix compte double. Si le vote est anonyme, tout le monde ferme les yeux et lève la main quand le narrateur appelle le nom choisi ; seuls les totaux sont annoncés."
+     },
+     {
+      "heading": "Discours de défense",
+      "body": "Si la partie prévoit des discours de défense (vote ouvert seulement), le vote s’arrête dès qu’un joueur atteint 3 voix. Ce joueur peut demander à faire un court discours devant ceux qui n’ont pas encore voté. Du Jour 1 au Jour 3, le maire doit l’accepter ; à partir du Jour 4, c’est lui qui décide. Un seul discours par joueur et par jour."
+     },
+     {
+      "heading": "Égalités",
+      "body": "Le Jour 1, c’est le réglage de la partie qui décide : personne n’est exécuté, ou on revote. À partir du Jour 2, chaque joueur à égalité se défend brièvement, puis seuls les autres joueurs revotent pour les départager. Encore égalité : personne n’est exécuté et la nuit tombe."
+     },
+     {
+      "heading": "Paralysie",
+      "body": "Un joueur paralysé par le Loup Noir ne peut ni parler ni voter le lendemain, mais on peut voter contre lui. Chaque fois qu’il parle quand même, il reçoit une voix de plus contre lui."
+     },
+     {
+      "heading": "Les rôles qui changent la journée",
+      "body": "Le Juge et le Dictateur peuvent annuler le vote, le Loup Écho doit dire son mot secret, le Corbeau marque un joueur de 2 voix supplémentaires, et le Mouton change ce qui se passe en cas d’égalité. Leurs cartes expliquent comment."
+     }
+    ]
+   },
+   "mayor": {
+    "title": "Le maire",
+    "teaser": "Une voix double et le dernier mot",
+    "sections": [
+     {
+      "heading": "Élire le maire",
+      "body": "Quand tout le monde a vu sa carte, avant la Nuit 1 :",
+      "points": [
+       "Les volontaires lèvent la main. S’ils sont plus de 3, le narrateur en tire 3 au hasard. Un volontaire seul devient maire sans vote ; s’il n’y en a aucun, le narrateur choisit un joueur au hasard.",
+       "Chaque candidat fait un court discours.",
+       "Chaque joueur vote pour un candidat ; les candidats peuvent voter aussi.",
+       "Le plus de voix l’emporte. En cas d’égalité, on revote entre les ex æquo ; encore égalité, le narrateur tire au sort."
+      ],
+      "numbered": true
+     },
+     {
+      "heading": "Ce que fait le maire",
+      "points": [
+       "Sa voix compte double.",
+       "Chaque jour, il choisit qui parle en premier et dans quel sens, parle en dernier, puis ouvre le vote et vote en dernier.",
+       "À partir du Jour 4, il décide des discours de défense."
+      ]
+     },
+     {
+      "body": "Le maire peut appartenir à n’importe quel camp : cette fonction ne change rien d’autre."
+     },
+     {
+      "heading": "Quand le maire meurt",
+      "body": "Si les cartes sont montrées à l’élimination, un maire du village désigne son successeur avant de se taire, et un maire loup-garou ou neutre est remplacé par une nouvelle élection. Si les cartes restent cachées, tout maire est remplacé par une nouvelle élection."
+     }
+    ]
+   },
+   "table": {
+    "title": "Les règles de la table",
+    "teaser": "Ce que tu peux dire, et ce qui t’élimine",
+    "sections": [
+     {
+      "heading": "Ne dis jamais ton rôle",
+      "body": "Ne dis jamais un nom de rôle à ton sujet (« Je suis la Voyante »), que ce soit vrai ou faux, et ne montre jamais ta carte : dans les deux cas, c’est l’élimination immédiate. Tu peux dire « Je suis un simple villageois », laisser deviner ce que tu sais faire sans nommer de rôle, et deviner à voix haute le rôle des autres."
+     },
+     {
+      "heading": "Élimination immédiate",
+      "points": [
+       "Dire son rôle ou montrer sa carte.",
+       "Faire un serment, comme « je le jure devant Dieu », « wallah » ou « sur la vie de ma mère », dans n’importe quelle langue. Si c’est pendant le jour, le vote du jour est aussi annulé et la nuit tombe.",
+       "Regarder la nuit quand ton rôle n’est pas appelé (la Petite Fille peut espionner pendant le tour des loups)."
+      ]
+     },
+     {
+      "heading": "Avertissements",
+      "body": "Parler hors de son tour, commenter pendant le vote et faire du bruit la nuit : la première fois de la journée, c’est un avertissement ; chaque fois suivante, le même jour, ajoute une voix contre toi au prochain vote."
+     },
+     {
+      "heading": "Hors jeu",
+      "body": "Un joueur éliminé pour avoir enfreint une règle est retiré sans effet : ses pouvoirs ne se déclenchent pas (mais son Amoureux meurt quand même avec lui). Les joueurs éliminés se taisent jusqu’à la fin de la partie : pas d’indices, de réactions ni de signes."
+     }
+    ]
+   }
+  },
+  "roles": {
+   "title": "Tous les rôles",
+   "teaser": "Chaque carte et comment elle se joue",
+   "intro": "Touche une carte pour découvrir comment elle se joue.",
+   "what": "En jeu",
+   "nextCard": "Carte suivante",
+   "quote": "« {{quote}} »"
+  }
+ },
+ "players": {
+  "title": "Combien de joueurs ?",
+  "hint": "{{wolves}} loups-garous conseillés"
+ },
+ "settings": {
+  "title": "Réglages",
+  "timer": "Minuteur pour la discussion",
+  "timerOff": "Sans minuteur",
+  "timerPerPerson": "Un minuteur par joueur",
+  "timerWhole": "Un seul minuteur pour toute la discussion",
+  "timerSeconds": "Durée du minuteur (secondes)",
+  "voting": "Comment veux-tu voter ?",
+  "votingOpen": "À voix haute",
+  "votingAnonymous": "Vote anonyme",
+  "more": "Plus de réglages",
+  "less": "Moins de réglages",
+  "reveal": "Cartes des joueurs éliminés",
+  "revealRevealed": "Montrées",
+  "revealAnonymous": "Cachées",
+  "defence": "Discours de défense à 3 voix",
+  "on": "Oui",
+  "off": "Non",
+  "day1Tie": "Égalité le Jour 1",
+  "day1NoExecution": "Personne n’est exécuté",
+  "day1Revote": "Nouveau vote",
+  "devil": "Loup Démon",
+  "devilNightly": "Bloque un joueur chaque nuit",
+  "devilPermanent": "Une fois : retire un pouvoir pour de bon",
+  "alpha": "Infections du Loup Alpha par partie",
+  "shields": "Boucliers du Forgeron",
+  "swords": "Épées du Forgeron"
+ },
+ "mode": {
+  "title": "Choisis ton mode de jeu",
+  "classic": "Classique",
+  "classicHint": "L’application choisit les rôles",
+  "custom": "Personnalisé",
+  "customHint": "Tu choisis les rôles"
+ },
+ "custom": {
+  "title": "Choisis les rôles",
+  "count": "{{chosen}} cartes sur {{players}}",
+  "balance": "Équilibre {{score}} : {{verdict}} (0 = partie équilibrée)",
+  "balanceVillage": "avantage au village",
+  "balanceWolves": "avantage aux loups",
+  "balanceEven": "équilibré",
+  "suggested": "{{wolves}} loups-garous conseillés",
+  "problems": "Avant de continuer",
+  "groups": {
+   "core": "Rôles de base",
+   "info": "Information",
+   "protector": "Protecteurs",
+   "killer": "Tueurs et pouvoirs du jour",
+   "copier": "Copieurs",
+   "bond": "Liens et malédictions",
+   "animal": "Animaux",
+   "neutral": "Neutres",
+   "wolf": "Loups"
+  },
+  "problem": {
+   "playerCount": "Entre 8 et 50 joueurs.",
+   "cardCount": "Il faut autant de cartes que de joueurs.",
+   "unknownRole": "Rôle inconnu.",
+   "tooManyCopies": "Trop d’exemplaires : {{role}}.",
+   "tooFewCopies": "{{role}} : il en faut au moins {{min}}.",
+   "missingPartner": "{{role}} : ce rôle a besoin d’un autre dans la partie ({{partner}})."
+  },
+  "warnings": "Bon à savoir",
+  "warning": {
+   "noWolves": "Il n’y a aucun loup dans ce paquet : le village gagne dès la première aube.",
+   "onlyWolves": "Il n’y a que des loups dans ce paquet : ils gagnent dès la première aube."
+  },
+  "scaleWolves": "Loups",
+  "scaleVillage": "Village",
+  "copies": "× {{n}}"
+ },
+ "presets": {
+  "title": "Paquets tout prêts",
+  "hint": "Choisir un paquet règle aussi le nombre de joueurs.",
+  "players": "{{n}} joueurs",
+  "yours": "Tes paquets",
+  "none": "Les paquets que tu enregistres apparaissent ici.",
+  "save": "Enregistrer ce paquet",
+  "namePlaceholder": "Nom du paquet",
+  "saveConfirm": "Enregistrer",
+  "cancel": "Annuler",
+  "delete": "Supprimer {{name}}",
+  "decks": {
+   "first_blood": {
+    "name": "Premier sang",
+    "pitch": "Une première partie en douceur, avec peu de pouvoirs.",
+    "about": "Seulement deux appels par nuit, pour qu’un nouveau narrateur prenne le rythme. Le Lycan offre à la Voyante sa première fausse alerte : un loup, ou juste un villageois un peu poilu ?"
+   },
+   "whispers": {
+    "name": "Murmures dans le noir",
+    "pitch": "Trois voyantes traquent deux loups… et l’inverse.",
+    "about": "Tout se joue sur l’information. Le Loup Mystique cherche la Voyante, le Loup Furtif lui paraît innocent, et le Lycan passe pour un loup. Les voyantes doivent comparer leurs visions sans se trahir."
+   },
+   "blood_bonds": {
+    "name": "Liens du sang",
+    "pitch": "Amour, malédictions et loyautés qui basculent.",
+    "about": "Personne ne sait dans quel camp chacun finira. L’Enfant sauvage peut devenir loup, le Maudit peut se transformer, et Cupidon peut unir un loup à un villageois, qui forment alors leur propre camp. Le Fantôme, lui, continue de murmurer ses lettres depuis l’au-delà."
+   },
+   "pack_rises": {
+    "name": "La meute se lève",
+    "pitch": "Le classique, avec une meute plus forte et un Chevalier.",
+    "about": "Un cran au-dessus du mode Classique. L’Alpha peut infecter un villageois pour agrandir la meute, et le Loup Noir réduit une voix au silence chaque jour. Le Salvateur et le Chevalier protègent le village, chacun à sa manière."
+   },
+   "court": {
+    "name": "Intrigues à la cour",
+    "pitch": "Coups d’État, grâces et gardes du corps : tout se joue de jour.",
+    "about": "L’essentiel du drame se joue de jour. Le Prince ne peut pas mourir la nuit : les loups doivent donc le faire éliminer par le vote. Le Juge peut annuler un vote, le Dictateur peut prendre le pouvoir, et le Loup Démon bloque des pouvoirs la nuit."
+   },
+   "madness": {
+    "name": "Folie de la pleine lune",
+    "pitch": "Le chaos : la peste, un Ange qui veut mourir, des attaques échangées.",
+    "about": "Pour les tables expérimentées. Le Rat répand une peste que seul le Médecin peut guérir, et l’Ange gagne seul si le village l’exécute dès le premier vote. Le Semeur de troubles échange les attaques, le Voleur et l’Ivrogne changent de rôle, et l’Ours grogne contre les loups."
+   }
+  }
+ },
+ "deal": {
+  "pass": "Donne le téléphone au joueur à ta gauche",
+  "passNext": "Donne le téléphone au joueur suivant, à gauche",
+  "seatOf": "Joueur {{n}} sur {{total}}",
+  "pick": "Touche une carte pour découvrir ton rôle",
+  "name": "Écris ton prénom",
+  "namePlaceholder": "Ton prénom",
+  "hold": "Garde le doigt appuyé pour voir ton rôle",
+  "confirm": "J’ai vu mon rôle",
+  "done": "Rends le téléphone au narrateur",
+  "error": {
+   "emptyName": "Écris un prénom.",
+   "nameInUse": "Ce prénom est déjà pris.",
+   "cardTaken": "Cette carte est déjà prise."
+  }
+ },
+ "review": {
+  "title": "Tout le monde connaît son rôle ?",
+  "hint": "Seul le narrateur doit voir cet écran.",
+  "yes": "Oui, continuer",
+  "no": "Non, montrer à un joueur",
+  "pick": "Qui veut revoir son rôle ?",
+  "handOver": "Téléphone à donner à : {{name}}",
+  "back": "Retour au narrateur"
+ },
+ "mayor": {
+  "title": "Élection du maire",
+  "hint": "Les volontaires font un court discours, puis tout le monde vote. Touche le gagnant.",
+  "random": "Choisir au hasard",
+  "succession": "Le maire est tombé",
+  "name": "{{name}} désigne le nouveau maire",
+  "election": "Organise une élection et touche le nouveau maire"
+ },
  "instructions": {
   "title": "Avant la tombée de la nuit",
   "read": "À lire aux joueurs :",
@@ -236,6 +623,19 @@
    "peek": "A triché en regardant la nuit"
   }
  },
+ "over": {
+  "title": "La partie est terminée",
+  "team": {
+   "village": "Le village gagne",
+   "werewolf": "Les loups-garous gagnent",
+   "lovers": "Les Amoureux gagnent"
+  },
+  "solo": "Victoire en solitaire : {{name}} ({{role}})",
+  "draw": "Personne ne gagne",
+  "roles": "Les rôles de chacun",
+  "log": "Journal de la partie",
+  "newGame": "Nouvelle partie"
+ },
  "seats": {
   "title": "Joueurs",
   "log": "Journal",
@@ -248,6 +648,90 @@
   "sheep": "Mouton",
   "cult": "Dans la secte",
   "plague": "Peste"
+ },
+ "log": {
+  "beforeNight1": "Avant la première nuit",
+  "nightStart": "La nuit tombe",
+  "dayStart": "Le jour se lève",
+  "mayor": "Maire : {{name}}",
+  "mayorNone": "Pas de maire",
+  "action": "{{who}} → {{what}}",
+  "dawn": "Aube : {{deaths}}",
+  "vote": "Vote : {{result}}",
+  "execution": "Exécution : {{deaths}}",
+  "hunterShot": "{{name}} a tiré sur {{target}}",
+  "catScratch": "{{name}} a griffé {{target}}",
+  "sheepNamed": "Prochain Mouton : {{to}} (choix fait par {{from}})",
+  "ravenMark": "Marque du Corbeau : {{target}}",
+  "judge": "Le Juge a annulé le vote",
+  "coup": "Coup d’État contre {{target}}",
+  "parrotRemoved": "Le Loup Écho n’a pas dit le mot",
+  "ruleBreak": "{{name}} a enfreint une règle",
+  "ghostLetter": "Fantôme : {{letter}}",
+  "gameOver": "Fin de la partie",
+  "none": "personne",
+  "cause": {
+   "pack": "attaque des loups",
+   "loneHunt": "chasse solitaire",
+   "poison": "poison",
+   "sword": "épée",
+   "hero": "Héros",
+   "heroSelf": "Héros (lui-même)",
+   "thug": "Brigand",
+   "catScratch": "Chat",
+   "trap": "piège du Sorceleur",
+   "guest": "Invité",
+   "plague": "peste",
+   "lover": "mort d’amour",
+   "lawyer": "Avocat",
+   "hunter": "tir du Chasseur",
+   "execution": "exécution",
+   "coup": "coup d’État",
+   "ruleBreak": "règle enfreinte",
+   "parrotWord": "mot du Loup Écho",
+   "revenge": "Loup Vengeur"
+  }
+ },
+ "errors": {
+  "noSuchPlayer": "Ce joueur n’existe pas.",
+  "targetDead": "Ce joueur est éliminé.",
+  "dead": "Ce joueur est éliminé.",
+  "notSelf": "Impossible de se choisir soi-même.",
+  "sameAsLastNight": "Pas le même joueur que la nuit dernière.",
+  "wrongRole": "Ce joueur ne peut pas faire ça.",
+  "actorDead": "Ce joueur est éliminé.",
+  "used": "Déjà utilisé.",
+  "notTonight": "Pas cette nuit.",
+  "notAWolf": "Ce joueur n’est pas un loup.",
+  "targetIsWolf": "Pas un loup.",
+  "alreadyAttacked": "Les loups ont déjà choisi.",
+  "onePotionPerNight": "Une seule potion par nuit.",
+  "noItemLeft": "Plus aucun objet.",
+  "alreadyALover": "Ce joueur est déjà amoureux : choisis-en un autre.",
+  "shownToWitch": "Les loups ont déjà attaqué ce joueur.",
+  "notShownToWitch": "La Sorcière ne peut sauver que le joueur qu’on lui montre.",
+  "samePlayer": "Choisis deux joueurs différents.",
+  "alreadyInCult": "Déjà dans la secte.",
+  "alreadyPlagued": "A déjà la peste.",
+  "blocked": "Pouvoir bloqué cette nuit : montre les bras croisés.",
+  "powersLost": "Les loups ont perdu leurs pouvoirs.",
+  "notOffered": "Ce rôle ne fait pas partie des choix.",
+  "controlled": "C’est le Marionnettiste qui a choisi.",
+  "paralysed": "Paralysie aujourd’hui.",
+  "noVoteToday": "Il n’y a pas de vote aujourd’hui.",
+  "mustVoteOnce": "Chaque joueur doit voter une seule fois.",
+  "notAVoter": "Ce joueur ne peut pas voter.",
+  "notAmongTied": "On ne peut voter que pour les joueurs à égalité.",
+  "notTheSheep": "Ce n’est pas le Mouton.",
+  "gameOver": "La partie est terminée.",
+  "wrongPhase": "Pas maintenant.",
+  "promptsPending": "Réponds d’abord aux questions.",
+  "noSuchPrompt": "Il n’y a rien à répondre.",
+  "revotePending": "Il faut d’abord revoter.",
+  "alreadyVoted": "Le vote d’aujourd’hui est terminé.",
+  "notAGhost": "Ce n’est pas un fantôme.",
+  "badLetter": "Une seule lettre.",
+  "mustAct": "Les loups doivent choisir une victime, et le Chat doit choisir un loup la nuit où il griffe."
  },
  "parrotWords": [
   "parapluie",
@@ -284,357 +768,1179 @@
  "roles": {
   "villager": {
    "name": "Villageois",
-   "quote": "Au bûcher !"
+   "quote": "Au bûcher !",
+   "text": "Tu n’as aucun pouvoir spécial. Écoute, débats et vote pour éliminer les loups-garous.",
+   "brief": {
+    "tell": "Les Villageois n’ont aucun pouvoir spécial. Le jour, ils écoutent, débattent et votent pour éliminer les loups-garous. « Je suis un simple villageois » est le seul rôle qu’on a le droit d’annoncer à voix haute.",
+    "do": [
+     "Les Villageois ne sont jamais appelés la nuit : tu n’as rien à faire pour eux."
+    ],
+    "know": [
+     "Il est interdit d’annoncer un autre rôle à voix haute."
+    ]
+   }
   },
   "werewolf": {
    "name": "Loup-garou",
    "quote": "Du sang.",
+   "text": "Chaque nuit, réveille-toi avec les autres loups et choisissez un joueur à tuer.",
    "script": "Loups-garous, réveillez-vous et regardez-vous… Choisissez votre victime…",
-   "sleep": "Loups-garous, rendormez-vous."
+   "sleep": "Loups-garous, rendormez-vous.",
+   "brief": {
+    "tell": "Les loups-garous se réveillent ensemble chaque nuit. La première nuit, ils ouvrent les yeux et découvrent qui sont les autres loups. Puis, sans un bruit, ils désignent un joueur qui n’est pas un loup : ce joueur est attaqué. Ils doivent choisir quelqu’un, et c’est la majorité qui décide.",
+    "do": [
+     "Nuit 1 : laisse aux loups quelques secondes pour se regarder.",
+     "Observe qui ils désignent. Quand la plupart sont d’accord, touche ce joueur et appuie sur Confirmer.",
+     "S’ils sont à égalité, tire au sort entre les joueurs désignés."
+    ],
+    "know": [
+     "Un loup enfermé ou bloqué est réveillé quand même, mais tu lui montres les bras croisés : il ne participe pas cette nuit.",
+     "Une nuit de prière, réveille les loups et montre les bras croisés : personne n’est tué."
+    ]
+   }
   },
   "alpha_wolf": {
    "name": "Loup Alpha",
    "quote": "C’est moi, l’alpha.",
-   "script": "…Alpha, veux-tu tuer ou infecter ? (pouce levé = tuer, poing = infecter)…"
+   "text": "Tu chasses avec les loups. Une fois par partie (sauf si le narrateur en décide autrement), tu peux infecter la victime au lieu de la tuer : elle devient secrètement un loup-garou.",
+   "script": "…Alpha, veux-tu tuer ou infecter ? (pouce levé = tuer, poing = infecter)…",
+   "brief": {
+    "tell": "Le Loup Alpha chasse avec la meute. Une fois par partie, sauf si les réglages en permettent plus, il peut infecter la victime choisie par les loups au lieu de la tuer. Personne ne meurt alors : le joueur infecté devient secrètement un loup-garou, garde son ancien pouvoir et se réveille avec la meute dès la nuit suivante.",
+    "do": [
+     "Quand la meute a choisi, demande à l’Alpha : pouce levé = tuer, poing = infecter.",
+     "S’il infecte, personne ne meurt à l’aube. Juste avant le réveil du village, touche le joueur infecté et fais-lui le signe du loup (l’application te le rappelle).",
+     "Dès la nuit suivante, le joueur infecté se réveille avec la meute."
+    ],
+    "know": [
+     "L’infection échoue, et elle est quand même perdue, sur le Prince, un joueur enfermé, un joueur protégé par le Salvateur ou un bouclier, un loup ou le Loup Solitaire.",
+     "On ne montre pas le joueur infecté à la Sorcière, et la Voyante ne le voit pas comme un loup.",
+     "Cibles particulières : l’Ancien survit à une première infection, le Maudit se transforme, elle compte comme l’attaque du Chat, et un joueur gardé par le Chevalier la transmet au Chevalier.",
+     "Pas d’infection une nuit de prière. Si l’Alpha est éliminé, les infections restantes sont perdues."
+    ]
+   }
   },
   "dark_wolf": {
    "name": "Loup Noir",
    "quote": "Chut.",
+   "text": "Tu chasses avec les loups. Puis tu te réveilles seul et tu choisis un joueur à paralyser : demain, il ne pourra ni parler ni voter.",
    "script": "Loup Noir, réveille-toi… Désigne le joueur à réduire au silence demain…",
-   "sleep": "Loup Noir, rendors-toi."
+   "sleep": "Loup Noir, rendors-toi.",
+   "brief": {
+    "tell": "Le Loup Noir chasse avec la meute, puis se réveille seul et choisit un joueur à réduire au silence : le lendemain, ce joueur ne peut ni parler ni voter.",
+    "do": [
+     "Après le tour de la meute, appelle le Loup Noir seul et touche le joueur qu’il désigne.",
+     "À l’aube, l’application te dit d’annoncer qui est paralysé."
+    ],
+    "know": [
+     "Il ne peut pas choisir le même joueur deux nuits de suite. Il peut se choisir lui-même ou choisir un loup.",
+     "Aucun effet si ce joueur meurt cette nuit.",
+     "Il agit même une nuit de prière, mais pas la nuit après que les loups ont mangé le Malade."
+    ]
+   }
   },
   "seer": {
    "name": "Voyante",
    "quote": "La nuit, tous les masques tombent.",
+   "text": "Chaque nuit, désigne un joueur. Le narrateur te montre si c’est un loup ou non.",
    "script": "Voyante, réveille-toi… Désigne un joueur… [pouce]…",
-   "sleep": "Voyante, rendors-toi."
+   "sleep": "Voyante, rendors-toi.",
+   "brief": {
+    "tell": "Chaque nuit, la Voyante désigne un joueur, et le narrateur lui montre en silence si c’est un loup : pouce baissé pour un loup, pouce levé si ce n’en est pas un.",
+    "do": [
+     "Touche le joueur qu’elle désigne. L’application te dit quel pouce montrer.",
+     "Montre le pouce sans rien dire."
+    ],
+    "know": [
+     "Elle ne peut pas se sonder elle-même, mais elle peut sonder à nouveau le même joueur.",
+     "Certains la trompent : le Loup Furtif et les joueurs infectés paraissent innocents, et le Lycan passe pour un loup.",
+     "Si l’Invité est dans la partie, la Voyante n’est appelée que les nuits impaires."
+    ]
+   }
   },
   "witch": {
    "name": "Sorcière",
    "quote": "Toutes les sorcières ne sont pas mauvaises.",
+   "text": "Tu as 1 potion de guérison et 1 potion de poison pour toute la partie. Chaque nuit, le narrateur te montre qui va mourir. Tu peux sauver ce joueur, empoisonner quelqu’un d’autre ou ne rien faire, mais une seule potion par nuit.",
    "script": "Sorcière, réveille-toi… Ce joueur va mourir [désigner / bras croisés]… Veux-tu le sauver ?… Veux-tu empoisonner quelqu’un ?…",
-   "sleep": "Sorcière, rendors-toi."
+   "sleep": "Sorcière, rendors-toi.",
+   "brief": {
+    "tell": "La Sorcière a deux potions pour toute la partie : une qui guérit, une qui empoisonne. Chaque nuit, le narrateur lui montre qui les loups ont attaqué. Elle peut sauver ce joueur, empoisonner quelqu’un d’autre ou ne rien faire, mais elle ne peut utiliser qu’une potion par nuit.",
+    "do": [
+     "Désigne la victime des loups indiquée par l’application, ou croise les bras s’il n’y en a pas.",
+     "Demande : « Veux-tu le sauver ? », puis « Veux-tu empoisonner quelqu’un ? », et touche sa réponse.",
+     "Appelle-la chaque nuit, même quand elle a utilisé ses deux potions."
+    ],
+    "know": [
+     "Elle peut se sauver elle-même si c’est elle qu’on lui montre. Elle ne peut pas empoisonner le joueur qu’on lui montre.",
+     "Si la Sorcière a la peste, le joueur qu’elle sauve l’attrape aussi.",
+     "On ne montre que l’attaque des loups. Les autres attaques de la nuit ne sont pas montrées et ne peuvent pas être soignées ; pour une infection, montre les bras croisés.",
+     "Une protection arrête son poison, et la potion est quand même perdue.",
+     "Elle n’est pas appelée une nuit de prière."
+    ]
+   }
   },
   "salvator": {
    "name": "Salvateur",
    "quote": "Les ténèbres ne passeront pas.",
+   "text": "Chaque nuit, choisis un joueur à protéger de tout danger cette nuit. Tu peux te protéger toi-même. Tu ne peux pas protéger le même joueur deux nuits de suite.",
    "script": "Salvateur, réveille-toi… Qui protèges-tu cette nuit ?…",
-   "sleep": "Salvateur, rendors-toi."
+   "sleep": "Salvateur, rendors-toi.",
+   "brief": {
+    "tell": "Chaque nuit, le Salvateur protège un joueur de toutes les attaques de la nuit. Il peut se protéger lui-même, mais jamais le même joueur deux nuits de suite.",
+    "do": [
+     "Touche le joueur qu’il désigne.",
+     "Ne lui dis jamais si sa protection a sauvé quelqu’un."
+    ],
+    "know": [
+     "Elle arrête toutes les attaques de la nuit, y compris une infection ou le poison de la Sorcière.",
+     "Elle n’arrête ni l’exécution du jour ni le tir du Chasseur.",
+     "Elle ne dure qu’une nuit.",
+     "Si le Salvateur a la peste, le joueur qu’il protège l’attrape : la protection n’arrête pas la peste."
+    ]
+   }
   },
   "hunter": {
    "name": "Chasseur",
    "quote": "Je mourrai avec honneur : œil pour œil.",
-   "script": "Le Chasseur est tombé. Chasseur, désigne le joueur que tu emportes avec toi."
+   "text": "Quand tu es éliminé, tu dois aussitôt tirer sur un autre joueur. Il est éliminé aussi.",
+   "script": "Le Chasseur est tombé. Chasseur, désigne le joueur que tu emportes avec toi.",
+   "brief": {
+    "tell": "Quand le Chasseur est éliminé, la nuit ou par le vote, il doit aussitôt tirer sur un autre joueur, qui est éliminé aussi.",
+    "do": [
+     "Tué la nuit : après l’annonce des morts à l’aube, demande au Chasseur de désigner sa cible. Touche-la et appuie sur Confirmer.",
+     "Exécuté par le vote : il tire tout de suite.",
+     "L’application te demande le tir au bon moment."
+    ],
+    "know": [
+     "Rien ne protège de son tir.",
+     "Éliminé pour avoir enfreint une règle : pas de tir.",
+     "Un Chasseur paralysé peut quand même désigner quelqu’un, et un Chasseur infecté tire pour les loups."
+    ]
+   }
   },
   "apprentice_seer": {
    "name": "Apprentie Voyante",
-   "quote": "Oh oh, c’est un loup-garou !"
+   "quote": "Oh oh, c’est un loup-garou !",
+   "text": "Tu dors tant que la Voyante est en vie. Quand elle est éliminée, tu deviens la nouvelle Voyante.",
+   "brief": {
+    "tell": "L’Apprentie Voyante dort tant que la Voyante est en vie. Quand la Voyante est éliminée, l’Apprentie devient la nouvelle Voyante et elle est appelée à sa place dès la nuit suivante.",
+    "do": [
+     "Ne l’appelle pas tant que la Voyante est en vie.",
+     "La première nuit après l’élimination de la Voyante, touche-la pendant le tour de la Voyante : désormais, c’est elle la Voyante.",
+     "Puis joue son tour exactement comme celui de la Voyante."
+    ],
+    "know": [
+     "S’il n’y a pas de Voyante dans la partie, elle reste une simple Villageoise.",
+     "Une Voyante infectée est toujours en vie : pas de promotion.",
+     "Si elle a été infectée avant sa promotion, elle devient quand même la Voyante, mais elle sonde pour les loups."
+    ]
+   }
   },
   "beholder": {
    "name": "Observateur",
    "quote": "Mon troisième œil le saura.",
+   "text": "La première nuit, le narrateur te montre qui est la Voyante.",
    "script": "Observateur, réveille-toi… Voici la Voyante [désigner]…",
-   "sleep": "Observateur, rendors-toi."
+   "sleep": "Observateur, rendors-toi.",
+   "brief": {
+    "tell": "La première nuit, l’Observateur se réveille et le narrateur lui montre qui est la Voyante.",
+    "do": [
+     "Nuit 1 seulement : réveille l’Observateur et désigne la Voyante.",
+     "Après cette nuit, l’Observateur n’est plus jamais appelé."
+    ],
+    "know": [
+     "On ne montre que la Voyante du début, jamais une Apprentie devenue Voyante ni un copieur.",
+     "L’Observateur ne peut être joué qu’avec une Voyante."
+    ]
+   }
   },
   "aura_seer": {
    "name": "Voyante d’Aura",
    "quote": "Tout le monde brille. Certains plus que d’autres.",
+   "text": "Chaque nuit, désigne un joueur. Le narrateur te montre s’il a un pouvoir spécial.",
    "script": "Voyante d’Aura, réveille-toi… Désigne un joueur… [pouce]…",
-   "sleep": "Voyante d’Aura, rendors-toi."
+   "sleep": "Voyante d’Aura, rendors-toi.",
+   "brief": {
+    "tell": "Chaque nuit, la Voyante d’Aura désigne un joueur, et le narrateur lui montre si la carte de ce joueur a un pouvoir spécial : pouce levé pour oui, pouce baissé pour non.",
+    "do": [
+     "Touche le joueur qu’elle désigne. L’application te dit quel pouce montrer.",
+     "Montre le pouce sans rien dire."
+    ],
+    "know": [
+     "Elle ne trouve pas les loups : les simples Loups-garous n’ont pas de pouvoir, mais les loups spéciaux en ont un.",
+     "Sans pouvoir : Villageois, simple Loup-garou, Lycan, Franc-maçon, Sbire, Observateur, Ange, Loup Écho, Loup Rêveur, un Maudit pas encore transformé, et les copieurs qui n’ont pas encore pris de rôle.",
+     "Un pouvoir déjà utilisé compte quand même. Un joueur infecté montre son ancien rôle.",
+     "Elle ne peut pas se sonder elle-même."
+    ]
+   }
   },
   "pi": {
    "name": "Détective",
    "quote": "Il y a forcément une logique.",
+   "text": "Une nuit sur deux, désigne un joueur. Le narrateur te montre s’il y a un loup parmi ce joueur et ses deux voisins.",
    "script": "Détective, réveille-toi… Désigne un joueur… [pouce]…",
-   "sleep": "Détective, rendors-toi."
+   "sleep": "Détective, rendors-toi.",
+   "brief": {
+    "tell": "Une nuit sur deux (nuits 1, 3, 5…), le Détective désigne un joueur. Le narrateur montre s’il y a un loup parmi ce joueur et ses deux voisins : pouce baissé pour au moins un loup, pouce levé pour aucun.",
+    "do": [
+     "Les nuits impaires, touche le joueur qu’il désigne. L’application te dit quel pouce montrer.",
+     "Montre le pouce sans rien dire. Il ne sait jamais de quel joueur il s’agit, ni combien ils sont."
+    ],
+    "know": [
+     "Il peut se désigner lui-même.",
+     "Seuls les voisins en vie comptent : le groupe rétrécit au fil des morts.",
+     "Les joueurs infectés, le Lycan et le Loup Furtif comptent comme des loups ; pas le Sbire."
+    ]
+   }
   },
   "lycan": {
    "name": "Lycan",
-   "quote": "Je n’aurais jamais dû boire cette potion."
+   "quote": "Je n’aurais jamais dû boire cette potion.",
+   "text": "Tu es un villageois, mais tous ceux qui cherchent les loups te prennent pour l’un d’eux.",
+   "brief": {
+    "tell": "Le Lycan est un villageois, mais tous ceux qui cherchent les loups le voient comme un loup.",
+    "do": [
+     "Le Lycan n’est jamais appelé la nuit.",
+     "Quand la Voyante, le Détective ou l’Ours vérifie le Lycan, l’application répond « loup »."
+    ],
+    "know": [
+     "Il gagne avec le village et peut dire « Je suis un simple villageois ».",
+     "Le Dictateur, le piège du Sorceleur et l’Invité ne le traitent pas comme un loup."
+    ]
+   }
   },
   "mason": {
    "name": "Franc-maçon",
    "quote": "Je ne fais confiance qu’à mon frère… ou peut-être pas ?",
+   "text": "La première nuit, tu te réveilles et tu découvres les autres Francs-maçons.",
    "script": "Francs-maçons, réveillez-vous et regardez-vous…",
-   "sleep": "Francs-maçons, rendormez-vous."
+   "sleep": "Francs-maçons, rendormez-vous.",
+   "brief": {
+    "tell": "La première nuit, les Francs-maçons se réveillent ensemble et se découvrent. Ensuite, ce sont des villageois qui savent qu’ils peuvent se faire confiance.",
+    "do": [
+     "Nuit 1 seulement : réveille tous les Francs-maçons et laisse-les se regarder.",
+     "Ils ne sont plus jamais appelés."
+    ],
+    "know": [
+     "Dire « Je suis Franc-maçon » à voix haute enfreint la règle qui interdit de révéler son rôle.",
+     "Si un Franc-maçon est infecté, les autres ne sont pas prévenus."
+    ]
+   }
   },
   "little_girl": {
    "name": "Petite Fille",
-   "quote": "Je veux jouer dehors."
+   "quote": "Je veux jouer dehors.",
+   "text": "Pendant que les loups sont réveillés, tu peux espionner en secret. Si un loup te surprend, ils t’attaquent à la place de leur victime.",
+   "brief": {
+    "tell": "Pendant que les loups-garous sont réveillés, la Petite Fille peut espionner en secret. Si un loup la surprend, en montrant ses propres yeux puis en la désignant, elle est attaquée à la place de la victime des loups.",
+    "do": [
+     "La Petite Fille n’est jamais appelée ; surveille-la pendant le tour des loups.",
+     "Si un loup montre ses yeux puis la désigne, et qu’elle espionnait, choisis « La Petite Fille s’est fait surprendre » : elle devient la victime."
+    ],
+    "know": [
+     "Désignée alors qu’elle n’espionnait pas : il ne se passe rien, la première victime reste la bonne.",
+     "Regarder à tout autre moment enfreint les règles.",
+     "Si elle est enfermée ou bloquée, elle ne peut pas espionner.",
+     "Protection, guérison et infection fonctionnent sur elle comme d’habitude."
+    ]
+   }
   },
   "bear": {
    "name": "Ours",
-   "quote": "Danger."
+   "quote": "Danger.",
+   "text": "Chaque matin, le narrateur dit au village si l’ours grogne : un loup est assis juste à côté de toi.",
+   "brief": {
+    "tell": "Chaque matin, le narrateur dit au village si l’Ours grogne. L’Ours grogne quand un loup est assis juste à côté de lui.",
+    "do": [
+     "L’Ours n’est jamais appelé. À l’aube, l’application te dit d’annoncer « L’ours grogne » ou « L’ours reste silencieux »."
+    ],
+    "know": [
+     "Seuls les voisins en vie comptent, après les morts de la nuit.",
+     "Ni la prison ni un blocage d’une nuit ne l’arrêtent. Un Ours infecté dit toujours la vérité.",
+     "Dans les parties anonymes, un Ours mort est annoncé comme silencieux chaque matin, pour que personne ne sache qu’il est mort."
+    ]
+   }
   },
   "owl": {
    "name": "Hibou",
    "quote": "J’ai tout vu.",
+   "text": "Chaque nuit, désigne un joueur. Le narrateur te montre s’il a été réveillé cette nuit.",
    "script": "Hibou, réveille-toi… Désigne un joueur… [pouce]…",
-   "sleep": "Hibou, rendors-toi."
+   "sleep": "Hibou, rendors-toi.",
+   "brief": {
+    "tell": "Chaque nuit, le Hibou se réveille en dernier et désigne un joueur. Le narrateur montre si ce joueur a été réveillé pendant la nuit : pouce levé pour oui, pouce baissé pour non.",
+    "do": [
+     "Appelle le Hibou tout à la fin de la nuit et touche le joueur qu’il désigne.",
+     "L’application te dit quel pouce montrer."
+    ],
+    "know": [
+     "Comptent comme réveillés : tous ceux qui ont été appelés et réveillés, même avec les bras croisés (bloqués, enfermés ou pouvoir épuisé).",
+     "Ne comptent pas : les rôles sautés une nuit de prière, une Petite Fille qui espionne, et les joueurs seulement touchés.",
+     "Il ne peut pas se vérifier lui-même."
+    ]
+   }
   },
   "prince": {
    "name": "Prince",
-   "quote": "Vous ne pouvez rien contre moi."
+   "quote": "Vous ne pouvez rien contre moi.",
+   "text": "Rien ne peut te tuer la nuit. Seul le vote du village peut t’éliminer.",
+   "brief": {
+    "tell": "Rien ne peut tuer le Prince la nuit. Seul le village peut l’éliminer, pendant le jour.",
+    "do": [
+     "Le Prince n’est jamais appelé. S’il est attaqué la nuit, l’application s’assure qu’il ne se passe rien."
+    ],
+    "know": [
+     "Quand les loups le choisissent, on montre « personne » à la Sorcière. Ses attaquants ne sont pas prévenus.",
+     "Une infection ou un poison échoue sur lui et est perdu.",
+     "Il peut être exécuté, abattu par le Chasseur ou éliminé par un coup d’État. S’il y a un Garde du corps, celui-ci meurt à sa place, une seule fois."
+    ]
+   }
   },
   "musketeer": {
    "name": "Mousquetaire",
    "quote": "Ma lame appartient à la couronne.",
+   "text": "La première nuit, tu apprends qui est le Prince. S’il est éliminé, tu deviens le nouveau Prince.",
    "script": "Mousquetaire, réveille-toi… Voici ton Prince [désigner]…",
-   "sleep": "Mousquetaire, rendors-toi."
+   "sleep": "Mousquetaire, rendors-toi.",
+   "brief": {
+    "tell": "La première nuit, le Mousquetaire apprend qui est le Prince. Si le Prince est éliminé, le Mousquetaire devient le nouveau Prince.",
+    "do": [
+     "Nuit 1 seulement : réveille le Mousquetaire et désigne le Prince.",
+     "Quand le Prince meurt, l’application fait du Mousquetaire le nouveau Prince."
+    ],
+    "know": [
+     "S’il y a un Garde du corps, c’est lui qui sauve le Prince d’abord. Le Mousquetaire n’est promu que si le Prince meurt vraiment.",
+     "Le Mousquetaire ne peut être joué qu’avec un Prince."
+    ]
+   }
   },
   "bodyguard": {
    "name": "Garde du corps",
    "quote": "Sa vie avant la mienne.",
+   "text": "La première nuit, tu apprends qui est le Prince. Si le Prince doit être éliminé, c’est toi qui es éliminé à sa place.",
    "script": "Garde du corps, réveille-toi… Voici la personne que tu protèges [désigner]…",
-   "sleep": "Garde du corps, rendors-toi."
+   "sleep": "Garde du corps, rendors-toi.",
+   "brief": {
+    "tell": "La première nuit, le Garde du corps apprend qui est le Prince. Si le Prince doit être exécuté, abattu ou éliminé par un coup d’État, le Garde du corps meurt à sa place.",
+    "do": [
+     "Nuit 1 seulement : réveille le Garde du corps et désigne le Prince.",
+     "Si un Mousquetaire devient Prince plus tard, réveille le Garde du corps une fois de plus et désigne le nouveau Prince."
+    ],
+    "know": [
+     "Cela ne marche qu’une fois, et le Garde du corps en meurt. Une exécution évitée ainsi compte quand même comme l’exécution du jour.",
+     "Il ne sauve pas un Prince éliminé pour avoir enfreint une règle.",
+     "Le Garde du corps ne peut être joué qu’avec un Prince."
+    ]
+   }
   },
   "knight": {
    "name": "Chevalier",
    "quote": "Je mourrai pour toi.",
+   "text": "Chaque nuit, choisis un joueur à garder. S’il est attaqué cette nuit, c’est toi qui reçois l’attaque.",
    "script": "Chevalier, réveille-toi… Sur qui veilles-tu cette nuit ?…",
-   "sleep": "Chevalier, rendors-toi."
+   "sleep": "Chevalier, rendors-toi.",
+   "brief": {
+    "tell": "Chaque nuit, le Chevalier choisit un joueur à garder. Si ce joueur est attaqué cette nuit, c’est le Chevalier qui reçoit l’attaque.",
+    "do": [
+     "Touche le joueur qu’il désigne."
+    ],
+    "know": [
+     "Il ne peut pas se garder lui-même, ni garder le même joueur deux nuits de suite.",
+     "Si une autre protection arrête déjà l’attaque, il n’arrive rien au Chevalier.",
+     "L’attaque passe sur lui telle quelle : une mise à mort (que la Sorcière peut soigner) ou une infection. Deux attaques sur le joueur gardé ne le tuent qu’une fois."
+    ]
+   }
   },
   "forger": {
    "name": "Forgeron",
    "quote": "Un bouclier ou une arme ? Que te faut-il ?",
+   "text": "La nuit, tu peux forger un bouclier ou une épée et le donner à un autre joueur. Le narrateur fixe le nombre de chacun (en général, 1 de chaque).",
    "script": "Forgeron, réveille-toi… Bouclier [main à plat], épée [poing], ou rien ?… Désigne qui le reçoit…",
-   "sleep": "Forgeron, rendors-toi."
+   "sleep": "Forgeron, rendors-toi.",
+   "brief": {
+    "tell": "La nuit, le Forgeron peut fabriquer un bouclier ou une épée et le donner à un autre joueur. Un bouclier arrête la prochaine attaque de nuit contre celui qui le porte. Une épée permet à son porteur de frapper un joueur, une nuit. Le Forgeron a normalement un de chaque.",
+    "do": [
+     "Demande : bouclier (main à plat), épée (poing) ou rien ? Puis touche celui qui le reçoit.",
+     "Quand il s’est rendormi, touche ce joueur et montre-lui le signe : main à plat pour un bouclier, poing pour une épée.",
+     "Appelle-le chaque nuit, même quand il ne lui reste rien."
+    ],
+    "know": [
+     "Un seul objet par nuit, jamais pour lui-même. Les objets fonctionnent dès la nuit suivante.",
+     "Le porteur du bouclier n’est pas prévenu quand il est utilisé.",
+     "Les objets sont perdus à la mort de leur porteur. Chaque nuit, l’application appelle le porteur de l’épée, qui peut frapper ou garder l’épée."
+    ]
+   }
   },
   "priest": {
    "name": "Prêtre",
    "quote": "Ciel, accorde-nous une nuit paisible.",
+   "text": "Une fois par partie, au début d’une nuit, tu peux prier. Cette nuit-là, personne ne peut être tué.",
    "script": "Prêtre, réveille-toi… Veux-tu prier cette nuit ? (oui / non de la tête)…",
-   "sleep": "Prêtre, rendors-toi."
+   "sleep": "Prêtre, rendors-toi.",
+   "brief": {
+    "tell": "Le Prêtre se réveille en premier chaque nuit. Une fois par partie, mais pas la première nuit, il peut prier : cette nuit-là, personne ne peut être tué.",
+    "do": [
+     "Appelle-le en premier et demande : « Veux-tu prier cette nuit ? » (oui ou non de la tête).",
+     "S’il prie, annonce quand il s’est rendormi : « Les cloches sonnent cette nuit. Aucun sang ne sera versé. » L’application saute alors les rôles qui ne peuvent pas agir."
+    ],
+    "know": [
+     "Une nuit de prière, on réveille les loups avec les bras croisés : ni mise à mort ni infection. Le Loup Noir et le Loup Mystique agissent quand même.",
+     "Sautés cette nuit-là : la Sorcière, le Loup Vengeur, la chasse du Loup Solitaire, l’Invité, le Chat, le Héros, le Brigand et le porteur de l’épée.",
+     "L’aube commence par « La nuit a été calme. » Personne ne peut bloquer sa prière."
+    ]
+   }
   },
   "warden": {
    "name": "Geôlier",
    "quote": "Je vais te garder à l’œil.",
+   "text": "Chaque nuit, enferme un joueur en prison. Cette nuit, il ne peut pas utiliser son pouvoir, mais rien ne peut lui faire de mal.",
    "script": "Geôlier, réveille-toi… Qui enfermes-tu cette nuit ?…",
-   "sleep": "Geôlier, rendors-toi."
+   "sleep": "Geôlier, rendors-toi.",
+   "brief": {
+    "tell": "Chaque nuit, le Geôlier enferme un joueur en prison. Cette nuit-là, ce joueur ne peut pas utiliser son pouvoir, mais rien ne peut lui faire de mal.",
+    "do": [
+     "Touche le joueur qu’il désigne.",
+     "Quand le rôle du prisonnier est appelé plus tard, réveille-le comme d’habitude et montre les bras croisés."
+    ],
+    "know": [
+     "Il ne peut pas s’enfermer lui-même, ni enfermer le même joueur deux nuits de suite.",
+     "Un loup enfermé se réveille avec la meute mais ne participe pas ; s’il est le seul loup, personne n’est tué.",
+     "Les prisonniers apprennent qu’ils ont été bloqués, mais pas par qui. Enfermer le Loup Démon arrive trop tard pour empêcher son blocage de cette nuit."
+    ]
+   }
   },
   "wise": {
    "name": "Ancien",
-   "quote": "Je ne peux pas mourir maintenant. Ils ont besoin de moi."
+   "quote": "Je ne peux pas mourir maintenant. Ils ont besoin de moi.",
+   "text": "Tu survis à la première attaque des loups. S’ils te tuent plus tard, ils perdent leurs pouvoirs spéciaux. Si le village t’exécute, tous les villageois perdent leur pouvoir.",
+   "brief": {
+    "tell": "L’Ancien survit à la première attaque des loups. Si les loups le tuent plus tard, ils perdent tous leurs pouvoirs spéciaux. Si le village l’exécute, tous les villageois perdent leur pouvoir.",
+    "do": [
+     "L’Ancien n’est jamais appelé. L’application suit sa vie supplémentaire et ses effets."
+    ],
+    "know": [
+     "Après la première attaque, personne ne meurt et on montre « personne » à la Sorcière.",
+     "Les loups qui perdent leurs pouvoirs tuent toujours chaque nuit.",
+     "Le poison, une épée ou le tir du Chasseur tuent l’Ancien normalement, sans effet.",
+     "Si la deuxième attaque est une infection, l’Ancien devient un loup et perd ce pouvoir."
+    ]
+   }
   },
   "diseased": {
    "name": "Malade",
-   "quote": "Finalement, la maladie a du bon."
+   "quote": "Finalement, la maladie a du bon.",
+   "text": "Si les loups te tuent ou t’infectent, ils sont trop malades pour chasser la nuit suivante.",
+   "brief": {
+    "tell": "Si les loups tuent ou infectent le Malade, ils sont trop malades pour chasser la nuit suivante.",
+    "do": [
+     "Le Malade n’est jamais appelé.",
+     "La nuit suivante, réveille les loups comme d’habitude et montre les bras croisés : ni mise à mort, ni infection, ni pouvoirs spéciaux des loups."
+    ],
+    "know": [
+     "Il ne se passe rien si le Malade a été protégé ou soigné.",
+     "Cette nuit-là, les joueurs infectés perdent aussi leurs anciens pouvoirs du village."
+    ]
+   }
   },
   "hero": {
    "name": "Héros",
    "quote": "Je t’emporterai avec moi.",
+   "text": "Une fois par partie, la nuit, désigne un joueur. Tu l’attaques, et tu meurs cette nuit quoi qu’il arrive.",
    "script": "Héros, réveille-toi… Emportes-tu quelqu’un avec toi cette nuit ? Désigne, ou fais non de la tête…",
-   "sleep": "Héros, rendors-toi."
+   "sleep": "Héros, rendors-toi.",
+   "brief": {
+    "tell": "Une fois par partie, la nuit, le Héros peut désigner un joueur pour l’attaquer. Le Héros meurt à l’aube, quoi qu’il arrive.",
+    "do": [
+     "Demande : « Emportes-tu quelqu’un avec toi cette nuit ? » Il désigne quelqu’un ou fait non de la tête.",
+     "Appelle-le chaque nuit, même quand il a déjà utilisé son pouvoir."
+    ],
+    "know": [
+     "Rien ne peut empêcher sa propre mort. Son attaque, elle, peut être arrêtée (protection, bouclier…).",
+     "Il ne peut pas se viser lui-même. Il est sauté une nuit de prière."
+    ]
+   }
   },
   "thug": {
    "name": "Brigand",
    "quote": "Une âme pour une âme.",
+   "text": "Quand l’un de tes voisins est éliminé, tu gagnes le droit de tuer une fois. Utilise-le la nuit de ton choix ensuite.",
    "script": "Brigand, réveille-toi… [pouce levé / bras croisés]… Désigne ta cible, ou fais non de la tête…",
-   "sleep": "Brigand, rendors-toi."
+   "sleep": "Brigand, rendors-toi.",
+   "brief": {
+    "tell": "Quand l’un des voisins du Brigand est éliminé, le Brigand gagne le droit de tuer une fois, la nuit de son choix ensuite.",
+    "do": [
+     "Appelle-le chaque nuit. Montre les bras croisés tant que son pouvoir est verrouillé, et le pouce levé la première nuit où il est débloqué (l’application te dit laquelle).",
+     "Une fois débloqué, il peut désigner une cible ou faire non de la tête."
+    ],
+    "know": [
+     "L’élimination de n’importe quel voisin le débloque, quelle qu’en soit la cause.",
+     "Son attaque peut être arrêtée par une protection. Il ne peut pas se viser lui-même.",
+     "Il est sauté une nuit de prière."
+    ]
+   }
   },
   "witcher": {
    "name": "Sorceleur",
    "quote": "Je te traquerai.",
+   "text": "Une fois, pendant les 3 premières nuits, pose un piège sur un joueur. Si c’est un loup, ou si les loups l’attaquent, un loup meurt.",
    "script": "Sorceleur, réveille-toi… Poses-tu ton piège ? Désigne, ou fais non de la tête…",
-   "sleep": "Sorceleur, rendors-toi."
+   "sleep": "Sorceleur, rendors-toi.",
+   "brief": {
+    "tell": "Une fois pendant les trois premières nuits, le Sorceleur pose un piège sur un joueur. Si ce joueur est un loup, ou si les loups l’attaquent, un loup meurt.",
+    "do": [
+     "Nuits 1 à 3 : demande s’il pose son piège. Touche le joueur qu’il désigne, ou « Personne / refus »."
+    ],
+    "know": [
+     "Un loup piégé meurt à l’aube. Si les loups attaquent le joueur piégé, l’attaque est arrêtée et c’est leur loup le plus faible qui meurt (un simple Loup-garou s’il y en a un).",
+     "Il peut se piéger lui-même. Rien ne peut empêcher une mort par le piège.",
+     "Pour le piège, le Lycan n’est pas un loup ; le Loup Solitaire, si. S’il est enfermé ou bloqué la Nuit 3 sans avoir posé son piège, celui-ci est perdu."
+    ]
+   }
   },
   "dictator": {
    "name": "Dictateur",
    "quote": "Personne ne sait comment arranger les choses, sauf moi !",
-   "script": "Le Dictateur a pris le pouvoir… [c’est un loup / ce n’est pas un loup]… La nuit tombe."
+   "text": "Une fois par partie, avant le vote, prends le pouvoir et tire sur un joueur. Si c’est un loup, tu deviens maire. Sinon, vous mourez tous les deux.",
+   "script": "Le Dictateur a pris le pouvoir… [c’est un loup / ce n’est pas un loup]… La nuit tombe.",
+   "brief": {
+    "tell": "Une fois par partie, avant le vote, le Dictateur peut se lever, dire « Je prends le pouvoir » et tirer sur un joueur. Si c’est un loup, ce joueur meurt et le Dictateur devient maire. Sinon, les deux meurent. Dans tous les cas, il n’y a pas de vote ce jour-là.",
+    "do": [
+     "Pendant le jour, avant le début du vote, utilise « Dictateur : coup d’État » dans l’application et touche sa cible.",
+     "Annonce le résultat, puis la nuit tombe."
+    ],
+    "know": [
+     "Les joueurs infectés et transformés comptent comme des loups ; pas le Lycan ni le Sbire.",
+     "Il ne peut pas le faire s’il est paralysé. S’il tire sur le Prince, le Garde du corps s’interpose."
+    ]
+   }
   },
   "guest": {
    "name": "Invité",
    "quote": "Je peux rester pour la nuit ?",
+   "text": "La nuit, rends visite à un joueur. Si les loups t’attaquent, toi ou ton hôte, vous mourez tous les deux. Si ton hôte est un loup, tu meurs.",
    "script": "Invité, réveille-toi… Chez qui dors-tu cette nuit ?…",
-   "sleep": "Invité, rendors-toi."
+   "sleep": "Invité, rendors-toi.",
+   "brief": {
+    "tell": "Chaque nuit, l’Invité rend visite à un joueur. Si les loups attaquent l’Invité ou son hôte, les deux meurent. Si l’hôte est un loup, l’Invité meurt.",
+    "do": [
+     "Touche le joueur chez qui dort l’Invité. Il doit forcément aller chez quelqu’un."
+    ],
+    "know": [
+     "Seule l’attaque de la meute compte, et seulement si elle n’est ni arrêtée ni soignée.",
+     "Les joueurs infectés et transformés comptent comme des loups ; le Lycan et le Sbire sont des hôtes sans danger.",
+     "Si l’Invité ou son hôte a la peste, l’autre l’attrape.",
+     "S’il y a une Voyante dans la partie, l’Invité n’est appelé que les nuits paires. Il est sauté une nuit de prière."
+    ]
+   }
   },
   "lawyer": {
    "name": "Avocat",
    "quote": "Ils sont forcément innocents.",
+   "text": "La première nuit, choisis 2 clients. Garde-les en vie. S’ils meurent tous les deux, tu meurs aussi, et tu perds.",
    "script": "Avocat, réveille-toi… Désigne tes deux clients…",
-   "sleep": "Avocat, rendors-toi."
+   "sleep": "Avocat, rendors-toi.",
+   "brief": {
+    "tell": "La première nuit, l’Avocat choisit deux clients. Si les deux clients meurent, l’Avocat meurt aussi et perd.",
+    "do": [
+     "Nuit 1 seulement : touche les deux joueurs qu’il désigne."
+    ],
+    "know": [
+     "Les clients ne sont pas prévenus et peuvent être des loups. Il ne peut pas se choisir lui-même.",
+     "S’il meurt avant eux d’une autre façon, il gagne quand même avec le village."
+    ]
+   }
   },
   "judge": {
    "name": "Juge",
    "quote": "Que justice soit faite.",
+   "text": "Une fois par partie, avant le vote, fais ton signe secret. Il n’y a pas de vote aujourd’hui et la nuit tombe.",
    "script": "Juge, réveille-toi… Montre-moi ton signe secret…",
-   "sleep": "Juge, rendors-toi."
+   "sleep": "Juge, rendors-toi.",
+   "brief": {
+    "tell": "Une fois par partie, avant le vote, le Juge peut faire un signe secret au narrateur. Il n’y a alors pas de vote ce jour-là et la nuit tombe.",
+    "do": [
+     "Nuit 1 : réveille le Juge et convenez d’un signe secret de la main.",
+     "Le jour, si tu vois le signe avant le début du vote, utilise « Juge : pas de vote » et annonce : « Le juge a parlé. Il n’y aura pas de vote aujourd’hui. » Ne dis pas qui c’est."
+    ],
+    "know": [
+     "Il ne peut pas le faire s’il est paralysé.",
+     "Après un coup d’État du Dictateur, il n’y a de toute façon pas de vote."
+    ]
+   }
   },
   "doppelganger": {
    "name": "Sosie",
    "quote": "Je suis toi.",
+   "text": "Une nuit sur deux, désigne un joueur. Cette nuit seulement, tu utilises son pouvoir.",
    "script": "Sosie, réveille-toi… Désigne le joueur que tu deviens cette nuit… [montrer la carte]…",
-   "sleep": "Sosie, rendors-toi. [Le rappeler au tour de ce rôle]"
+   "sleep": "Sosie, rendors-toi. [Le rappeler au tour de ce rôle]",
+   "brief": {
+    "tell": "Une nuit sur deux (nuits 2, 4, 6…), le Sosie désigne un joueur et utilise son pouvoir de nuit, pour cette nuit seulement.",
+    "do": [
+     "Appelle-le chaque nuit. Les nuits impaires, montre les bras croisés.",
+     "Les nuits paires, touche le joueur qu’il désigne et montre-lui la carte de ce joueur.",
+     "Rappelle-le au tour de ce rôle : l’application le fait pour toi."
+    ],
+    "know": [
+     "Il ne se passe rien si la cible n’a pas de pouvoir de nuit, si c’est un loup ou un Neutre, ou si son rôle ne peut pas agir cette nuit.",
+     "Il ne peut pas copier le Prêtre. Copier le Voleur, le Sans-Visage, la Dame ou le Fou ne fait rien.",
+     "Il reçoit des utilisations neuves pour la nuit, par exemple sa propre potion quand il copie la Sorcière."
+    ]
+   }
   },
   "faceless_villager": {
    "name": "Sans-Visage",
    "quote": "Qui suis-je ?",
+   "text": "Une fois, pendant les 3 premières nuits, désigne un joueur. Tu prends son rôle. Si c’est un loup, tu deviens un loup.",
    "script": "Sans-Visage, réveille-toi… Prends-tu le visage de quelqu’un ? Désigne, ou fais non de la tête… [montrer la carte]…",
-   "sleep": "Sans-Visage, rendors-toi."
+   "sleep": "Sans-Visage, rendors-toi.",
+   "brief": {
+    "tell": "Une fois pendant les trois premières nuits, le Sans-Visage désigne un joueur et prend son rôle pour de bon. Si ce joueur est un loup, le Sans-Visage devient un loup.",
+    "do": [
+     "Nuits 1 à 3 : demande s’il prend le visage de quelqu’un. Touche le joueur, puis montre-lui la carte."
+    ],
+    "know": [
+     "S’il copie un loup, il devient un simple Loup-garou et rejoint la meute la nuit suivante.",
+     "Copier un Neutre échoue et le pouvoir est perdu : il reste un simple Villageois.",
+     "Un rôle du village commence avec des utilisations neuves ; l’original garde les siennes. S’il ne choisit jamais : simple Villageois."
+    ]
+   }
   },
   "robber": {
    "name": "Voleur",
    "quote": "Désolé, mais j’en ai besoin pour survivre.",
+   "text": "Une fois, pendant les 3 premières nuits, vole le rôle d’un villageois. Il devient un simple Villageois.",
    "script": "Voleur, réveille-toi… Voles-tu quelqu’un ? Désigne, ou fais non de la tête… [montrer la carte / bras croisés]…",
-   "sleep": "Voleur, rendors-toi."
+   "sleep": "Voleur, rendors-toi.",
+   "brief": {
+    "tell": "Une fois pendant les trois premières nuits, le Voleur peut voler le rôle d’un autre villageois. La victime devient un simple Villageois.",
+    "do": [
+     "Nuits 1 à 3 : demande s’il vole quelqu’un. Touche le joueur.",
+     "Réussi : montre-lui la carte. Quand il s’est rendormi, touche la victime et pose ta main à plat sur ta poitrine : « tu es maintenant un simple Villageois ».",
+     "Raté : montre les bras croisés ; il pourra réessayer une autre nuit."
+    ],
+    "know": [
+     "Cela échoue sur un loup, le Sbire, un Neutre, un joueur infecté ou un rôle sans pouvoir.",
+     "Il ne reçoit que les utilisations qui restaient."
+    ]
+   }
   },
   "lady": {
    "name": "Dame",
    "quote": "La famille, c’est important.",
+   "text": "Une fois, pendant les 3 premières nuits, choisis un mari. Quand il est éliminé, tu prends son rôle.",
    "script": "Dame, réveille-toi… Choisis-tu ton mari ? Désigne, ou fais non de la tête…",
-   "sleep": "Dame, rendors-toi."
+   "sleep": "Dame, rendors-toi.",
+   "brief": {
+    "tell": "Une fois pendant les trois premières nuits, la Dame choisit un mari. Quand il est éliminé, elle prend son rôle.",
+    "do": [
+     "Nuits 1 à 3 : demande si elle choisit son mari. Touche le joueur.",
+     "Quand le mari meurt, touche-la au début de la nuit suivante et montre-lui la carte (l’application te le rappelle)."
+    ],
+    "know": [
+     "Le mari n’est pas prévenu.",
+     "Elle ne prend que le rôle, jamais les liens (Amoureux, client, secte…). S’il était infecté, elle prend son rôle sans l’infection.",
+     "Si son mari était un loup ou un Neutre, elle prend ce rôle."
+    ]
+   }
   },
   "fool": {
    "name": "Fou",
    "quote": "Haha, je veux être celui-là.",
+   "text": "Le narrateur te montre 3 rôles absents de la partie. Avant la fin de la Nuit 3, choisis-en un et prends-le.",
    "script": "Fou, réveille-toi… Voici tes choix [montrer les 3]… Désignes-en un, ou fais non de la tête…",
-   "sleep": "Fou, rendors-toi."
+   "sleep": "Fou, rendors-toi.",
+   "brief": {
+    "tell": "Le narrateur montre au Fou trois rôles absents de la partie. Avant la fin de la troisième nuit, le Fou en choisit un et le prend.",
+    "do": [
+     "Nuit 1 : montre les trois rôles proposés par l’application.",
+     "Nuits 1 à 3 : demande-lui d’en désigner un ou de faire non de la tête. Touche son choix."
+    ],
+    "know": [
+     "Le nouveau rôle commence avec des utilisations neuves, dès la nuit suivante.",
+     "S’il n’a pas choisi avant la fin de la Nuit 3, il reste un simple Villageois."
+    ]
+   }
   },
   "drunk": {
    "name": "Ivrogne",
-   "quote": "Ah ! Mais oui."
+   "quote": "Ah ! Mais oui.",
+   "text": "Tu commences comme simple Villageois. Quand le premier villageois tombe, tu dessoûles et tu prends son rôle.",
+   "brief": {
+    "tell": "L’Ivrogne commence comme simple Villageois. Quand le premier villageois tombe, l’Ivrogne dessoûle et prend le rôle de ce joueur.",
+    "do": [
+     "L’Ivrogne n’est jamais appelé avant d’avoir dessoûlé. Touche-le alors au début de la nuit suivante et montre-lui sa nouvelle carte (l’application te le rappelle)."
+    ],
+    "know": [
+     "Les joueurs infectés ne comptent pas. Si un simple Villageois ou le Lycan tombe en premier, il reste simple Villageois toute la partie.",
+     "Le rôle commence avec des utilisations neuves."
+    ]
+   }
   },
   "triple_face": {
    "name": "Triple Visage",
    "quote": "Je suis un être magique.",
+   "text": "Nuit 1, tu es la Voyante. Nuit 2, tu es la Sorcière, avec une guérison et un poison pour cette nuit. À partir de la Nuit 3, tu es le Chasseur.",
    "script": "Triple Visage, réveille-toi… [Nuit 1 : désigne un joueur… pouce] [Nuit 2 : ce joueur va mourir… sauver ? empoisonner ?]…",
-   "sleep": "Triple Visage, rendors-toi."
+   "sleep": "Triple Visage, rendors-toi.",
+   "brief": {
+    "tell": "Triple Visage a trois visages. Nuit 1, c’est la Voyante : elle sonde un joueur. Nuit 2, c’est la Sorcière, avec une guérison et un poison pour cette nuit. À partir de la Nuit 3, c’est le Chasseur : quand elle est éliminée, elle tire sur un joueur.",
+    "do": [
+     "Nuit 1 : appelle-la au tour de la Voyante et fais-lui sonder un joueur.",
+     "Nuit 2 : appelle-la au tour de la Sorcière. Elle peut utiliser les deux potions.",
+     "À partir de la Nuit 3 : si elle est éliminée, elle tire comme le Chasseur."
+    ],
+    "know": [
+     "Les potions inutilisées disparaissent après la Nuit 2. Si le Prêtre prie la Nuit 2, elle perd sa nuit de Sorcière.",
+     "Pour le Loup Mystique, elle ne compte pas comme la Voyante.",
+     "Éliminée avant la Nuit 3 : pas de tir."
+    ]
+   }
   },
   "cupid": {
    "name": "Cupidon",
    "quote": "S’aimer ensemble, tomber ensemble.",
+   "text": "Une fois, pendant les 3 premières nuits, choisis 2 joueurs qui tombent amoureux. Tu peux te choisir toi-même. Si l’un des Amoureux meurt, l’autre meurt aussi.",
    "script": "Cupidon, réveille-toi… Désigne les deux joueurs qui tombent amoureux…",
-   "sleep": "Cupidon, rendors-toi… [toucher les deux] Amoureux, ouvrez les yeux et regardez-vous… Amoureux, rendormez-vous."
+   "sleep": "Cupidon, rendors-toi… [toucher les deux] Amoureux, ouvrez les yeux et regardez-vous… Amoureux, rendormez-vous.",
+   "brief": {
+    "tell": "Une fois pendant les trois premières nuits, Cupidon rend deux joueurs amoureux ; il peut être l’un d’eux. Si l’un des Amoureux meurt, l’autre meurt aussi.",
+    "do": [
+     "Demande à Cupidon de désigner les deux joueurs et touche-les dans l’application.",
+     "Quand Cupidon s’est rendormi, touche les deux Amoureux : ils ouvrent les yeux, se regardent, puis se rendorment."
+    ],
+    "know": [
+     "Les Amoureux apprennent seulement qui est leur partenaire.",
+     "S’ils sont de camps différents, ils gagnent ensemble s’ils sont les deux derniers en vie. On ne le leur dit pas.",
+     "Rien ne peut empêcher la deuxième mort."
+    ]
+   }
   },
   "cursed": {
    "name": "Maudit",
-   "quote": "Ne me tuez pas, je suis maudit."
+   "quote": "Ne me tuez pas, je suis maudit.",
+   "text": "Tu es un villageois. Si les loups t’attaquent, tu ne meurs pas : tu deviens un loup.",
+   "brief": {
+    "tell": "Le Maudit est un villageois. Si les loups l’attaquent, il ne meurt pas : il devient un loup.",
+    "do": [
+     "Au début, le Maudit n’est jamais appelé.",
+     "Si les loups l’attaquent, touche-le à la fin de la nuit et fais-lui le signe du loup (l’application te le rappelle). Dès la nuit suivante, il se réveille avec la meute."
+    ],
+    "know": [
+     "Personne ne meurt de cette attaque ; on montre « personne » à la Sorcière.",
+     "S’il est protégé, il ne se transforme pas. Le poison, une épée ou une exécution le tuent normalement.",
+     "Une fois transformé, tout le monde le voit comme un loup, même la Voyante."
+    ]
+   }
   },
   "wild_child": {
    "name": "Enfant sauvage",
    "quote": "Je ne sais pas ce que je deviendrais sans mon père.",
+   "text": "La première nuit, choisis un père. S’il est éliminé, tu deviens un loup.",
    "script": "Enfant sauvage, réveille-toi… Désigne ton père…",
-   "sleep": "Enfant sauvage, rendors-toi."
+   "sleep": "Enfant sauvage, rendors-toi.",
+   "brief": {
+    "tell": "La première nuit, l’Enfant sauvage choisit un père. Si le père est éliminé, l’Enfant sauvage devient un loup.",
+    "do": [
+     "Nuit 1 : touche le joueur désigné par l’Enfant sauvage.",
+     "Quand le père meurt, touche l’Enfant sauvage au début de la nuit suivante et fais-lui le signe du loup. Désormais, il se réveille avec la meute."
+    ],
+    "know": [
+     "Le père n’est pas prévenu. Un père loup compte aussi.",
+     "Une fois transformé, tout le monde le voit comme un loup, même la Voyante."
+    ]
+   }
   },
   "ghost": {
    "name": "Fantôme",
    "quote": "Attendez, je suis encore là ?",
+   "text": "Quand tu es éliminé, tu restes comme fantôme. Chaque matin, donne une lettre au narrateur comme indice.",
    "script": "Fantôme, réveille-toi… Montre-moi ta lettre…",
-   "sleep": "Fantôme, rendors-toi."
+   "sleep": "Fantôme, rendors-toi.",
+   "brief": {
+    "tell": "Quand le Fantôme est éliminé, il reste dans le village. Chaque matin, il donne une lettre au narrateur comme indice.",
+    "do": [
+     "À chaque aube après la mort du Fantôme, avant le réveil du village, laisse-le désigner une lettre et saisis-la dans l’application.",
+     "Annonce-la après les morts : « Le fantôme murmure : R. »"
+    ],
+    "know": [
+     "Une seule lettre : pas de mots ni de signes, sinon la lettre du jour est annulée.",
+     "Le Fantôme ne peut ni parler ni voter. Pas de fantôme après une élimination pour règle enfreinte.",
+     "Un Fantôme infecté murmure pour les loups."
+    ]
+   }
   },
   "troublemaker": {
    "name": "Semeur de troubles",
    "quote": "Que le chaos commence.",
+   "text": "Chaque nuit, tu te réveilles en dernier et tu choisis 2 joueurs. Toute attaque contre l’un d’eux cette nuit touche l’autre à la place.",
    "script": "Semeur de troubles, réveille-toi… Désigne deux joueurs, ou fais non de la tête…",
-   "sleep": "Semeur de troubles, rendors-toi."
+   "sleep": "Semeur de troubles, rendors-toi.",
+   "brief": {
+    "tell": "Chaque nuit, le Semeur de troubles se réveille vers la fin et choisit deux joueurs. Toute attaque contre l’un d’eux cette nuit touche l’autre à la place.",
+    "do": [
+     "Touche les deux joueurs, ou « Personne / refus » s’il fait non de la tête."
+    ],
+    "know": [
+     "Les attaques se déplacent : mise à mort ou infection des loups, chasse solitaire, poison, épée, Héros, Brigand.",
+     "Protections, guérisons, prison, boucliers et gardes restent où ils étaient.",
+     "Il peut se choisir lui-même parmi les deux."
+    ]
+   }
   },
   "puppeteer": {
    "name": "Marionnettiste",
    "quote": "Ceux qui ont le pouvoir s’en servent toujours mal.",
+   "text": "Une fois par partie, prends le contrôle : choisis qui la Voyante sonde, ou qui la Sorcière empoisonne, cette nuit.",
    "script": "Marionnettiste, réveille-toi… Pouce pour la vision, poing pour le poison, ou non de la tête… Désigne la cible…",
-   "sleep": "Marionnettiste, rendors-toi."
+   "sleep": "Marionnettiste, rendors-toi.",
+   "brief": {
+    "tell": "Une fois par partie, le Marionnettiste peut prendre le contrôle pour une nuit : il choisit qui la Voyante sonde, ou qui la Sorcière empoisonne.",
+    "do": [
+     "Demande : pouce pour la Voyante, poing pour le poison, ou non de la tête. Puis touche la cible.",
+     "Contrôle de la Voyante : à son tour, désigne la cible du Marionnettiste, puis montre-lui le pouce.",
+     "Contrôle du poison : montre un poing à la Sorcière, puis les bras croisés. Elle ne peut pas sauver cette nuit."
+    ],
+    "know": [
+     "Si ce rôle est mort, bloqué, sans poison ou n’agit pas cette nuit, montre les bras croisés : le pouvoir n’est pas perdu.",
+     "La Voyante peut être forcée de se sonder elle-même, et la Sorcière de s’empoisonner elle-même."
+    ]
+   }
   },
   "raven": {
    "name": "Corbeau",
    "quote": "Je ne t’aime pas.",
+   "text": "Chaque jour, juste avant le vote, tout le monde ferme les yeux et tu choisis un joueur. Il commence le vote avec 2 voix contre lui.",
    "script": "Village, ferme les yeux… Corbeau, réveille-toi et désigne…",
-   "sleep": "Corbeau, rendors-toi… Village, réveille-toi."
+   "sleep": "Corbeau, rendors-toi… Village, réveille-toi.",
+   "brief": {
+    "tell": "Chaque jour, juste avant le vote, tout le monde ferme les yeux et le Corbeau choisit un joueur. Ce joueur commence le vote avec deux voix contre lui.",
+    "do": [
+     "Avant le vote : « Village, ferme les yeux… Corbeau, réveille-toi et désigne… Corbeau, rendors-toi… Village, réveille-toi. »",
+     "Utilise « Marque du Corbeau » dans l’application, et annonce : « Le corbeau s’est posé sur le toit de [nom] : 2 voix contre. » Ou : « Pas de corbeau aujourd’hui »."
+    ],
+    "know": [
+     "Il peut marquer le même joueur plusieurs jours, mais pas lui-même.",
+     "Les deux voix comptent pour l’exécution, mais pas pour les trois voix qui donnent droit à un discours de défense."
+    ]
+   }
   },
   "cat": {
    "name": "Chat",
    "quote": "Tu crois pouvoir me tuer et t’en tirer ?",
+   "text": "Si les loups t’attaquent, tu survis. La nuit suivante, tu découvres qui sont les loups, tu en choisis un et tu l’emportes avec toi.",
    "script": "Chat, réveille-toi… Voici les loups [désigner]… Choisis-en un…",
-   "sleep": "Chat, rendors-toi."
+   "sleep": "Chat, rendors-toi.",
+   "brief": {
+    "tell": "Si les loups attaquent le Chat, il survit. La nuit suivante, il découvre qui sont les loups, en choisit un, et les deux meurent à l’aube.",
+    "do": [
+     "Annonce à l’aube : « Le Chat a été attaqué, mais il a survécu », sans dire son nom.",
+     "La nuit suivante, réveille-le, désigne tous les loups et touche celui qu’il choisit. Il doit en choisir un."
+    ],
+    "know": [
+     "S’il est éliminé avant d’avoir griffé, il griffe tout de suite : tout le monde ferme les yeux, il voit les loups et en choisit un.",
+     "Une infection compte comme son attaque : il n’est pas infecté.",
+     "Une deuxième attaque des loups le tue normalement. Il est sauté une nuit de prière."
+    ]
+   }
   },
   "sheep": {
    "name": "Mouton",
    "quote": "Vous me sacrifiez ? Soyez maudits.",
-   "script": "Les votes sont à égalité. Le Mouton est sacrifié. Mouton, désigne le prochain Mouton."
+   "text": "Si un vote finit à égalité, c’est toi qu’on exécute, et tu désignes le prochain Mouton.",
+   "script": "Les votes sont à égalité. Le Mouton est sacrifié. Mouton, désigne le prochain Mouton.",
+   "brief": {
+    "tell": "Si un vote finit à égalité, c’est le Mouton qui est exécuté, et il désigne le prochain Mouton.",
+    "do": [
+     "En cas d’égalité, l’application sacrifie le Mouton : « Les votes sont à égalité. Le Mouton est sacrifié. »",
+     "Demande au Mouton de désigner le prochain Mouton et touche ce joueur."
+    ],
+    "know": [
+     "Être le Mouton ne change ni ton rôle ni ton camp.",
+     "Si le Mouton meurt autrement, il désigne quand même le suivant. Après une règle enfreinte, la chaîne s’arrête."
+    ]
+   }
   },
   "hoodlum": {
    "name": "Voyou",
    "quote": "Pourquoi ? Bonne question.",
+   "text": "La première nuit, choisis 2 joueurs. Si les deux sont éliminés avant la fin de la partie et que tu es encore en vie, tu gagnes.",
    "script": "Voyou, réveille-toi… Désigne tes deux cibles…",
-   "sleep": "Voyou, rendors-toi."
+   "sleep": "Voyou, rendors-toi.",
+   "brief": {
+    "tell": "La première nuit, le Voyou choisit deux joueurs en secret. Si les deux sont éliminés et que le Voyou est encore en vie à la fin, il gagne aussi.",
+    "do": [
+     "Nuit 1 seulement : touche les deux joueurs qu’il désigne."
+    ],
+    "know": [
+     "Les cibles ne sont pas prévenues. Il ne peut pas se choisir lui-même.",
+     "Il gagne en même temps que le camp vainqueur et n’empêche personne de gagner."
+    ]
+   }
   },
   "angel": {
    "name": "Ange",
-   "quote": "Laissez-moi partir et vivre en paix."
+   "quote": "Laissez-moi partir et vivre en paix.",
+   "text": "Si le village t’élimine au premier jour de vote, tu gagnes seul et tous les autres perdent. Sinon, tu deviens un simple villageois.",
+   "brief": {
+    "tell": "Si le village vote l’élimination de l’Ange au premier jour de vote, l’Ange gagne seul et tous les autres perdent. Sinon, l’Ange devient un simple villageois.",
+    "do": [
+     "L’Ange n’est jamais appelé. L’application vérifie le premier jour de vote."
+    ],
+    "know": [
+     "Seule une exécution par le vote compte, pas une mort de nuit, le tir du Chasseur, un coup d’État ni le sacrifice du Mouton.",
+     "Un jour annulé par le Juge ou un coup d’État n’est pas le premier jour de vote.",
+     "S’il survit à ce jour, l’Ange est un simple Villageois, mais on ne le lui dit pas."
+    ]
+   }
   },
   "sect_leader": {
    "name": "Gourou",
    "quote": "Rejoins ma secte.",
+   "text": "Chaque nuit, recrute en secret un joueur dans ta secte. Quand tous les autres joueurs en vie en font partie, tu les sacrifies tous et tu gagnes seul.",
    "script": "Gourou, réveille-toi… Qui rejoint ta secte cette nuit ?…",
-   "sleep": "Gourou, rendors-toi."
+   "sleep": "Gourou, rendors-toi.",
+   "brief": {
+    "tell": "Chaque nuit, le Gourou recrute en secret un joueur dans sa secte. Quand tous les autres joueurs en vie font partie de la secte, le Gourou gagne seul.",
+    "do": [
+     "Touche le joueur qu’il désigne."
+    ],
+    "know": [
+     "Les recrues ne sont pas prévenues et continuent de jouer pour leur camp.",
+     "Une protection n’empêche pas un recrutement, mais la prison ou un blocage, si.",
+     "Si le Gourou meurt, la secte disparaît."
+    ]
+   }
   },
   "dark_cupid": {
    "name": "Cupidon Noir",
    "quote": "Répandre l’amour, puis le tuer.",
+   "text": "Une fois, pendant les 3 premières nuits, rends 2 joueurs amoureux. Tu gagnes si les deux Amoureux sont morts avant la fin de la partie.",
    "script": "Cupidon Noir, réveille-toi… Désigne les deux joueurs qui tombent amoureux…",
-   "sleep": "Cupidon Noir, rendors-toi… [toucher les deux] Amoureux, ouvrez les yeux…"
+   "sleep": "Cupidon Noir, rendors-toi… [toucher les deux] Amoureux, ouvrez les yeux…",
+   "brief": {
+    "tell": "Une fois pendant les trois premières nuits, Cupidon Noir rend deux joueurs amoureux. Cupidon Noir gagne si les deux Amoureux meurent avant la fin de la partie.",
+    "do": [
+     "Touche les deux joueurs qu’il désigne.",
+     "Quand il s’est rendormi, touche les deux Amoureux : ils se regardent, puis se rendorment."
+    ],
+    "know": [
+     "Ses Amoureux suivent les règles de Cupidon : si l’un meurt, l’autre meurt aussi.",
+     "Il ne peut pas se choisir lui-même, ni choisir un joueur déjà amoureux.",
+     "Il gagne en même temps que le camp vainqueur, en vie ou non."
+    ]
+   }
   },
   "rat": {
    "name": "Rat",
    "quote": "Que la peste se répande.",
+   "text": "Chaque nuit, transmets la peste à un joueur. Trois jours plus tard, il meurt. Si tous les autres joueurs en vie ont la peste, tu gagnes seul.",
    "script": "Rat, réveille-toi… Qui infectes-tu cette nuit ?…",
-   "sleep": "Rat, rendors-toi."
+   "sleep": "Rat, rendors-toi.",
+   "brief": {
+    "tell": "Chaque nuit, le Rat transmet la peste à un joueur. Trois nuits plus tard, ce joueur meurt. La peste se propage : une Sorcière malade infecte le joueur qu’elle sauve, un Salvateur malade le joueur qu’il protège, et l’Invité et son hôte s’infectent l’un l’autre. Si tous les autres joueurs en vie ont la peste, le Rat gagne seul.",
+    "do": [
+     "Touche le joueur qu’il désigne.",
+     "À l’aube, l’application te dit qui meurt : « La peste emporte [nom]. »"
+    ],
+    "know": [
+     "Les joueurs qui ont la peste ne sont pas prévenus. Rien ne l’arrête, sauf le Médecin.",
+     "La peste se propage : une Sorcière malade infecte le joueur qu’elle sauve, un Salvateur malade le joueur qu’il protège, et l’Invité et son hôte s’infectent l’un l’autre. L’application s’en occupe. Le Rat ne l’attrape jamais.",
+     "Si le Rat meurt, la peste tue quand même à la date prévue. Une nuit de prière la retarde d’une nuit."
+    ]
+   }
   },
   "doctor": {
    "name": "Médecin",
    "quote": "Laisse-moi t’examiner.",
+   "text": "Chaque nuit, examine un joueur. S’il a la peste, tu le guéris.",
    "script": "Médecin, réveille-toi… Qui examines-tu cette nuit ?… [pouce]…",
-   "sleep": "Médecin, rendors-toi."
+   "sleep": "Médecin, rendors-toi.",
+   "brief": {
+    "tell": "Chaque nuit, le Médecin examine un joueur. Si ce joueur a la peste, le Médecin le guérit.",
+    "do": [
+     "Touche le joueur qu’il désigne. Montre le pouce levé si ce joueur avait la peste (il est guéri), le pouce baissé sinon."
+    ],
+    "know": [
+     "Il peut s’examiner lui-même, et guérir un joueur infecté la même nuit.",
+     "Un joueur guéri peut attraper la peste à nouveau.",
+     "Le Médecin ne peut être joué qu’avec le Rat."
+    ]
+   }
   },
   "lonely_wolf": {
    "name": "Loup Solitaire",
    "quote": "Je les tuerai tous.",
+   "text": "Tu chasses avec les loups, mais ils ne savent pas que tu joues seul. Une nuit sur deux, tu tues aussi qui tu veux. Sois le dernier en vie.",
    "script": "Loup Solitaire, réveille-toi… Choisis ta proie…",
-   "sleep": "Loup Solitaire, rendors-toi."
+   "sleep": "Loup Solitaire, rendors-toi.",
+   "brief": {
+    "tell": "Le Loup Solitaire chasse avec la meute, mais les autres loups ne savent pas qu’il joue seul. Une nuit sur deux (nuits 1, 3, 5…), il tue aussi qui il veut, même un loup. Pour gagner, il doit être le dernier joueur en vie.",
+    "do": [
+     "Réveille le Loup Solitaire avec la meute, comme un loup normal.",
+     "Les nuits impaires, appelle-le ensuite seul et touche sa proie."
+    ],
+    "know": [
+     "Tout le monde voit le Loup Solitaire comme un loup.",
+     "Tant qu’il est en vie, aucun camp ne peut gagner.",
+     "La chasse solitaire est sautée une nuit de prière."
+    ]
+   }
   },
   "minion": {
    "name": "Sbire",
    "quote": "Laissez-moi vous aider, mes maîtres.",
+   "text": "Tu es humain, mais tu sers les loups. La première nuit, tu apprends qui ils sont. Eux ne savent pas qui tu es.",
    "script": "Loups, gardez les yeux fermés et levez le pouce… Sbire, réveille-toi et regarde tes maîtres…",
-   "sleep": "Sbire, rendors-toi. Loups, baissez le pouce."
+   "sleep": "Sbire, rendors-toi. Loups, baissez le pouce.",
+   "brief": {
+    "tell": "Le Sbire est humain, mais il sert les loups. La première nuit, il apprend qui sont les loups ; les loups ne savent pas qui est le Sbire.",
+    "do": [
+     "Nuit 1 seulement : « Loups, gardez les yeux fermés et levez le pouce… Sbire, réveille-toi et regarde tes maîtres… Sbire, rendors-toi. Loups, baissez le pouce. »"
+    ],
+    "know": [
+     "Personne ne voit le Sbire comme un loup. Les loups peuvent tuer le Sbire.",
+     "Le Sbire gagne avec les loups, en vie ou non.",
+     "Un Sbire infecté devient un vrai loup."
+    ]
+   }
   },
   "devil_wolf": {
    "name": "Loup Démon",
    "quote": "Stop.",
+   "text": "Tu chasses avec les loups. Tu retires aussi son pouvoir à un joueur : pour une nuit, ou pour de bon, selon les réglages de la partie.",
    "script": "Loup Démon, réveille-toi… À qui prends-tu son pouvoir ?…",
-   "sleep": "Loup Démon, rendors-toi."
+   "sleep": "Loup Démon, rendors-toi.",
+   "brief": {
+    "tell": "Le Loup Démon chasse avec la meute, et se réveille aussi seul vers le début de la nuit pour retirer son pouvoir à un joueur. Selon les réglages de la partie, le blocage dure une nuit, ou il retire les pouvoirs de ce joueur pour de bon (une seule fois, pendant les trois premières nuits).",
+    "do": [
+     "Appelle-le seul vers le début de la nuit (après le Prêtre) et touche le joueur qu’il choisit.",
+     "Quand le rôle de ce joueur est appelé plus tard, réveille-le comme d’habitude et montre les bras croisés. Il apprend qu’il a été bloqué, mais pas par qui."
+    ],
+    "know": [
+     "Il ne peut choisir qu’un joueur qui n’est pas un loup. Un blocage d’une nuit ne peut pas toucher le même joueur deux nuits de suite.",
+     "Un blocage d’une nuit n’arrête que les pouvoirs qu’on utilise ; ceux qui agissent tout seuls (Prince, Ancien, Ours, Maudit, Chat, Lycan) fonctionnent toujours.",
+     "Il ne peut pas bloquer la prière du Prêtre, et il agit même une nuit de prière."
+    ]
+   }
   },
   "dream_wolf": {
    "name": "Loup Rêveur",
-   "quote": "Laissez-moi dormir."
+   "quote": "Laissez-moi dormir.",
+   "text": "Tu es un loup, mais tu dors pendant les chasses. Les autres loups savent qui tu es. Quand ils ont tous disparu, tu te réveilles et tu chasses.",
+   "brief": {
+    "tell": "Le Loup Rêveur est un loup-garou qui dort pendant les chasses. Les autres loups savent qui il est, mais lui ne les connaît pas. Quand il ne reste plus aucun autre loup, il se réveille et chasse.",
+    "do": [
+     "Nuit 1 : pendant que la meute est réveillée, montre-lui qui est le Loup Rêveur. Il garde les yeux fermés.",
+     "Ne le réveille pas avec la meute.",
+     "Quand le dernier autre loup a disparu, touche-le la nuit suivante. Désormais, il se réveille au tour de la meute."
+    ],
+    "know": [
+     "Pour la victoire, il compte comme un loup pendant toute la partie.",
+     "Les joueurs infectés, un Maudit ou un Enfant sauvage transformé et un Loup Solitaire en vie comptent encore comme la meute : il continue donc de dormir."
+    ]
+   }
   },
   "sneaky_wolf": {
    "name": "Loup Furtif",
-   "quote": "Voyante, tu ne peux pas me voir."
+   "quote": "Voyante, tu ne peux pas me voir.",
+   "text": "Tu chasses avec les loups. Quand la Voyante te regarde, elle voit un innocent.",
+   "brief": {
+    "tell": "Le Loup Furtif chasse avec la meute comme n’importe quel loup-garou, mais quand la Voyante le sonde, on lui montre un innocent.",
+    "do": [
+     "Réveille-le avec la meute, comme un loup normal.",
+     "Quand la Voyante le sonde, montre le pouce levé (pas un loup). L’application le fait pour toi."
+    ],
+    "know": [
+     "Seule la Voyante est trompée : toutes les autres vérifications voient un loup.",
+     "Il perd ce pouvoir si les loups tuent l’Ancien."
+    ]
+   }
   },
   "mystic_wolf": {
    "name": "Loup Mystique",
    "quote": "Je te trouverai, Voyante.",
+   "text": "Tu chasses avec les loups. Puis tu te réveilles seul et tu désignes un joueur : le narrateur te dit si c’est la Voyante.",
    "script": "Loup Mystique, réveille-toi… Désigne un joueur… [pouce]…",
-   "sleep": "Loup Mystique, rendors-toi."
+   "sleep": "Loup Mystique, rendors-toi.",
+   "brief": {
+    "tell": "Le Loup Mystique chasse avec la meute, puis se réveille seul pour chercher la Voyante : chaque nuit, il désigne un joueur, et le narrateur lui montre si c’est la Voyante.",
+    "do": [
+     "Après le tour de la meute, appelle-le seul et touche le joueur qu’il désigne.",
+     "Montre le pouce levé si c’est la Voyante, le pouce baissé sinon."
+    ],
+    "know": [
+     "Un seul essai par nuit, sur un joueur qui n’est pas un loup.",
+     "Une fois qu’il l’a trouvée, il est toujours réveillé mais ne reçoit plus de réponse. Il peut la désigner à la meute pendant leur tour.",
+     "Il agit même une nuit de prière."
+    ]
+   }
   },
   "parrot_wolf": {
    "name": "Loup Écho",
    "quote": "Répète… répète.",
+   "text": "Tu chasses avec les loups. Chaque nuit, tu reçois un mot secret. Dis-le à voix haute le lendemain, ou tu es éliminé.",
    "script": "Loup Écho, réveille-toi… Voici ton mot [montrer]…",
-   "sleep": "Loup Écho, rendors-toi."
+   "sleep": "Loup Écho, rendors-toi.",
+   "brief": {
+    "tell": "Le Loup Écho chasse avec la meute. Chaque nuit, on lui montre un mot secret. Le lendemain, il doit le dire à voix haute avant le début du vote, sinon il est éliminé.",
+    "do": [
+     "Après le tour de la meute, appelle-le seul et montre-lui le mot sur le téléphone.",
+     "Le lendemain, guette le mot pendant son tour de parole ou son discours de défense.",
+     "Si le vote commence et qu’il ne l’a pas dit, il est éliminé : indique-le dans l’application."
+    ],
+    "know": [
+     "Le dire pendant le vote ne compte pas. Le dire hors de son tour est une faute mineure.",
+     "Son élimination ne déclenche aucun pouvoir, et le vote du jour a quand même lieu.",
+     "S’il est paralysé ou s’il n’y a pas de vote ce jour-là, on ne vérifie rien."
+    ]
+   }
   },
   "shadow_wolf": {
    "name": "Loup de l’Ombre",
    "quote": "Là où ils tombent, je me relève.",
+   "text": "Tu chasses avec les loups. Chaque fois qu’un autre loup doté d’un pouvoir spécial est éliminé, tu gagnes ce pouvoir.",
    "script": "Loup de l’Ombre, réveille-toi… Utilise le pouvoir que tu as gagné…",
-   "sleep": "Loup de l’Ombre, rendors-toi."
+   "sleep": "Loup de l’Ombre, rendors-toi.",
+   "brief": {
+    "tell": "Le Loup de l’Ombre chasse avec la meute. Chaque fois qu’un autre loup doté d’un pouvoir spécial est éliminé, il prend ce pouvoir, dès la nuit suivante.",
+    "do": [
+     "Quand il gagne un pouvoir, touche-le au début de la nuit suivante et montre-lui la carte (l’application te le rappelle).",
+     "Désormais, appelle-le aussi au tour de ce pouvoir."
+    ],
+    "know": [
+     "Il peut gagner l’infection de l’Alpha, le silence du Loup Noir, le blocage du Loup Démon, la recherche du Loup Mystique, le camouflage du Loup Furtif et la vengeance du Loup Vengeur.",
+     "Il ne gagne rien des simples loups-garous, des joueurs infectés, du Loup Rêveur, du Loup Écho ni du Loup Solitaire.",
+     "Il ne reçoit que les utilisations qui restaient, et ses pouvoirs s’additionnent. Il les perd tous si les loups tuent l’Ancien."
+    ]
+   }
   },
   "avenger_wolf": {
    "name": "Loup Vengeur",
    "quote": "Je te tuerai, sorcière.",
+   "text": "Tu chasses avec les loups. Si le poison de la Sorcière tue un loup, tu as 2 essais la nuit suivante pour la trouver. Si tu devines juste, elle meurt.",
    "script": "Loup Vengeur, réveille-toi… Ta meute a été empoisonnée. Désigne la personne que tu accuses… [pouce]… Encore une fois ?… [pouce]…",
-   "sleep": "Loup Vengeur, rendors-toi."
+   "sleep": "Loup Vengeur, rendors-toi.",
+   "brief": {
+    "tell": "Le Loup Vengeur chasse avec la meute. Si le poison de la Sorcière tue un autre loup, il se réveille seul la nuit suivante et a deux essais pour trouver qui a empoisonné. S’il devine juste, la coupable meurt à l’aube.",
+    "do": [
+     "La nuit après l’empoisonnement d’un loup, appelle-le seul.",
+     "Il désigne quelqu’un : montre le pouce levé s’il a raison (et arrête-toi là), le pouce baissé s’il se trompe, puis laisse-le essayer encore une fois."
+    ],
+    "know": [
+     "Une bonne réponse tue la coupable à l’aube, et rien ne peut l’empêcher.",
+     "Si la coupable est déjà morte, il n’a aucun essai.",
+     "Une nuit de prière, il est sauté : ses essais attendent une nuit."
+    ]
+   }
   }
+ },
+ "brief": {
+  "title": "Fiche du rôle",
+  "tell": "À dire aux joueurs",
+  "do": "Ce que tu fais",
+  "know": "Bon à savoir",
+  "show": "Voir",
+  "hide": "Masquer"
  }
 }
