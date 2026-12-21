@@ -158,9 +158,10 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
 4. Arabic: right-to-left layout, a font with Arabic letters, zero letter spacing.
 5. Done 2026-12-20: the user confirmed the narrator lines for Triple Face and Shadow Wolf.
 6. Done 2026-12-20: the first mayor election is logged "Before the first night" (log time night 0), not under Night 1.
-7. Done: role card redesign (2026-12-20) and pictures for 41 of the 64 roles (2026-12-21). Still to do: first redo three (user, 2026-12-21):
+7. Done: role card redesign (2026-12-20) and pictures for 41 of the 64 roles (2026-12-21). Still to do: first redo four (user, 2026-12-21):
    the Diseased (not a man with the flu: a very pale, sick man who looks like a dead body), the Witcher (long grey hair), the Owl
-   (black, wide white eyes, a bit scary; the wing breaking the frame must clearly belong to its body); then the other 23, next the Judge
+   (black, wide white eyes, a bit scary; the wing breaking the frame must clearly belong to its body), the Dictator
+   (like a medieval general, and his round frame as big as the others': keep the sceptre short enough to fit); then the other 23, next the Judge
    (same process, in batches for the user to review); decide whether the start, deal and game-over screens also get the corner moon.
 8. Inked pictures for the 6 How to play chapters (they borrow role portraits for now, `src/ui/rulePictures.ts`).
 9. Translations, Play Store account and material, Google closed test, release.
