@@ -4,6 +4,7 @@
  */
 import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import type { Team } from '@/engine/types';
+import { initial } from '@/i18n/direction';
 import { getRole } from '@/packs/werewolves/roles';
 import { Button, RoleCard, Txt } from './kit';
 import { hasBriefing } from './RoleBriefing';
@@ -86,7 +87,7 @@ export function RoleSheet(props: { roles: RoleCount[]; index: number | null; onI
               <Image source={picture} style={{ width: size * PICTURE_TO_FRAME, height: size * PICTURE_TO_FRAME }} />
             ) : (
               <View style={[styles.seal, { width: size, height: size }]}>
-                <Txt style={{ fontFamily: font.displayBlack, fontSize: 62, lineHeight: 78, color: color.cardInk }}>{role(id).charAt(0)}</Txt>
+                <Txt style={{ fontFamily: font.displayBlack, fontSize: 62, lineHeight: 78, color: color.cardInk }}>{initial(role(id))}</Txt>
               </View>
             )}
           </View>

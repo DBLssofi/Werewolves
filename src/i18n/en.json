@@ -18,6 +18,7 @@
   "minus": "Fewer",
   "plus": "More",
   "nobody": "Nobody",
+  "listSeparator": ", ",
   "seat": "Seat {{n}}",
   "undo": "Undo",
   "readAloud": "Read aloud"
@@ -627,6 +628,7 @@
   }
  },
  "over": {
+  "changed": "{{from}} → {{to}}",
   "title": "The game is over",
   "team": {
    "village": "The village wins",

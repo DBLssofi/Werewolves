@@ -18,6 +18,7 @@
   "minus": "Moins",
   "plus": "Plus",
   "nobody": "Personne",
+  "listSeparator": ", ",
   "seat": "Place {{n}}",
   "undo": "Annuler la dernière action",
   "readAloud": "À lire à voix haute"
@@ -627,6 +628,7 @@
   }
  },
  "over": {
+  "changed": "{{from}} → {{to}}",
   "title": "La partie est terminée",
   "team": {
    "village": "Le village gagne",

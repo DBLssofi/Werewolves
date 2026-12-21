@@ -9,9 +9,11 @@
  */
 import { useEffect, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Image, Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { Image, Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
 import Svg, { Circle, Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
 import type { Team } from '@/engine/types';
+import { initial, isRtl } from '@/i18n/direction';
+import { Text } from './AppText';
 import { Halftone } from './Halftone';
 import { PICTURE_TO_FRAME, rolePictures } from './rolePictures';
 import { color, font } from './theme';
@@ -109,6 +111,8 @@ function Back({ k }: { k: number }) {
 
 function Face({ k, name, team, roleId, footer }: { k: number; name: string; team?: Team; roleId?: string; footer?: string }) {
   const { t } = useTranslation();
+  // Arabic letters are lower than Cinzel's capitals, with dots and tails below the line: larger, and never clipped.
+  const arabic = isRtl();
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
   const seal = 104 * k;
   const picture = roleId ? rolePictures[roleId] : undefined;
@@ -116,7 +120,7 @@ function Face({ k, name, team, roleId, footer }: { k: number; name: string; team
   const pictureSize = 175 * k * PICTURE_TO_FRAME;
   // Long names ("FACELESS VILLAGER", "TROUBLEMAKER") shrink to fit the band: the name is measured once,
   // unseen, at full size, then drawn at the size that fits (letters differ too much in width to estimate).
-  const fullSize = 19 * k;
+  const fullSize = (arabic ? 22 : 19) * k;
   const bandWidth = (GRID - 24 - 12) * k;
   const [fullWidth, setFullWidth] = useState<number | null>(null);
   useEffect(() => setFullWidth(null), [name, k]);
@@ -155,7 +159,7 @@ function Face({ k, name, team, roleId, footer }: { k: number; name: string; team
             }}
           >
             <Halftone color={color.cardDots} opacity={0.55} cell={4} radius={1} />
-            <Text style={{ fontFamily: font.displayBlack, fontSize: 50 * k, color: color.cardInk }}>{name.charAt(0)}</Text>
+            <Text style={{ fontFamily: font.displayBlack, fontSize: 50 * k, color: color.cardInk }}>{initial(name)}</Text>
           </View>
         </View>
       )}
@@ -174,7 +178,7 @@ function Face({ k, name, team, roleId, footer }: { k: number; name: string; team
           justifyContent: 'center',
         }}
       >
-        <Text numberOfLines={1} style={[nameStyle, { fontSize: nameSize, opacity: fullWidth ? 1 : 0 }]}>
+        <Text numberOfLines={1} style={[nameStyle, { fontSize: nameSize, opacity: fullWidth ? 1 : 0 }, arabic && { lineHeight: 26 * k, overflow: 'visible' }]}>
           {name}
         </Text>
       </View>
@@ -184,10 +188,10 @@ function Face({ k, name, team, roleId, footer }: { k: number; name: string; team
         </Text>
       </View>
       {footer ? (
-        <Text style={[styles.mark, { bottom: 16 * k, fontSize: 14 * k, letterSpacing: k, color: color.cardInk }]}>{footer}</Text>
+        <Text style={[styles.mark, { bottom: (arabic ? 13 : 16) * k, fontSize: 14 * k, letterSpacing: k, color: color.cardInk }]}>{footer}</Text>
       ) : (
         team && (
-          <Text style={[styles.mark, { bottom: 18 * k, fontSize: Math.max(7, 10 * k), letterSpacing: 3 * k, color: color.cardInk }]}>
+          <Text style={[styles.mark, { bottom: (arabic ? 14 : 18) * k, fontSize: arabic ? Math.max(9, 15 * k) : Math.max(7, 10 * k), letterSpacing: 3 * k, color: color.cardInk }]}>
             {t(`card.team.${team}`).toUpperCase()}
           </Text>
         )

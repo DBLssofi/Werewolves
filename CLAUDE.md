@@ -94,6 +94,7 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
 - Faint text #9A9AA8. Secondary button outline #B89B6D (was #6E7299 before 2026-12-20). Ink #12030A (button borders).
 - Cinzel for titles, role names, the card mark and button labels (decided 2026-12-20: labels are short, so
   Cinzel stays readable). Inter for everything read aloud and for options, names and announcements.
+- Arabic fonts (2026-12-21): El Messiri beside Cinzel, IBM Plex Sans Arabic beside Inter (`ARABIC_FONT` in theme.ts).
 - Buttons in the "ink print" style (2026-12-20): blood-red #931515 or near-black face, ink border #12030A with
   a thicker ledge underneath, thin gold inner line, halftone dots on primary, gold #B89B6D outline on secondary,
   radius 4, labels in sand #E6D3A3. Not yet copied to the Figma file.
@@ -168,7 +169,12 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
    (`deckCheck.ts`). Done 2026-12-21: 6 ready-made decks chosen by the user (`presets.ts`, texts `presets.decks.*`) and
    saved decks (`src/state/savedDecks.ts`, on the phone only), as tiles at the top of Choose the roles (`DeckPicker`).
    Picking a deck sets the player count to match.
-4. Arabic: right-to-left layout, a font with Arabic letters, zero letter spacing.
+4. Arabic started 2026-12-21 (`src/i18n/ar.json`, development version only: `LANGUAGES`). Done: right-to-left layout (`dir` / `direction` set in
+   `app/_layout.tsx`), the fonts, the role names, quotes and night lines, and the game screens; waiting for the user's review
+   (`docs/arabic-review-1.md`, on the PC only). Still to do: home, setup, errors, log, decks, briefings, How to play (they show in English).
+   Style: standard Arabic, the role's own gender in its lines, Western digits, no line assumes a player's gender. How it works: every text goes through
+   `src/ui/AppText.tsx` (never React Native's `Text`), which drops letter spacing and sets the direction; join names with `joinNames`, take a seal's
+   letter with `initial` (skips the article), both in `src/i18n/direction.ts`; use start/end, never left/right, for anything that should mirror.
 5. Done 2026-12-20: the user confirmed the narrator lines for Triple Face and Shadow Wolf.
 6. Done 2026-12-20: the first mayor election is logged "Before the first night" (log time night 0), not under Night 1.
 7. Done: role card redesign (2026-12-20) and pictures for 41 of the 64 roles (2026-12-21). Still to do: first redo four (user, 2026-12-21):

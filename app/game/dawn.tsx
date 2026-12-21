@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { TextInput, View } from 'react-native';
+import { joinNames } from '@/i18n/direction';
 import type { Announcement } from '@/packs/werewolves/dawn';
 import { ghostsAtDawn } from '@/packs/werewolves/nightPlan';
 import { useGame } from '@/state/GameStore';
@@ -72,7 +73,7 @@ export default function Dawn() {
       }
     >
       <PhaseHero title={t('dawn.title')} />
-      {newWolves.length > 0 && <Note lines={[t('dawn.tapWolf', { names: newWolves.map((p) => p.name).join(', ') })]} />}
+      {newWolves.length > 0 && <Note lines={[t('dawn.tapWolf', { names: joinNames(newWolves.map((p) => p.name)) })]} />}
       {ghosts.map((g) => {
         const said = whispered.find((e) => e.event.kind === 'ghostLetter' && e.event.seat === g);
         return (

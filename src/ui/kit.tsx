@@ -3,9 +3,10 @@
  * Layout uses start/end (not left/right) so screens mirror correctly in Arabic.
  */
 import React, { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { AccessibilityInfo, Animated, Easing, Image, Platform, Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Image, Platform, Pressable, ScrollView, StyleSheet, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Circle, Defs, LinearGradient, RadialGradient, Rect, Stop } from 'react-native-svg';
+import { Text } from './AppText';
 import { Halftone } from './Halftone';
 import { MayorBadge } from './MayorBadge';
 import { RoleCard } from './RoleCard';

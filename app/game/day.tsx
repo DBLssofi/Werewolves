@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
+import { joinNames } from '@/i18n/direction';
 import { isNoVoteDay, isParalysed, voters } from '@/packs/werewolves/day';
 import type { Command } from '@/packs/werewolves/session';
 import { useGame } from '@/state/GameStore';
@@ -73,7 +74,7 @@ export default function Day() {
   const executedSeat = execution?.kind === 'execution' ? execution.deaths[0]?.seat : undefined;
   const resultText = (() => {
     if (!lastResult) return null;
-    if (lastResult.kind === 'revote') return t('day.tie', { names: lastResult.tied.map(name).join(', ') });
+    if (lastResult.kind === 'revote') return t('day.tie', { names: joinNames(lastResult.tied.map(name)) });
     if (lastResult.kind === 'noExecution') return t('day.noExecution');
     if (executedSeat !== undefined && executedSeat !== lastResult.seat) return t('day.inPlaceOf', { name: name(executedSeat), saved: name(lastResult.seat) });
     return t(lastResult.kind === 'sheep' ? 'day.sheep' : 'day.executed', { name: name(lastResult.seat) });

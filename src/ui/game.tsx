@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import type { GameState } from '@/engine/state';
+import { joinNames } from '@/i18n/direction';
 import type { Prompt } from '@/packs/werewolves/elimination';
 import type { Command, LogEntry, SessionError } from '@/packs/werewolves/session';
 import { useGame } from '@/state/GameStore';
@@ -134,7 +135,7 @@ function promptLabel(p: Prompt, name: (s: number) => string, t: ReturnType<typeo
 export function useLogText(state: GameState | undefined) {
   const { t, name, role } = useNames(state);
   const deaths = (ds: { seat: number; cause: string }[]) =>
-    ds.length === 0 ? t('log.none') : ds.map((d) => `${name(d.seat)} (${t(`log.cause.${d.cause}`)})`).join(', ');
+    ds.length === 0 ? t('log.none') : joinNames(ds.map((d) => `${name(d.seat)} (${t(`log.cause.${d.cause}`)})`));
   return (entry: LogEntry): string => {
     const e = entry.event;
     const when =
@@ -193,7 +194,7 @@ export function useLogText(state: GameState | undefined) {
         line = t('log.ruleBreak', { name: name(e.seat) });
         break;
       case 'vote':
-        line = t('log.vote', { result: e.totals.map(([seat, n]) => `${name(seat)} ${n}`).join(', ') });
+        line = t('log.vote', { result: joinNames(e.totals.map(([seat, n]) => `${name(seat)} ${n}`)) });
         break;
       case 'execution':
         line = t('log.execution', { deaths: deaths(e.deaths) });

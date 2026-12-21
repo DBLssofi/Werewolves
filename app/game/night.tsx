@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import type { NightCall } from '@/engine/night';
+import { joinNames } from '@/i18n/direction';
 import { callSpec, targetChoices, toAction, type CallForm, type TargetChoices } from '@/packs/werewolves/callForms';
 import { MEM } from '@/packs/werewolves/memory';
 import { actingRole, foolOffer, witchSees } from '@/packs/werewolves/nightActions';
@@ -134,7 +135,7 @@ function Night() {
             <Txt key={`${tap.seat}${tap.kind}`}>
               {tap.kind === 'newRole'
                 ? t('night.tapRole', { name: name(tap.seat), role: role(tap.roleId) })
-                : t('night.tapShadow', { name: name(tap.seat), powers: tap.powers.map(role).join(', ') })}
+                : t('night.tapShadow', { name: name(tap.seat), powers: joinNames(tap.powers.map(role)) })}
             </Txt>
           ))}
           {wildChildren.map((p) => (
@@ -352,15 +353,15 @@ function Info({ s, call, seat }: { s: Session; call: NightCall; seat?: number })
   }
   if (spec.info === 'linked' && seat !== undefined) {
     const links = roleLinks(state, seat);
-    if (links.length > 0) lines.push(t('night.linked', { names: links.map(name).join(', ') }));
+    if (links.length > 0) lines.push(t('night.linked', { names: joinNames(links.map(name)) }));
   }
   if (spec.info === 'wolves') {
     const wolves = state.players.filter((p) => p.alive && (p.infected || p.turned || (p.team === 'werewolf' && p.roleId !== 'minion'))).map((p) => p.name);
-    lines.push(t('night.linked', { names: wolves.join(', ') }));
+    lines.push(t('night.linked', { names: joinNames(wolves) }));
   }
   if (spec.info === 'seer') {
     const seers = state.players.filter((p) => p.alive && p.roleId === 'seer').map((p) => p.name);
-    lines.push(t('night.linked', { names: seers.join(', ') }));
+    lines.push(t('night.linked', { names: joinNames(seers) }));
   }
   if (spec.info === 'word') lines.push(t('night.word', { word: parrotWord(state, night) }));
   if (spec.info === 'secretSign') lines.push(t('night.secretSign'));
@@ -378,16 +379,16 @@ function LastResult() {
   const r = last.result;
   const lines: string[] = [];
   if (r.answer) lines.push(t(`night.meaning.${last.action.kind}.${r.answer}`, { defaultValue: t(`night.answer.${r.answer}`) }));
-  if (r.group) lines.push(t('night.group', { names: r.group.map(name).join(', ') }));
+  if (r.group) lines.push(t('night.group', { names: joinNames(r.group.map(name)) }));
   if (r.failed) lines.push(t('night.failed'));
   if (r.shownRole && !r.failed) lines.push(t('night.shown', { role: role(r.shownRole) }));
-  if (r.linked && r.linked.length > 0) lines.push(t('night.linked', { names: r.linked.map(name).join(', ') }));
+  if (r.linked && r.linked.length > 0) lines.push(t('night.linked', { names: joinNames(r.linked.map(name)) }));
   if (r.tapped !== undefined) lines.push(t('night.tapped', { name: name(r.tapped) }));
   if (lines.length === 0) {
     // Nothing to show or answer: say who was chosen, so the narrator can check before moving on.
     const act = last.action as { target?: number; a?: number; b?: number };
     const chosen = [act.target, act.a, act.b].filter((x): x is number => typeof x === 'number' && x >= 0);
-    lines.push(chosen.length > 0 ? t('night.chosen', { names: chosen.map(name).join(', ') }) : t('common.done'));
+    lines.push(chosen.length > 0 ? t('night.chosen', { names: joinNames(chosen.map(name)) }) : t('common.done'));
   }
   if (r.spread !== undefined) lines.push(t('night.spread', { name: name(r.spread) }));
   return <Note lines={lines} />;

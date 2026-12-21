@@ -14,7 +14,7 @@
  * a thin gold line inside, and Cinzel labels (button labels are short, so Cinzel stays readable).
  * Long text the narrator reads aloud stays Inter.
  */
-import type { TextStyle } from 'react-native';
+import { Platform, type TextStyle } from 'react-native';
 
 const primitives = {
   /** Ink lines of the printed art: button borders and ledges. */
@@ -120,14 +120,29 @@ export const sky: Record<'dawn' | 'day', { offset: number; color: string }[]> = 
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, x2: 32 };
 export const radius = { xs: 4, sm: 10, md: 16, full: 999 };
 
+/**
+ * The Arabic partner of each font (2026-12-21): Cinzel and Inter have no Arabic letters.
+ * El Messiri for titles and names, IBM Plex Sans Arabic for everything read aloud.
+ */
+export const ARABIC_FONT: Record<string, string> = {
+  Cinzel_700Bold: 'ElMessiri_700Bold',
+  Cinzel_900Black: 'ElMessiri_700Bold',
+  Inter_400Regular: 'IBMPlexSansArabic_400Regular',
+  Inter_500Medium: 'IBMPlexSansArabic_500Medium',
+  Inter_700Bold: 'IBMPlexSansArabic_700Bold',
+};
+
+/** Browsers take each letter from the first font that has it; native apps switch in AppText.tsx. */
+const family = (name: string) => (Platform.OS === 'web' ? `${name}, ${ARABIC_FONT[name]}` : name);
+
 /** Font family names as loaded in app/_layout.tsx. */
 export const font = {
-  display: 'Cinzel_700Bold',
+  display: family('Cinzel_700Bold'),
   /** The home screen's big title only. */
-  displayBlack: 'Cinzel_900Black',
-  body: 'Inter_400Regular',
-  bodyMedium: 'Inter_500Medium',
-  bodyBold: 'Inter_700Bold',
+  displayBlack: family('Cinzel_900Black'),
+  body: family('Inter_400Regular'),
+  bodyMedium: family('Inter_500Medium'),
+  bodyBold: family('Inter_700Bold'),
 };
 
 /** The Figma text styles. Letter spacing in Figma is a percentage of the font size. */

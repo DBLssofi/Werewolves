@@ -8,6 +8,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Animated, Easing, Image, StyleSheet, View } from 'react-native';
 import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
+import { initial } from '@/i18n/direction';
 import { Moon, SkyGradient, Txt, useEntrance } from './kit';
 import { PICTURE_TO_FRAME, rolePictures } from './rolePictures';
 import { color, font, radius, space, text } from './theme';
@@ -61,7 +62,7 @@ export function CallHeader(props: { roleId?: string; title: string; size?: numbe
               justifyContent: 'center',
             }}
           >
-            <Txt style={{ fontFamily: font.displayBlack, fontSize: size * 0.42, color: color.cardInk }}>{props.title.charAt(0)}</Txt>
+            <Txt style={{ fontFamily: font.displayBlack, fontSize: size * 0.42, color: color.cardInk }}>{initial(props.title)}</Txt>
           </View>
         )}
       </View>
@@ -121,7 +122,7 @@ export function CallHero(props: { roleId?: string; title: string; wakeLabel?: st
               justifyContent: 'center',
             }}
           >
-            <Txt style={{ fontFamily: font.displayBlack, fontSize: size * 0.42, color: color.cardInk }}>{props.title.charAt(0)}</Txt>
+            <Txt style={{ fontFamily: font.displayBlack, fontSize: size * 0.42, color: color.cardInk }}>{initial(props.title)}</Txt>
           </View>
         )}
       </View>

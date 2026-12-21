@@ -50,7 +50,7 @@ export default function Over() {
             seat={p.seat}
             name={p.name}
             roleId={p.roleId}
-            roleName={p.roleId === p.startRoleId ? role(p.roleId) : `${role(p.startRoleId)} → ${role(p.roleId)}`}
+            roleName={p.roleId === p.startRoleId ? role(p.roleId) : t('over.changed', { from: role(p.startRoleId), to: role(p.roleId) })}
             team={p.team === 'lovers' ? 'neutral' : p.team}
             dead={!p.alive}
           />

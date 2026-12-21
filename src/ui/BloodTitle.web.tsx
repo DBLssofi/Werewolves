@@ -7,6 +7,7 @@
  */
 import { useEffect, useRef } from 'react';
 import { View } from 'react-native';
+import { isRtl } from '@/i18n/direction';
 import { color, font } from './theme';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -134,7 +135,7 @@ export function BloodTitle(props: { lines: [string, string]; tagline: string; wi
             </feMerge>
           </filter>
         </defs>
-        <text x={180} y={40} textAnchor="middle" fill={color.selected} style={{ fontFamily: font.display, fontSize: 11, letterSpacing: 3 }}>
+        <text x={180} y={40} textAnchor="middle" fill={color.selected} style={{ fontFamily: font.display, fontSize: 11, letterSpacing: isRtl() ? 0 : 3 }}>
           {props.tagline}
         </text>
         <g filter="url(#bm-liquid)" fill="url(#bm-blood)">

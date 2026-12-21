@@ -1,8 +1,9 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useGame } from '@/state/GameStore';
+import { Text } from '@/ui/AppText';
 import { BloodTitle } from '@/ui/BloodTitle';
 import { artStage, BottomShade, HomeScene } from '@/ui/HomeScene';
 import { Button, styles, Txt } from '@/ui/kit';
@@ -28,7 +29,7 @@ export default function Home() {
   const lines: [string, string] = [first ?? '', rest.join(' ')];
 
   return (
-    <View style={{ flex: 1, backgroundColor: color.bgApp }} onLayout={(e) => setSize(e.nativeEvent.layout)}>
+    <View style={{ flex: 1, backgroundColor: color.bgApp, overflow: 'hidden' }} onLayout={(e) => setSize(e.nativeEvent.layout)}>
       {size.width > 0 && <HomeScene width={size.width} height={size.height} top={insets.top} />}
       <BottomShade height={bottomHeight + 90} />
       {/* The title sits on the picture's own grid, exactly where it was in the approved preview. */}

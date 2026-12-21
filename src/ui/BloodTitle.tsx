@@ -7,6 +7,7 @@
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import Svg, { Defs, G, LinearGradient, Path, Stop, Text as SvgText } from 'react-native-svg';
+import { isRtl } from '@/i18n/direction';
 import { color, font } from './theme';
 
 /** Artwork colours (blood shading), not interface tokens. */
@@ -93,7 +94,7 @@ export function BloodTitle(props: { lines: [string, string]; tagline: string; wi
             ))}
           </LinearGradient>
         </Defs>
-        <SvgText x={180} y={40} textAnchor="middle" fontFamily={font.display} fontSize={11} letterSpacing={3} fill={color.selected}>
+        <SvgText x={180} y={40} textAnchor="middle" fontFamily={font.display} fontSize={11} letterSpacing={isRtl() ? 0 : 3} fill={color.selected}>
           {props.tagline}
         </SvgText>
         {shapes('rim')}

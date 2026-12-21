@@ -20,14 +20,14 @@ export function BalanceScale(props: { balance: number; wolvesLabel: string; vill
           <View style={{ flex: 1, backgroundColor: color.teamWerewolf }} />
           <View style={{ flex: 1, backgroundColor: color.selected }} />
         </View>
-        <View style={{ position: 'absolute', left: '50%', width: 2, height: 16, marginLeft: -1, backgroundColor: color.textGold, opacity: 0.6 }} />
+        <View style={{ position: 'absolute', start: '50%', width: 2, height: 16, marginStart: -1, backgroundColor: color.textGold, opacity: 0.6 }} />
         <View
           style={{
             position: 'absolute',
-            left: `${50 + lean * 50}%`,
+            start: `${50 + lean * 50}%`,
             width: 20,
             height: 20,
-            marginLeft: -10,
+            marginStart: -10,
             borderRadius: radius.full,
             backgroundColor: color.textGold,
             borderWidth: 3,

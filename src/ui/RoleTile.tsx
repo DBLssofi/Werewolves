@@ -5,6 +5,7 @@
  */
 import { Image, Pressable, View } from 'react-native';
 import type { Team } from '@/engine/types';
+import { initial } from '@/i18n/direction';
 import { Txt } from './kit';
 import { PICTURE_TO_FRAME, rolePictures } from './rolePictures';
 import { color, font, radius, space } from './theme';
@@ -76,7 +77,7 @@ export function RoleTile(props: {
               justifyContent: 'center',
             }}
           >
-            <Txt style={{ fontFamily: font.displayBlack, fontSize: 20, color: color.cardInk }}>{(roleName ?? '?').charAt(0)}</Txt>
+            <Txt style={{ fontFamily: font.displayBlack, fontSize: 20, color: color.cardInk }}>{initial(roleName ?? '?')}</Txt>
           </View>
         )}
       </View>
