@@ -1,0 +1,640 @@
+{
+ "app": {
+  "name": "Blood Moon",
+  "tagline": "Le compagnon du narrateur",
+  "cardMark": "BLOOD MOON"
+ },
+ "common": {
+  "back": "Retour",
+  "menu": "Joueurs et journal",
+  "confirm": "Confirmer",
+  "continue": "Continuer",
+  "ok": "OK",
+  "yes": "Oui",
+  "no": "Non",
+  "cancel": "Annuler",
+  "done": "Terminé",
+  "next": "Suivant",
+  "minus": "Moins",
+  "plus": "Plus",
+  "nobody": "Personne",
+  "seat": "Place {{n}}",
+  "undo": "Annuler la dernière action",
+  "readAloud": "À lire à voix haute"
+ },
+ "card": {
+  "team": {
+   "village": "Le village",
+   "werewolf": "La meute",
+   "neutral": "Solitaire"
+  }
+ },
+ "instructions": {
+  "title": "Avant la tombée de la nuit",
+  "read": "À lire aux joueurs :",
+  "line1": "Fermez les yeux. Pendant la nuit, ne les ouvrez que lorsque j’appelle votre rôle.",
+  "nightFalls": "La nuit tombe",
+  "rolesHint": "Touche une carte pour savoir ce qu’elle fait.",
+  "previousRole": "Précédent",
+  "nextRole": "Suivant",
+  "close": "Fermer",
+  "position": "{{n}} sur {{total}}",
+  "rule": {
+   "timer": "Discussion",
+   "together": "{{n}} s en tout",
+   "perPlayer": "{{n}} s par joueur",
+   "vote": "Vote",
+   "aloud": "À voix haute"
+  },
+  "rolesTitle": "Les rôles de la partie",
+  "rolesCount": "{{role}} × {{n}}"
+ },
+ "night": {
+  "title": "Nuit {{n}}",
+  "resolve": "Réveiller le village",
+  "acting": "Réveiller",
+  "crossed": "À réveiller, en montrant les bras croisés",
+  "aloud": "À dire à voix haute : personne ne se réveille",
+  "nobodyActs": "Tous les appels de la nuit sont faits",
+  "skip": "Personne / refus",
+  "pickOne": "Touche un joueur",
+  "pickTwo": "Touche deux joueurs",
+  "pickRole": "Choisis un rôle",
+  "nobodyToChoose": "aucun choix possible cette nuit",
+  "asRole": "{{role}} (en tant que {{copied}})",
+  "taps": "Touche d’abord ces joueurs",
+  "tapRole": "{{name}} : montre la carte {{role}}",
+  "tapShadow": "{{name}} : montre la carte {{powers}}",
+  "witchSees": "À désigner : {{name}}",
+  "witchSeesNobody": "Montre les bras croisés (personne)",
+  "word": "Montre le mot de demain : {{word}}",
+  "linked": "À désigner : {{names}}",
+  "secretSign": "Conviens d’un signe secret avec le Juge.",
+  "packMeets": "Nuit 1 : les loups se découvrent.",
+  "dreamWolf": "Désigne le Loup Rêveur : {{name}}",
+  "result": "Résultat",
+  "answer": {
+   "thumbUp": "Pouce levé",
+   "thumbDown": "Pouce baissé"
+  },
+  "failed": "Il ne se passe rien : montre les bras croisés",
+  "shown": "Montre la carte : {{role}}",
+  "tapped": "Touche ensuite {{name}} : main à plat sur la poitrine (désormais simple Villageois)",
+  "group": "Groupe vérifié : {{names}}",
+  "meaning": {
+   "seerCheck": {
+    "thumbUp": "Pouce levé : pas un loup",
+    "thumbDown": "Pouce baissé : un loup"
+   },
+   "auraCheck": {
+    "thumbUp": "Pouce levé : a un pouvoir",
+    "thumbDown": "Pouce baissé : aucun pouvoir"
+   },
+   "piCheck": {
+    "thumbUp": "Pouce levé : aucun loup parmi les trois",
+    "thumbDown": "Pouce baissé : au moins un loup parmi les trois"
+   },
+   "mysticCheck": {
+    "thumbUp": "Pouce levé : c’est la Voyante",
+    "thumbDown": "Pouce baissé : ce n’est pas la Voyante"
+   },
+   "owlCheck": {
+    "thumbUp": "Pouce levé : a ouvert les yeux cette nuit",
+    "thumbDown": "Pouce baissé : a dormi toute la nuit"
+   },
+   "examine": {
+    "thumbUp": "Pouce levé : avait la peste, la voilà guérie",
+    "thumbDown": "Pouce baissé : pas de peste"
+   },
+   "revengeGuess": {
+    "thumbUp": "Pouce levé : bien vu, l’empoisonneur meurt à l’aube",
+    "thumbDown": "Pouce baissé : raté"
+   }
+  },
+  "spread": "Pour toi seulement : {{name}} a attrapé la peste.",
+  "chosen": "Choix : {{names}}"
+ },
+ "forms": {
+  "pray": "Prier",
+  "devilBlock": "Bloquer",
+  "jail": "Enfermer",
+  "mirror": "Copier un joueur",
+  "steal": "Voler",
+  "takeFace": "Prendre un visage",
+  "marry": "Choisir un mari",
+  "foolChoose": "Choisir un rôle",
+  "bind": "Unir deux Amoureux",
+  "chooseFather": "Choisir un modèle",
+  "chooseClients": "Choisir deux clients",
+  "chooseTargets": "Choisir deux cibles",
+  "setTrap": "Poser le piège",
+  "protect": "Protéger",
+  "guard": "Veiller",
+  "forgeShield": "Donner un bouclier",
+  "forgeSword": "Donner une épée",
+  "packVictim": "Tuer",
+  "packInfect": "Infecter (Alpha)",
+  "littleGirlCaught": "La Petite Fille s’est fait surprendre",
+  "paralyse": "Paralyser",
+  "mysticCheck": "Chercher la Voyante",
+  "revengeGuess": "Accuser l’empoisonneur",
+  "loneHunt": "Chasse solitaire",
+  "puppetSight": "Choisir la vision de la Voyante",
+  "puppetPoison": "Choisir le poison de la Sorcière",
+  "heal": "Sauver",
+  "healName": "Sauver {{name}}",
+  "poison": "Empoisonner",
+  "seerCheck": "Sonder",
+  "guestVisit": "Rendre visite",
+  "auraCheck": "Chercher un pouvoir",
+  "piCheck": "Sonder un groupe de trois",
+  "catScratch": "Griffer",
+  "heroStrike": "Frapper",
+  "thugStrike": "Se venger",
+  "swordStrike": "Frapper avec l’épée",
+  "recruit": "Recruter",
+  "plague": "Transmettre la peste",
+  "examine": "Examiner",
+  "swap": "Échanger deux joueurs",
+  "owlCheck": "Interroger sur un joueur"
+ },
+ "calls": {
+  "pack": "Loups-garous",
+  "swordHolder": "Porteur de l’épée",
+  "swordHolderScript": "Porteur de l’épée, réveille-toi… Veux-tu frapper ? Désigne, ou fais non de la tête…",
+  "swordHolderSleep": "Porteur de l’épée, rendors-toi.",
+  "packScript": "Loups-garous, réveillez-vous… Choisissez votre victime…",
+  "packSleep": "Loups-garous, rendormez-vous.",
+  "alpha": "Alpha, veux-tu tuer ou infecter ?"
+ },
+ "dawn": {
+  "title": "L’aube",
+  "tapWolf": "Avant de réveiller le village : touche {{names}} et montre le signe du loup.",
+  "ghost": "Fantôme {{name}} : une lettre",
+  "ghostPlaceholder": "Lettre",
+  "ghostSay": "Le fantôme murmure : {{letter}}",
+  "read": "À lire à voix haute :",
+  "quiet": "La nuit a été calme.",
+  "nobodyDied": "Cette nuit, personne n’est mort.",
+  "died": "Le village perd {{name}}.",
+  "diedRole": "Le village perd {{name}}. Son rôle : {{role}}.",
+  "plague": "La peste emporte {{name}}.",
+  "catAttacked": "Le Chat a été attaqué, mais il a survécu.",
+  "paralysed": "La paralysie frappe {{name}} aujourd’hui.",
+  "bearGrowls": "L’ours grogne.",
+  "bearQuiet": "L’ours reste silencieux.",
+  "startDay": "Commencer la journée",
+  "prompt": {
+   "hunterShot": "{{name}} doit tirer : touche la cible",
+   "catScratchNow": "{{name}} (Chat) emporte un loup : touche le loup",
+   "sheepNames": "{{name}} (Mouton) désigne le prochain Mouton",
+   "mayorName": "{{name}} désigne le nouveau maire",
+   "mayorElection": "Organise l’élection du maire, puis touche le gagnant",
+   "confirmFirst": "Appuie sur Confirmer pour valider ce choix."
+  }
+ },
+ "day": {
+  "title": "Jour {{n}}",
+  "speaking": "Le maire choisit qui parle en premier et dans quel sens on tourne. Il parle en dernier.",
+  "noMayor": "Pas de maire : c’est toi qui mènes la discussion.",
+  "powers": "Pouvoirs du jour",
+  "raven": "Marque du Corbeau",
+  "judge": "Juge : pas de vote",
+  "dictator": "Dictateur : coup d’État",
+  "parrot": "Le Loup Écho a-t-il dit le mot ?",
+  "parrotSaid": "Mot dit",
+  "parrotNot": "Pas dit",
+  "ruleBreak": "Règle enfreinte",
+  "vote": "Vote",
+  "revoteTitle": "Nouveau vote entre les ex æquo",
+  "penalty": "Votes de pénalité",
+  "startVote": "Lancer le vote",
+  "voteScreen": "Le vote",
+  "voteProgress": "Vote {{n}} sur {{total}}",
+  "whoVote": "Pour qui vote {{name}} ?",
+  "voteCount_one": "{{count}} voix",
+  "voteCount_other": "{{count}} voix",
+  "mayorTwice": "La voix du maire compte double",
+  "previousVoter": "Vote précédent",
+  "backToDay": "Retour à la journée",
+  "summaryTitle": "Tout le monde a voté",
+  "summaryHint": "Touche un votant pour changer sa voix.",
+  "changeVote": "Changer le vote : {{name}}",
+  "wasRole": "Son rôle : {{role}}.",
+  "inPlaceOf": "{{name}} se sacrifie pour sauver {{saved}}.",
+  "submit": "Compter les voix",
+  "defence": "Déjà 3 voix contre {{name}} : discours de défense ?",
+  "noVoteToday": "Pas de vote aujourd’hui.",
+  "tie": "Égalité : nouveau vote entre {{names}}.",
+  "noExecution": "Personne n’est exécuté.",
+  "executed": "Le village exécute {{name}}.",
+  "sheep": "Égalité : le Mouton, {{name}}, est sacrifié.",
+  "nightFalls": "La nuit tombe",
+  "offence": {
+   "role": "A montré ou dit son rôle",
+   "oath": "A fait un serment",
+   "peek": "A triché en regardant la nuit"
+  }
+ },
+ "seats": {
+  "title": "Joueurs",
+  "log": "Journal",
+  "alive": "En vie",
+  "dead": "Hors jeu",
+  "mayor": "Maire",
+  "paralysed": "Sous paralysie",
+  "lover": "Amour",
+  "infected": "Infection",
+  "sheep": "Mouton",
+  "cult": "Dans la secte",
+  "plague": "Peste"
+ },
+ "parrotWords": [
+  "parapluie",
+  "crêpe",
+  "phare",
+  "grand-mère",
+  "brosse à dents",
+  "avalanche",
+  "ananas",
+  "saxophone",
+  "brouette",
+  "marmelade",
+  "hélicoptère",
+  "spaghettis",
+  "hérisson",
+  "volcan",
+  "accordéon",
+  "sous-marin",
+  "chou-fleur",
+  "trampoline",
+  "porc-épic",
+  "thermomètre",
+  "rhinocéros",
+  "kangourou",
+  "spatule",
+  "gondole",
+  "morse",
+  "boussole",
+  "ravioli",
+  "cactus",
+  "tambourin",
+  "huître"
+ ],
+ "roles": {
+  "villager": {
+   "name": "Villageois",
+   "quote": "Au bûcher !"
+  },
+  "werewolf": {
+   "name": "Loup-garou",
+   "quote": "Du sang.",
+   "script": "Loups-garous, réveillez-vous et regardez-vous… Choisissez votre victime…",
+   "sleep": "Loups-garous, rendormez-vous."
+  },
+  "alpha_wolf": {
+   "name": "Loup Alpha",
+   "quote": "C’est moi, l’alpha.",
+   "script": "…Alpha, veux-tu tuer ou infecter ? (pouce levé = tuer, poing = infecter)…"
+  },
+  "dark_wolf": {
+   "name": "Loup Noir",
+   "quote": "Chut.",
+   "script": "Loup Noir, réveille-toi… Désigne le joueur à réduire au silence demain…",
+   "sleep": "Loup Noir, rendors-toi."
+  },
+  "seer": {
+   "name": "Voyante",
+   "quote": "La nuit, tous les masques tombent.",
+   "script": "Voyante, réveille-toi… Désigne un joueur… [pouce]…",
+   "sleep": "Voyante, rendors-toi."
+  },
+  "witch": {
+   "name": "Sorcière",
+   "quote": "Toutes les sorcières ne sont pas mauvaises.",
+   "script": "Sorcière, réveille-toi… Ce joueur va mourir [désigner / bras croisés]… Veux-tu le sauver ?… Veux-tu empoisonner quelqu’un ?…",
+   "sleep": "Sorcière, rendors-toi."
+  },
+  "salvator": {
+   "name": "Salvateur",
+   "quote": "Les ténèbres ne passeront pas.",
+   "script": "Salvateur, réveille-toi… Qui protèges-tu cette nuit ?…",
+   "sleep": "Salvateur, rendors-toi."
+  },
+  "hunter": {
+   "name": "Chasseur",
+   "quote": "Je mourrai avec honneur : œil pour œil.",
+   "script": "Le Chasseur est tombé. Chasseur, désigne le joueur que tu emportes avec toi."
+  },
+  "apprentice_seer": {
+   "name": "Apprentie Voyante",
+   "quote": "Oh oh, c’est un loup-garou !"
+  },
+  "beholder": {
+   "name": "Observateur",
+   "quote": "Mon troisième œil le saura.",
+   "script": "Observateur, réveille-toi… Voici la Voyante [désigner]…",
+   "sleep": "Observateur, rendors-toi."
+  },
+  "aura_seer": {
+   "name": "Voyante d’Aura",
+   "quote": "Tout le monde brille. Certains plus que d’autres.",
+   "script": "Voyante d’Aura, réveille-toi… Désigne un joueur… [pouce]…",
+   "sleep": "Voyante d’Aura, rendors-toi."
+  },
+  "pi": {
+   "name": "Détective",
+   "quote": "Il y a forcément une logique.",
+   "script": "Détective, réveille-toi… Désigne un joueur… [pouce]…",
+   "sleep": "Détective, rendors-toi."
+  },
+  "lycan": {
+   "name": "Lycan",
+   "quote": "Je n’aurais jamais dû boire cette potion."
+  },
+  "mason": {
+   "name": "Franc-maçon",
+   "quote": "Je ne fais confiance qu’à mon frère… ou peut-être pas ?",
+   "script": "Francs-maçons, réveillez-vous et regardez-vous…",
+   "sleep": "Francs-maçons, rendormez-vous."
+  },
+  "little_girl": {
+   "name": "Petite Fille",
+   "quote": "Je veux jouer dehors."
+  },
+  "bear": {
+   "name": "Ours",
+   "quote": "Danger."
+  },
+  "owl": {
+   "name": "Hibou",
+   "quote": "J’ai tout vu.",
+   "script": "Hibou, réveille-toi… Désigne un joueur… [pouce]…",
+   "sleep": "Hibou, rendors-toi."
+  },
+  "prince": {
+   "name": "Prince",
+   "quote": "Vous ne pouvez rien contre moi."
+  },
+  "musketeer": {
+   "name": "Mousquetaire",
+   "quote": "Ma lame appartient à la couronne.",
+   "script": "Mousquetaire, réveille-toi… Voici ton Prince [désigner]…",
+   "sleep": "Mousquetaire, rendors-toi."
+  },
+  "bodyguard": {
+   "name": "Garde du corps",
+   "quote": "Sa vie avant la mienne.",
+   "script": "Garde du corps, réveille-toi… Voici la personne que tu protèges [désigner]…",
+   "sleep": "Garde du corps, rendors-toi."
+  },
+  "knight": {
+   "name": "Chevalier",
+   "quote": "Je mourrai pour toi.",
+   "script": "Chevalier, réveille-toi… Sur qui veilles-tu cette nuit ?…",
+   "sleep": "Chevalier, rendors-toi."
+  },
+  "forger": {
+   "name": "Forgeron",
+   "quote": "Un bouclier ou une arme ? Que te faut-il ?",
+   "script": "Forgeron, réveille-toi… Bouclier [main à plat], épée [poing], ou rien ?… Désigne qui le reçoit…",
+   "sleep": "Forgeron, rendors-toi."
+  },
+  "priest": {
+   "name": "Prêtre",
+   "quote": "Ciel, accorde-nous une nuit paisible.",
+   "script": "Prêtre, réveille-toi… Veux-tu prier cette nuit ? (oui / non de la tête)…",
+   "sleep": "Prêtre, rendors-toi."
+  },
+  "warden": {
+   "name": "Geôlier",
+   "quote": "Je vais te garder à l’œil.",
+   "script": "Geôlier, réveille-toi… Qui enfermes-tu cette nuit ?…",
+   "sleep": "Geôlier, rendors-toi."
+  },
+  "wise": {
+   "name": "Ancien",
+   "quote": "Je ne peux pas mourir maintenant. Ils ont besoin de moi."
+  },
+  "diseased": {
+   "name": "Malade",
+   "quote": "Finalement, la maladie a du bon."
+  },
+  "hero": {
+   "name": "Héros",
+   "quote": "Je t’emporterai avec moi.",
+   "script": "Héros, réveille-toi… Emportes-tu quelqu’un avec toi cette nuit ? Désigne, ou fais non de la tête…",
+   "sleep": "Héros, rendors-toi."
+  },
+  "thug": {
+   "name": "Brigand",
+   "quote": "Une âme pour une âme.",
+   "script": "Brigand, réveille-toi… [pouce levé / bras croisés]… Désigne ta cible, ou fais non de la tête…",
+   "sleep": "Brigand, rendors-toi."
+  },
+  "witcher": {
+   "name": "Sorceleur",
+   "quote": "Je te traquerai.",
+   "script": "Sorceleur, réveille-toi… Poses-tu ton piège ? Désigne, ou fais non de la tête…",
+   "sleep": "Sorceleur, rendors-toi."
+  },
+  "dictator": {
+   "name": "Dictateur",
+   "quote": "Personne ne sait comment arranger les choses, sauf moi !",
+   "script": "Le Dictateur a pris le pouvoir… [c’est un loup / ce n’est pas un loup]… La nuit tombe."
+  },
+  "guest": {
+   "name": "Invité",
+   "quote": "Je peux rester pour la nuit ?",
+   "script": "Invité, réveille-toi… Chez qui dors-tu cette nuit ?…",
+   "sleep": "Invité, rendors-toi."
+  },
+  "lawyer": {
+   "name": "Avocat",
+   "quote": "Ils sont forcément innocents.",
+   "script": "Avocat, réveille-toi… Désigne tes deux clients…",
+   "sleep": "Avocat, rendors-toi."
+  },
+  "judge": {
+   "name": "Juge",
+   "quote": "Que justice soit faite.",
+   "script": "Juge, réveille-toi… Montre-moi ton signe secret…",
+   "sleep": "Juge, rendors-toi."
+  },
+  "doppelganger": {
+   "name": "Sosie",
+   "quote": "Je suis toi.",
+   "script": "Sosie, réveille-toi… Désigne le joueur que tu deviens cette nuit… [montrer la carte]…",
+   "sleep": "Sosie, rendors-toi. [Le rappeler au tour de ce rôle]"
+  },
+  "faceless_villager": {
+   "name": "Sans-Visage",
+   "quote": "Qui suis-je ?",
+   "script": "Sans-Visage, réveille-toi… Prends-tu le visage de quelqu’un ? Désigne, ou fais non de la tête… [montrer la carte]…",
+   "sleep": "Sans-Visage, rendors-toi."
+  },
+  "robber": {
+   "name": "Voleur",
+   "quote": "Désolé, mais j’en ai besoin pour survivre.",
+   "script": "Voleur, réveille-toi… Voles-tu quelqu’un ? Désigne, ou fais non de la tête… [montrer la carte / bras croisés]…",
+   "sleep": "Voleur, rendors-toi."
+  },
+  "lady": {
+   "name": "Dame",
+   "quote": "La famille, c’est important.",
+   "script": "Dame, réveille-toi… Choisis-tu ton mari ? Désigne, ou fais non de la tête…",
+   "sleep": "Dame, rendors-toi."
+  },
+  "fool": {
+   "name": "Fou",
+   "quote": "Haha, je veux être celui-là.",
+   "script": "Fou, réveille-toi… Voici tes choix [montrer les 3]… Désignes-en un, ou fais non de la tête…",
+   "sleep": "Fou, rendors-toi."
+  },
+  "drunk": {
+   "name": "Ivrogne",
+   "quote": "Ah ! Mais oui."
+  },
+  "triple_face": {
+   "name": "Triple Visage",
+   "quote": "Je suis un être magique.",
+   "script": "Triple Visage, réveille-toi… [Nuit 1 : désigne un joueur… pouce] [Nuit 2 : ce joueur va mourir… sauver ? empoisonner ?]…",
+   "sleep": "Triple Visage, rendors-toi."
+  },
+  "cupid": {
+   "name": "Cupidon",
+   "quote": "S’aimer ensemble, tomber ensemble.",
+   "script": "Cupidon, réveille-toi… Désigne les deux joueurs qui tombent amoureux…",
+   "sleep": "Cupidon, rendors-toi… [toucher les deux] Amoureux, ouvrez les yeux et regardez-vous… Amoureux, rendormez-vous."
+  },
+  "cursed": {
+   "name": "Maudit",
+   "quote": "Ne me tuez pas, je suis maudit."
+  },
+  "wild_child": {
+   "name": "Enfant sauvage",
+   "quote": "Je ne sais pas ce que je deviendrais sans mon père.",
+   "script": "Enfant sauvage, réveille-toi… Désigne ton père…",
+   "sleep": "Enfant sauvage, rendors-toi."
+  },
+  "ghost": {
+   "name": "Fantôme",
+   "quote": "Attendez, je suis encore là ?",
+   "script": "Fantôme, réveille-toi… Montre-moi ta lettre…",
+   "sleep": "Fantôme, rendors-toi."
+  },
+  "troublemaker": {
+   "name": "Semeur de troubles",
+   "quote": "Que le chaos commence.",
+   "script": "Semeur de troubles, réveille-toi… Désigne deux joueurs, ou fais non de la tête…",
+   "sleep": "Semeur de troubles, rendors-toi."
+  },
+  "puppeteer": {
+   "name": "Marionnettiste",
+   "quote": "Ceux qui ont le pouvoir s’en servent toujours mal.",
+   "script": "Marionnettiste, réveille-toi… Pouce pour la vision, poing pour le poison, ou non de la tête… Désigne la cible…",
+   "sleep": "Marionnettiste, rendors-toi."
+  },
+  "raven": {
+   "name": "Corbeau",
+   "quote": "Je ne t’aime pas.",
+   "script": "Village, ferme les yeux… Corbeau, réveille-toi et désigne…",
+   "sleep": "Corbeau, rendors-toi… Village, réveille-toi."
+  },
+  "cat": {
+   "name": "Chat",
+   "quote": "Tu crois pouvoir me tuer et t’en tirer ?",
+   "script": "Chat, réveille-toi… Voici les loups [désigner]… Choisis-en un…",
+   "sleep": "Chat, rendors-toi."
+  },
+  "sheep": {
+   "name": "Mouton",
+   "quote": "Vous me sacrifiez ? Soyez maudits.",
+   "script": "Les votes sont à égalité. Le Mouton est sacrifié. Mouton, désigne le prochain Mouton."
+  },
+  "hoodlum": {
+   "name": "Voyou",
+   "quote": "Pourquoi ? Bonne question.",
+   "script": "Voyou, réveille-toi… Désigne tes deux cibles…",
+   "sleep": "Voyou, rendors-toi."
+  },
+  "angel": {
+   "name": "Ange",
+   "quote": "Laissez-moi partir et vivre en paix."
+  },
+  "sect_leader": {
+   "name": "Gourou",
+   "quote": "Rejoins ma secte.",
+   "script": "Gourou, réveille-toi… Qui rejoint ta secte cette nuit ?…",
+   "sleep": "Gourou, rendors-toi."
+  },
+  "dark_cupid": {
+   "name": "Cupidon Noir",
+   "quote": "Répandre l’amour, puis le tuer.",
+   "script": "Cupidon Noir, réveille-toi… Désigne les deux joueurs qui tombent amoureux…",
+   "sleep": "Cupidon Noir, rendors-toi… [toucher les deux] Amoureux, ouvrez les yeux…"
+  },
+  "rat": {
+   "name": "Rat",
+   "quote": "Que la peste se répande.",
+   "script": "Rat, réveille-toi… Qui infectes-tu cette nuit ?…",
+   "sleep": "Rat, rendors-toi."
+  },
+  "doctor": {
+   "name": "Médecin",
+   "quote": "Laisse-moi t’examiner.",
+   "script": "Médecin, réveille-toi… Qui examines-tu cette nuit ?… [pouce]…",
+   "sleep": "Médecin, rendors-toi."
+  },
+  "lonely_wolf": {
+   "name": "Loup Solitaire",
+   "quote": "Je les tuerai tous.",
+   "script": "Loup Solitaire, réveille-toi… Choisis ta proie…",
+   "sleep": "Loup Solitaire, rendors-toi."
+  },
+  "minion": {
+   "name": "Sbire",
+   "quote": "Laissez-moi vous aider, mes maîtres.",
+   "script": "Loups, gardez les yeux fermés et levez le pouce… Sbire, réveille-toi et regarde tes maîtres…",
+   "sleep": "Sbire, rendors-toi. Loups, baissez le pouce."
+  },
+  "devil_wolf": {
+   "name": "Loup Démon",
+   "quote": "Stop.",
+   "script": "Loup Démon, réveille-toi… À qui prends-tu son pouvoir ?…",
+   "sleep": "Loup Démon, rendors-toi."
+  },
+  "dream_wolf": {
+   "name": "Loup Rêveur",
+   "quote": "Laissez-moi dormir."
+  },
+  "sneaky_wolf": {
+   "name": "Loup Furtif",
+   "quote": "Voyante, tu ne peux pas me voir."
+  },
+  "mystic_wolf": {
+   "name": "Loup Mystique",
+   "quote": "Je te trouverai, Voyante.",
+   "script": "Loup Mystique, réveille-toi… Désigne un joueur… [pouce]…",
+   "sleep": "Loup Mystique, rendors-toi."
+  },
+  "parrot_wolf": {
+   "name": "Loup Écho",
+   "quote": "Répète… répète.",
+   "script": "Loup Écho, réveille-toi… Voici ton mot [montrer]…",
+   "sleep": "Loup Écho, rendors-toi."
+  },
+  "shadow_wolf": {
+   "name": "Loup de l’Ombre",
+   "quote": "Là où ils tombent, je me relève.",
+   "script": "Loup de l’Ombre, réveille-toi… Utilise le pouvoir que tu as gagné…",
+   "sleep": "Loup de l’Ombre, rendors-toi."
+  },
+  "avenger_wolf": {
+   "name": "Loup Vengeur",
+   "quote": "Je te tuerai, sorcière.",
+   "script": "Loup Vengeur, réveille-toi… Ta meute a été empoisonnée. Désigne la personne que tu accuses… [pouce]… Encore une fois ?… [pouce]…",
+   "sleep": "Loup Vengeur, rendors-toi."
+  }
+ }
+}

@@ -175,6 +175,10 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
    (like a medieval general, and his round frame as big as the others': keep the sceptre short enough to fit); then the other 23, next the Judge
    (same process, in batches for the user to review); decide whether the start, deal and game-over screens also get the corner moon.
 8. Inked pictures for the 6 How to play chapters (they borrow role portraits for now, `src/ui/rulePictures.ts`).
+   French started 2026-12-21 (`src/i18n/fr.json`): role names, quotes, night lines, night, dawn, day and seats screens; waiting for the user's
+   review (`docs/french-review-1.md`, on the PC only). Still to do: setup and other screens, errors, log, briefings, How to play, decks. Style: "tu" to
+   one player, "vous" to several; no line assumes a player's gender ("Le village perd {{name}}", "Son rôle : ...") and no "de"
+   before a name. Only the development version offers French (`LANGUAGES` in `src/i18n/index.ts`); checked by `translations.test.ts`.
 9. Translations, Play Store account and material, Google closed test, release.
 
 ## Before release

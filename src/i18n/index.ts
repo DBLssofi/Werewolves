@@ -7,9 +7,15 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { getLocales } from 'expo-localization';
 import en from './en.json';
+import fr from './fr.json';
 
-export const LANGUAGES = ['en'] as const;
-export type Language = (typeof LANGUAGES)[number];
+export type Language = 'en' | 'fr';
+
+/**
+ * The languages players can choose. French is still being translated and reviewed (since 2026-12-21), so only the
+ * development version offers it; texts it doesn't have yet appear in English.
+ */
+export const LANGUAGES: readonly Language[] = __DEV__ ? ['en', 'fr'] : ['en'];
 
 /**
  * The languages on the Language screen, each written in its own language (so not translated).
@@ -38,7 +44,7 @@ function deviceLanguage(): Language {
 }
 
 void i18n.use(initReactI18next).init({
-  resources: { en: { translation: en } },
+  resources: { en: { translation: en }, fr: { translation: fr } },
   lng: deviceLanguage(),
   fallbackLng: 'en',
   interpolation: { escapeValue: false },
