@@ -135,6 +135,8 @@ export type NightError =
   | 'samePlayer'
   | 'alreadyInCult'
   | 'alreadyPlagued'
+  /** The Witch may heal the player she is shown, but not poison them. */
+  | 'shownToWitch'
   | 'blocked'
   | 'powersLost'
   | 'notOffered'
@@ -158,6 +160,8 @@ export interface ActionOk {
   linked?: number[];
   /** A player tapped after the actor sleeps (the Robber's victim: "you are now a plain Villager"). */
   tapped?: number;
+  /** The player who caught the plague from the actor (for the narrator only: nobody is told). */
+  spread?: number;
 }
 
 // ─── helpers ───────────────────────────────────────────────
@@ -293,6 +297,15 @@ export function applyNightAction(state: GameState, record: NightRecord, action: 
     actor && num(actor, lastKey) === target && num(actor, lastNightKey) === night - 1 ? 'sameAsLastNight' : null;
   const remember = (s: GameState, target: number) => setMemory(s, actorSeat as number, { [lastKey]: target, [lastNightKey]: night });
   const ok = (s: GameState, r: NightRecord, extra: Partial<ActionOk> = {}): ActionOk => ({ state: s, record: r, ...extra });
+  /**
+   * The plague passes on by contact (user, 2026-12-21): a sick actor infects the player they touched, from tonight.
+   * Someone already sick keeps their own date; the Rat, who carries it, never falls ill.
+   */
+  const touched = (s: GameState, r: NightRecord, target: number): ActionOk => {
+    const t = player(s, target);
+    if (!actor || actor.plagueNight === null || !t || t.seat === actor.seat || t.plagueNight !== null || t.roleId === 'rat') return ok(s, r);
+    return ok(setPlayer(s, t.seat, { plagueNight: night }), r, { spread: t.seat });
+  };
 
   switch (action.kind) {
     case 'pray': {
@@ -501,7 +514,8 @@ export function applyNightAction(state: GameState, record: NightRecord, action: 
       if (acting === 'witch' && record.poisons.some((x) => x.by === p.seat)) return 'onePotionPerNight';
       // She may only heal the player shown to her (the pack's victim, or the Knight who takes the attack).
       if (witchSees(state, record) !== action.target) return 'notShownToWitch';
-      return ok(setMemory(state, p.seat, { [MEM.healUsed]: true }), { ...record, heal: [...record.heal, { by: p.seat, target: action.target }] });
+      const s = setMemory(state, p.seat, { [MEM.healUsed]: true });
+      return touched(s, { ...record, heal: [...record.heal, { by: p.seat, target: action.target }] }, action.target);
     }
 
     case 'poison': {
@@ -514,6 +528,8 @@ export function applyNightAction(state: GameState, record: NightRecord, action: 
       if (acting === 'witch' && record.heal.some((h) => h.by === p.seat)) return 'onePotionPerNight';
       const t = targetOf(action.target);
       if (typeof t === 'string') return t;
+      // The player shown to her is already about to die (user, 2026-12-21).
+      if (witchSees(state, record) === t.seat) return 'shownToWitch';
       return ok(setMemory(state, p.seat, { [MEM.poisonUsed]: true }), {
         ...record,
         poisons: [...record.poisons, { by: p.seat, target: action.target }],
@@ -539,7 +555,7 @@ export function applyNightAction(state: GameState, record: NightRecord, action: 
       if (action.target === action.seat) return 'notSelf';
       const t = targetOf(action.target);
       if (typeof t === 'string') return t;
-      return ok(state, { ...record, guest: [...record.guest, { guest: action.seat, host: action.target }] });
+      return touched(state, { ...record, guest: [...record.guest, { guest: action.seat, host: action.target }] }, t.seat);
     }
 
     case 'auraCheck': {

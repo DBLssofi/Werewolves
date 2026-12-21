@@ -140,6 +140,7 @@ export function SkyGradient({ phase }: { phase: 'dawn' | 'day' }) {
 /** Every screen: dark background, safe area, optional top bar, scrolling content and a bottom action area. */
 /** `overlay` is drawn over the whole screen (a sheet that slides up, with its own backdrop). */
 /** `sky` gives dawn and day their own background (a sunrise, warm daylight) instead of the night's ink. */
+/** A new `scrollKey` starts the content at the top again, while the background stays as it is. */
 export function Screen(props: {
   top?: ReactNode;
   children: ReactNode;
@@ -148,8 +149,9 @@ export function Screen(props: {
   moon?: 'corner' | 'none';
   overlay?: ReactNode;
   sky?: 'dawn' | 'day';
+  scrollKey?: string | number;
 }) {
-  const { top, children, bottom, scroll = true, moon = 'corner', overlay, sky } = props;
+  const { top, children, bottom, scroll = true, moon = 'corner', overlay, sky, scrollKey } = props;
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'bottom', 'left', 'right']}>
       {sky && <Sky phase={sky} />}
@@ -161,7 +163,7 @@ export function Screen(props: {
       <SkyTone.Provider value={sky ?? 'night'}>
       {top}
       {scroll ? (
-        <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+        <ScrollView key={scrollKey} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           {children}
         </ScrollView>
       ) : (

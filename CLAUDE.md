@@ -71,6 +71,11 @@ Open rule questions, with the provisional defaults in the code:
 - Confirmed by the user 2026-12-19: the Devil Wolf cannot block himself; the Puppeteer may make the Seer check
   herself and the Witch poison herself.
 - Confirmed by the user 2026-12-20: the robbed player loses the power at once (not called that night); the Robber uses it from the next night.
+- Decided by the user 2026-12-21 (not in the documents): the Witch can't poison the player she is shown (`shownToWitch`). Shown nobody,
+  she may poison anyone, so a refusal never gives a secret away. The Puppeteer's forced poison is unchanged.
+- Decided by the user 2026-12-21 (not in the documents): the plague spreads by contact (`touched` in `nightActions.ts`). A sick Witch infects
+  the player she heals, a sick Guest infects the host; it counts from that night and the Doctor can cure it the same night. Provisional
+  defaults: the Rat never catches it, and someone already sick keeps their date. The narrator gets a private note. More carriers: ask first.
 - Not a bug: the Troublemaker wakes last (step 38), so the Witch (step 25) is shown the victim before a swap moves the attack.
 
 `randomGames.test.ts` plays random whole games through `dispatch` the way the screens do and fails on contradictions
@@ -122,6 +127,11 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
   (`ReadAloud`: night scripts, dawn announcements, the day's speaking order and results, the rules before night falls); the
   narrator's own information is a gold-framed `Note`; each night call opens with the role's portrait and name (`CallHeader`,
   the pack uses the Werewolf). Game screens have no corner moon. Game over shows every role as a `RoleTile` (eliminated = faded).
+- Before night falls (user, 2026-12-21: no blocks of text): the settings are four tiles (`RuleTiles`), the roles in play are cards by team
+  (`RolesInPlay`); tapping one opens `RoleSheet` with the words to read aloud.
+- Voting (user, 2026-12-21): one voter at a time on its own screen (`VoteTurn` in `VotePanel.tsx`), then a summary where a tap changes a vote.
+- Eliminated today (user, 2026-12-21, `Eliminated.tsx`): the card turns over to show the role (stays face down when cards are hidden).
+  If the Bodyguard dies for the Prince, the announcement names who really died.
 - Night scripts are split (user, 2026-12-20): `roles.<id>.script` / `calls.packScript` hold only the wake-up part; the
   "go back to sleep" part is `roles.<id>.sleep` / `calls.packSleep` / `calls.swordHolderSleep`, shown in `SleepSheet` (slides up
   after the choice or a skip, with the result first, "Chosen: …" when there is nothing else to show). Each call opens with

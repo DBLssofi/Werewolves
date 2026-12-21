@@ -55,7 +55,7 @@ export const PACK_ID = 'werewolves';
 export type LogTime = { night: number } | { day: number };
 
 /** What the action showed the narrator (check answers, cards shown, failures). */
-export type ActionResult = Pick<ActionOk, 'answer' | 'group' | 'failed' | 'shownRole' | 'linked' | 'tapped'>;
+export type ActionResult = Pick<ActionOk, 'answer' | 'group' | 'failed' | 'shownRole' | 'linked' | 'tapped' | 'spread'>;
 
 export type LogEvent =
   | { kind: 'mayor'; seat: number | null; how: 'elected' | 'named' }
@@ -257,7 +257,7 @@ function apply(s: Session, c: Command): Session | SessionError {
       const out = applyNightAction(s.state, s.night, c.action);
       if (typeof out === 'string') return out;
       const result: ActionResult = {};
-      for (const key of ['answer', 'group', 'failed', 'shownRole', 'linked', 'tapped'] as const) {
+      for (const key of ['answer', 'group', 'failed', 'shownRole', 'linked', 'tapped', 'spread'] as const) {
         if (out[key] !== undefined) (result as Record<string, unknown>)[key] = out[key];
       }
       return log({ ...s, state: out.state, night: out.record }, { kind: 'nightAction', action: c.action, result });

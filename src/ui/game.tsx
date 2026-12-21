@@ -50,15 +50,15 @@ export function SeatGrid(props: {
   );
 }
 
-/** The game's top bar: back = undo one step, menu = seats and log. */
-export function GameTopBar({ title }: { title: string }) {
+/** The game's top bar: back = undo one step (or the screen's own `onBack`), menu = seats and log. */
+export function GameTopBar({ title, onBack }: { title: string; onBack?: () => void }) {
   const { t } = useNames();
   const game = useGame();
   return (
     <TopBar
       title={title}
-      backLabel={t('common.undo')}
-      onBack={game.canUndo ? () => game.back() : undefined}
+      backLabel={onBack ? t('common.back') : t('common.undo')}
+      onBack={onBack ?? (game.canUndo ? () => game.back() : undefined)}
       menuLabel={t('common.menu')}
       onMenu={() => router.push('/game/seats')}
     />

@@ -389,5 +389,6 @@ function LastResult() {
     const chosen = [act.target, act.a, act.b].filter((x): x is number => typeof x === 'number' && x >= 0);
     lines.push(chosen.length > 0 ? t('night.chosen', { names: chosen.map(name).join(', ') }) : t('common.done'));
   }
+  if (r.spread !== undefined) lines.push(t('night.spread', { name: name(r.spread) }));
   return <Note lines={lines} />;
 }

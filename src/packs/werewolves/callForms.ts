@@ -196,6 +196,7 @@ const TARGET_REFUSALS: ReadonlySet<NightError> = new Set<NightError>([
   'alreadyALover',
   'alreadyInCult',
   'alreadyPlagued',
+  'shownToWitch',
   'controlled',
 ]);
 

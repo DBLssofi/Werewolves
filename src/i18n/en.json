@@ -420,11 +420,21 @@
   "title": "Before night falls",
   "read": "Read this to the players:",
   "line1": "Close your eyes. During the night, only open them when I call your role.",
-  "line2": "Tonight’s settings: {{settings}}.",
   "nightFalls": "Night falls",
+  "rolesHint": "Tap a card to hear what it does.",
+  "previousRole": "Previous",
+  "nextRole": "Next",
+  "close": "Close",
+  "position": "{{n}} of {{total}}",
+  "rule": {
+   "timer": "Discussion",
+   "together": "{{n}} s in all",
+   "perPlayer": "{{n}} s per player",
+   "vote": "Voting",
+   "aloud": "Out loud"
+  },
   "rolesTitle": "Roles in this game",
-  "rolesCount": "{{role}} × {{n}}",
-  "rolesLine": "{{role}}: {{text}}"
+  "rolesCount": "{{role}} × {{n}}"
  },
  "night": {
   "title": "Night {{n}}",
@@ -488,6 +498,7 @@
     "thumbDown": "Thumb down: wrong"
    }
   },
+  "spread": "For you only: {{name}} caught the plague.",
   "chosen": "Chosen: {{names}}"
  },
  "forms": {
@@ -574,7 +585,7 @@
   "speaking": "The mayor chooses who speaks first and the direction. The mayor speaks last.",
   "noMayor": "No mayor: you lead the discussion.",
   "powers": "Day powers",
-  "raven": "Raven: mark a player (+2 votes)",
+  "raven": "Raven: mark a player",
   "judge": "Judge: no vote today",
   "dictator": "Dictator: coup",
   "parrot": "Echo Wolf said the word?",
@@ -582,11 +593,22 @@
   "parrotNot": "Did not say it",
   "ruleBreak": "Rule break",
   "vote": "Vote",
-  "voteTitle": "Who does each player vote for?",
   "revoteTitle": "Revote between the tied players",
-  "votesFor": "votes for",
   "penalty": "Penalty votes",
-  "totals": "Votes",
+  "startVote": "Start the vote",
+  "voteScreen": "The vote",
+  "voteProgress": "Voter {{n}} of {{total}}",
+  "whoVote": "Who does {{name}} vote for?",
+  "voteCount_one": "{{count}} vote",
+  "voteCount_other": "{{count}} votes",
+  "mayorTwice": "The mayor's vote counts twice",
+  "previousVoter": "Previous voter",
+  "backToDay": "Back to the day",
+  "summaryTitle": "All votes are in",
+  "summaryHint": "Tap a voter to change their vote.",
+  "changeVote": "Change {{name}}'s vote",
+  "wasRole": "They were the {{role}}.",
+  "inPlaceOf": "{{name}} dies in the place of {{saved}}.",
   "submit": "Count the votes",
   "defence": "{{name}} has 3 votes: defence speech?",
   "noVoteToday": "No vote today.",
@@ -686,6 +708,7 @@
   "onePotionPerNight": "Only one potion per night.",
   "noItemLeft": "No items left.",
   "alreadyALover": "Already a Lover: choose again.",
+  "shownToWitch": "The wolves already attacked this player.",
   "notShownToWitch": "The Witch can only heal the player shown to her.",
   "samePlayer": "Choose two different players.",
   "alreadyInCult": "Already in the cult.",
@@ -837,18 +860,19 @@
   "witch": {
    "name": "Witch",
    "quote": "Not all witches are evil.",
-   "text": "You have 1 healing potion and 1 poison potion for the whole game. Each night the narrator shows you who is about to die. You may heal them, poison someone, or do nothing, but only one potion per night.",
+   "text": "You have 1 healing potion and 1 poison potion for the whole game. Each night the narrator shows you who is about to die. You may heal them, poison someone else, or do nothing, but only one potion per night.",
    "script": "Witch, wake up… This player is about to die [point / crossed arms]… Do you heal them?… Do you poison someone?…",
    "sleep": "Witch, go back to sleep.",
    "brief": {
-    "tell": "The Witch has two potions for the whole game: one heals, one poisons. Each night the narrator shows her who the wolves attacked. She may heal that player, poison someone, or do nothing, but she can use only one potion per night.",
+    "tell": "The Witch has two potions for the whole game: one heals, one poisons. Each night the narrator shows her who the wolves attacked. She may heal that player, poison someone else, or do nothing, but she can use only one potion per night.",
     "do": [
      "Point at the wolves' victim the app shows you, or cross your arms if there is none.",
      "Ask: \"Do you heal them?\", then \"Do you poison someone?\" and tap her answer.",
      "Call her every night, even when both potions are used."
     ],
     "know": [
-     "She may heal herself if she is the one shown.",
+     "She may heal herself if she is the one shown. She can't poison the player she is shown.",
+     "If the Witch has the plague, the player she heals catches it too.",
      "Only the wolves' attack is shown. Other night attacks are not shown and can't be healed, and an infection shows as crossed arms.",
      "Protection stops her poison, and the poison is still used up.",
      "She is not called on a Priest night."
@@ -1303,6 +1327,7 @@
     "know": [
      "Only the pack's attack counts, and only if it isn't stopped or healed.",
      "Infected and turned players count as wolves; the Lycan and the Minion are safe hosts.",
+     "If the Guest has the plague, the host catches it too.",
      "With a Seer in the game, the Guest is only called on even nights. On a Priest night the Guest is skipped."
     ]
    }
@@ -1712,13 +1737,14 @@
    "script": "Rat, wake up… Who do you infect tonight?…",
    "sleep": "Rat, go back to sleep.",
    "brief": {
-    "tell": "Each night the Rat gives the plague to a player. Three nights later that player dies. If every other living player has the plague, the Rat wins alone.",
+    "tell": "Each night the Rat gives the plague to a player. Three nights later that player dies. The plague spreads: a sick Witch infects the player she heals, and a sick Guest infects the host. If every other living player has the plague, the Rat wins alone.",
     "do": [
      "Tap the player he points at.",
      "At dawn the app tells you who dies: \"[name] died of the plague.\""
     ],
     "know": [
      "Plagued players are not told. Nothing stops it except the Doctor.",
+     "The plague spreads: a sick Witch infects the player she heals, and a sick Guest infects the host. The app keeps track. The Rat never catches it.",
      "If the Rat dies, the plague still kills on schedule. A Priest night delays it by one night."
     ]
    }

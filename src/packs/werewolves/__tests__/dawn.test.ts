@@ -28,8 +28,9 @@ describe('basic night', () => {
     expect(r.state.players[3]?.memory.poisonUsed).toBe(true);
   });
 
-  test('a victim also poisoned dies once', () => {
-    const r = playNight(gameOf(CORE), 1, [victim(6), { kind: 'poison', seat: 3, target: 6 }]);
+  test('a victim also poisoned (by the Puppeteer: the Witch may not choose them) dies once', () => {
+    const r = playNight(gameOf([...CORE, 'puppeteer']), 1, [victim(6), { kind: 'puppet', seat: CORE.length, mode: 'poison', target: 6 }]);
+    expect(r.state.players[3]?.memory.poisonUsed).toBe(true);
     expect(r.deaths).toHaveLength(1);
   });
 });

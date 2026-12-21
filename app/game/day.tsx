@@ -5,10 +5,12 @@ import { isNoVoteDay, isParalysed, voters } from '@/packs/werewolves/day';
 import type { Command } from '@/packs/werewolves/session';
 import { useGame } from '@/state/GameStore';
 import { GameTopBar, PromptPanel, SeatGrid } from '@/ui/game';
-import { Button, Counter, Panel, Screen, Seat, Txt } from '@/ui/kit';
+import { deathsOfDay, EliminatedCards } from '@/ui/Eliminated';
+import { Button, Counter, Panel, Screen, Txt } from '@/ui/kit';
 import { space, text } from '@/ui/theme';
 import { Note, PhaseHero, ReadAloud } from '@/ui/Scroll';
 import { useNames } from '@/ui/useNames';
+import { countVotes, VoteSummary, VoteTurn, type Ballot } from '@/ui/VotePanel';
 import { parrotWord } from '@/ui/parrot';
 
 type Power = 'raven' | 'dictator' | 'ruleBreak' | null;
@@ -16,9 +18,11 @@ type Power = 'raven' | 'dictator' | 'ruleBreak' | null;
 export default function Day() {
   const game = useGame();
   const s = game.session;
-  const { t, name, error } = useNames(s?.state);
+  const { t, name, role, error } = useNames(s?.state);
   const [votes, setVotes] = useState<Record<number, number>>({});
-  const [voter, setVoter] = useState<number | null>(null);
+  /** Whose vote is asked, when it isn't simply the first missing one (going back, or changing one). */
+  const [asking, setAsking] = useState<number | null>(null);
+  const [voting, setVoting] = useState(false);
   const [pending, setPending] = useState(false);
   const [penalties, setPenalties] = useState<Record<number, number>>({});
   const [power, setPower] = useState<Power>(null);
@@ -30,11 +34,12 @@ export default function Day() {
   useEffect(() => {
     if (over) router.replace('/game/over');
   }, [over]);
-  // A new vote (revote) starts with an empty ballot.
+  // A new vote (revote) starts with an empty ballot, and opens by itself.
   const revoteKey = s?.revote?.join(',') ?? '';
   useEffect(() => {
     setVotes({});
-    setVoter(null);
+    setAsking(null);
+    setVoting(revoteKey !== '');
   }, [revoteKey]);
 
   if (!s || s.state.phase.kind !== 'day') return null;
@@ -61,23 +66,100 @@ export default function Day() {
     return true;
   };
 
-  // Running totals: real votes (mayor ×2 unless tied) for the defence threshold.
-  const real: Record<number, number> = {};
-  for (const [v, target] of Object.entries(votes)) {
-    const weight = Number(v) === state.mayorSeat && !tied.includes(Number(v)) ? 2 : 1;
-    real[target] = (real[target] ?? 0) + weight;
-  }
   const lastVote = [...s.log].reverse().find((e) => e.event.kind === 'vote');
+  const lastResult = lastVote?.event.kind === 'vote' && 'day' in lastVote.at && lastVote.at.day === day ? lastVote.event.result : null;
+  // Who the vote eliminated: the first death of the execution (the Bodyguard dies in the Prince's place).
+  const execution = [...s.log].reverse().find((e) => e.event.kind === 'execution' && 'day' in e.at && e.at.day === day)?.event;
+  const executedSeat = execution?.kind === 'execution' ? execution.deaths[0]?.seat : undefined;
   const resultText = (() => {
-    if (!lastVote || lastVote.event.kind !== 'vote' || !('day' in lastVote.at) || lastVote.at.day !== day) return null;
-    const r = lastVote.event.result;
-    if (r.kind === 'execute') return t('day.executed', { name: name(r.seat) });
-    if (r.kind === 'sheep') return t('day.sheep', { name: name(r.seat) });
-    if (r.kind === 'revote') return t('day.tie', { names: r.tied.map(name).join(', ') });
-    return t('day.noExecution');
+    if (!lastResult) return null;
+    if (lastResult.kind === 'revote') return t('day.tie', { names: lastResult.tied.map(name).join(', ') });
+    if (lastResult.kind === 'noExecution') return t('day.noExecution');
+    if (executedSeat !== undefined && executedSeat !== lastResult.seat) return t('day.inPlaceOf', { name: name(executedSeat), saved: name(lastResult.seat) });
+    return t(lastResult.kind === 'sheep' ? 'day.sheep' : 'day.executed', { name: name(lastResult.seat) });
   })();
+  const deaths = deathsOfDay(s.log, day);
+  const deathLines = deaths.map((d) => {
+    const line = d.seat === executedSeat && resultText ? resultText : t('dawn.died', { name: name(d.seat) });
+    return state.settings.reveal === 'revealed' ? `${line} ${t('day.wasRole', { role: role(state.players[d.seat]?.roleId ?? '') })}` : line;
+  });
 
   const blockingPrompts = s.prompts.some((p) => p.kind !== 'mayorSuccession' || p.mode === 'name');
+  const canVote = !voted && !noVote && !blockingPrompts;
+
+  if (voting && canVote) {
+    // Votes that still count: a rule break may have removed a player since they were given.
+    const ballot: Ballot = {};
+    for (const v of mustVote) {
+      const target = votes[v];
+      if (target !== undefined && state.players[target]?.alive) ballot[v] = target;
+    }
+    const voter = asking !== null && mustVote.includes(asking) ? asking : mustVote.find((v) => ballot[v] === undefined);
+    const position = voter === undefined ? mustVote.length : mustVote.indexOf(voter);
+    const back = () => (position === 0 ? setVoting(false) : setAsking(mustVote[position - 1] as number));
+    const vote = (target: number) => {
+      const next = { ...ballot, [voter as number]: target };
+      const before = countVotes(ballot, state.mayorSeat, tied)[target] ?? 0;
+      const after = countVotes(next, state.mayorSeat, tied)[target] ?? 0;
+      const defence = state.settings.voting === 'open' && state.settings.defenceSpeech && before < 3 && after >= 3;
+      setNotice(defence ? t('day.defence', { name: name(target) }) : null);
+      setVotes(next);
+      setAsking(null);
+    };
+    const count = () => {
+      const list = mustVote.map((v) => ({ voter: v, target: ballot[v] as number }));
+      if (!run({ kind: 'vote', votes: list, penalties: s.revote ? {} : penalties })) return;
+      setVotes({});
+      setPenalties({});
+      setNotice(null);
+      setAsking(null);
+      setVoting(false);
+    };
+    return (
+      <Screen
+        scrollKey={voter ?? 'summary'}
+        moon="none"
+        sky="day"
+        top={<GameTopBar title={t(s.revote ? 'day.revoteTitle' : 'day.voteScreen')} onBack={back} />}
+        bottom={
+          voter === undefined ? (
+            <Button label={t('day.submit')} onPress={count} />
+          ) : (
+            <Button kind="secondary" label={t(position === 0 ? 'day.backToDay' : 'day.previousVoter')} onPress={back} />
+          )
+        }
+      >
+        {notice && <Note lines={[notice]} />}
+        {s.revote && position === 0 && resultText && <ReadAloud label={t('common.readAloud')} lines={[resultText]} />}
+        {voter === undefined ? (
+          <VoteSummary state={state} voters={mustVote} votes={ballot} tied={tied} onEdit={setAsking} />
+        ) : (
+          <VoteTurn state={state} voter={voter} position={position} total={mustVote.length} votes={ballot} tied={tied} onVote={vote} />
+        )}
+        {voter === undefined && paralysedSeat !== undefined && !s.revote && (
+          <Panel>
+            <Txt variant="small" tone="muted">
+              {t('day.penalty')}: {name(paralysedSeat)}
+            </Txt>
+            <Counter
+              small
+              value={penalties[paralysedSeat] ?? 0}
+              min={0}
+              max={20}
+              onChange={(n) => setPenalties({ ...penalties, [paralysedSeat]: n })}
+              minusLabel={t('common.minus')}
+              plusLabel={t('common.plus')}
+            />
+          </Panel>
+        )}
+        {err && (
+          <Txt tone="accent" center>
+            {err}
+          </Txt>
+        )}
+      </Screen>
+    );
+  }
 
   return (
     <Screen moon="none" sky="day"
@@ -92,8 +174,14 @@ export default function Day() {
         />
       }
     >
-      <PhaseHero title={t('day.title', { n: day })} sunSize={96} rise="day" />
-      <ReadAloud label={t('common.readAloud')} lines={[state.mayorSeat === null ? t('day.noMayor') : t('day.speaking')]} />
+      {deaths.length === 0 && <PhaseHero title={t('day.title', { n: day })} sunSize={96} rise="day" />}
+      {deaths.length > 0 && (
+        <>
+          <EliminatedCards key={deaths.length} state={state} deaths={deaths} />
+          <ReadAloud label={t('common.readAloud')} lines={deathLines} />
+        </>
+      )}
+      {!voted && !noVote && <ReadAloud label={t('common.readAloud')} lines={[state.mayorSeat === null ? t('day.noMayor') : t('day.speaking')]} />}
       {paralysedSeat !== undefined && (
         <Txt variant="small" tone="gold">
           {t('dawn.paralysed', { name: name(paralysedSeat) })}
@@ -162,83 +250,11 @@ export default function Day() {
         </Txt>
       )}
 
-      {/* The vote */}
-      {!voted && !noVote && !blockingPrompts && (
-        <Panel>
-          <Txt style={[text.card, { fontSize: 14 }]} tone="gold">
-            {(s.revote ? t('day.revoteTitle') : t('day.voteTitle')).toUpperCase()}
-          </Txt>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: space.sm }}>
-          {mustVote.map((v) => (
-            <Seat
-              key={v}
-              seat={v}
-              name={name(v)}
-              mayor={state.mayorSeat === v ? t('seats.mayor') : undefined}
-              state={voter === v ? 'selected' : 'alive'}
-              detail={votes[v] !== undefined ? `${t('day.votesFor')} ${name(votes[v] as number)}` : undefined}
-              onPress={() => setVoter(v)}
-            />
-          ))}
-          </View>
-          {voter !== null && (
-            <>
-              <Txt style={[text.card, { fontSize: 14, marginTop: space.sm }]} tone="gold">
-                {`${name(voter)} ${t('day.votesFor')}`.toUpperCase()}
-              </Txt>
-              <SeatGrid
-                state={state}
-                picked={votes[voter] !== undefined ? [votes[voter] as number] : []}
-                only={tied.length > 0 ? tied : undefined}
-                onChange={(p) => {
-                  const target = p[0];
-                  if (target === undefined) return;
-                  const next = { ...votes, [voter]: target };
-                  setVotes(next);
-                  const nextVoter = mustVote.find((x) => next[x] === undefined);
-                  setVoter(nextVoter ?? null);
-                  if (state.settings.voting === 'open' && state.settings.defenceSpeech && (real[target] ?? 0) < 3) {
-                    const after = (real[target] ?? 0) + (voter === state.mayorSeat && !tied.includes(voter) ? 2 : 1);
-                    if (after >= 3) setNotice(t('day.defence', { name: name(target) }));
-                  }
-                }}
-                details={(seat) => (real[seat] ? `${t('day.totals')}: ${real[seat]}` : undefined)}
-              />
-            </>
-          )}
-          {paralysedSeat !== undefined && !s.revote && (
-            <View style={{ gap: space.sm }}>
-              <Txt variant="small" tone="muted">
-                {t('day.penalty')}: {name(paralysedSeat)}
-              </Txt>
-              <Counter
-                small
-                value={penalties[paralysedSeat] ?? 0}
-                min={0}
-                max={20}
-                onChange={(n) => setPenalties({ ...penalties, [paralysedSeat]: n })}
-                minusLabel={t('common.minus')}
-                plusLabel={t('common.plus')}
-              />
-            </View>
-          )}
-          <Button
-            label={t('day.submit')}
-            disabled={mustVote.some((v) => votes[v] === undefined)}
-            onPress={() => {
-              const list = mustVote.map((v) => ({ voter: v, target: votes[v] as number }));
-              if (run({ kind: 'vote', votes: list, penalties: s.revote ? {} : penalties })) {
-                setVotes({});
-                setPenalties({});
-                setNotice(null);
-              }
-            }}
-          />
-        </Panel>
-      )}
+      {/* The vote opens on its own screen, one player at a time */}
+      {canVote && <Button label={t('day.startVote')} onPress={() => setVoting(true)} />}
 
       {notice && <Note lines={[notice]} />}
-      {resultText && <ReadAloud label={t('common.readAloud')} lines={[resultText]} />}
+      {resultText && executedSeat === undefined && <ReadAloud label={t('common.readAloud')} lines={[resultText]} />}
       {err && (
         <Txt tone="accent" center>
           {err}
