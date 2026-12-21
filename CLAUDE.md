@@ -172,7 +172,7 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
 4. Arabic fully translated 2026-12-21 (`src/i18n/ar.json`, every text; development version only: `LANGUAGES`), with the right-to-left layout
    (`dir` / `direction` set in `app/_layout.tsx`) and its fonts. The user approved the style of part 1 and still has to review the rest
    (`docs/arabic-review-1.md` and `-2.md`, on the PC only); not given to players yet: ask first.
-   Names chosen by the user (2026-12-21): Alpha Wolf الذئب الأب, Cupid ملاك الحب, Dark Cupid شيطان الحب; the Lycan is المشبوه (the user asked for a name that makes sense in Arabic).
+   Names chosen by the user (2026-12-21): Alpha Wolf الذئب الأب, Cupid ملاك الحب, Dark Cupid شيطان الحب; Lycan المشبوه; the Wild Child's parent is قدوة (role model), never أب, because of الذئب الأب.
    Style: standard Arabic, the role's own gender in its lines, Western digits, no line assumes a player's gender. How it works: every text goes through
    `src/ui/AppText.tsx` (never React Native's `Text`), which drops letter spacing and sets the direction; join names with `joinNames`, take a seal's
    letter with `initial` (skips the article), write a score with `signed`, all in `src/i18n/direction.ts`; use start/end, never left/right, for anything that should mirror.
