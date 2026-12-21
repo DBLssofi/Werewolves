@@ -16,13 +16,13 @@ export const LANGUAGES: readonly Language[] = ['en', 'fr'];
 
 /**
  * The languages on the Language screen, each written in its own language (so not translated).
- * Only those in LANGUAGES can be chosen; the others are shown as coming soon.
+ * Only those in LANGUAGES can be chosen; the others are shown as coming soon. `night` is "Good night", on the card.
  */
-export const LANGUAGE_CHOICES: { code: string; name: string }[] = [
-  { code: 'en', name: 'English' },
-  { code: 'fr', name: 'Français' },
-  { code: 'de', name: 'Deutsch' },
-  { code: 'ar', name: 'العربية' },
+export const LANGUAGE_CHOICES: { code: string; name: string; night: string }[] = [
+  { code: 'en', name: 'English', night: 'Good night' },
+  { code: 'fr', name: 'Français', night: 'Bonne nuit' },
+  { code: 'de', name: 'Deutsch', night: 'Gute Nacht' },
+  { code: 'ar', name: 'العربية', night: 'ليلة سعيدة' },
 ];
 
 export function isAvailable(code: string): code is Language {

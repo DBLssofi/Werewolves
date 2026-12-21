@@ -32,9 +32,13 @@ export function RoleCard(props: {
   team?: Team;
   onPress?: () => void;
   size?: 'small' | 'large';
+  /** A width of its own instead of a size (the language cards). */
+  width?: number;
+  /** The line under the name, instead of the team. */
+  footer?: string;
   label?: string;
 }) {
-  const { w, h } = SIZES[props.size ?? 'small'];
+  const { w, h } = props.width ? { w: props.width, h: Math.round((props.width * 300) / 220) } : SIZES[props.size ?? 'small'];
   const k = w / GRID;
   const shell: ViewStyle = {
     width: w,
@@ -45,7 +49,7 @@ export function RoleCard(props: {
     overflow: 'hidden',
     backgroundColor: props.face === 'back' ? color.cardBack : color.cardFace,
   };
-  const body = props.face === 'back' ? <Back k={k} /> : <Face k={k} name={props.roleName ?? ''} team={props.team} roleId={props.roleId} />;
+  const body = props.face === 'back' ? <Back k={k} /> : <Face k={k} name={props.roleName ?? ''} team={props.team} roleId={props.roleId} footer={props.footer} />;
 
   if (!props.onPress) {
     return (
@@ -103,7 +107,7 @@ function Back({ k }: { k: number }) {
   );
 }
 
-function Face({ k, name, team, roleId }: { k: number; name: string; team?: Team; roleId?: string }) {
+function Face({ k, name, team, roleId, footer }: { k: number; name: string; team?: Team; roleId?: string; footer?: string }) {
   const { t } = useTranslation();
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
   const seal = 104 * k;
@@ -179,10 +183,14 @@ function Face({ k, name, team, roleId }: { k: number; name: string; team?: Team;
           {name}
         </Text>
       </View>
-      {team && (
-        <Text style={[styles.mark, { bottom: 18 * k, fontSize: Math.max(7, 10 * k), letterSpacing: 3 * k, color: color.cardInk }]}>
-          {t(`card.team.${team}`).toUpperCase()}
-        </Text>
+      {footer ? (
+        <Text style={[styles.mark, { bottom: 16 * k, fontSize: 14 * k, letterSpacing: k, color: color.cardInk }]}>{footer}</Text>
+      ) : (
+        team && (
+          <Text style={[styles.mark, { bottom: 18 * k, fontSize: Math.max(7, 10 * k), letterSpacing: 3 * k, color: color.cardInk }]}>
+            {t(`card.team.${team}`).toUpperCase()}
+          </Text>
+        )
       )}
     </>
   );

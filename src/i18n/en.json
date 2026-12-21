@@ -44,6 +44,9 @@
  },
  "language": {
   "title": "Language",
+  "heading": "Choose your language",
+  "current": "In use",
+  "choose": "Tap to choose",
   "soon": "Coming soon",
   "hint": "The app uses your phone's language when it has it."
  },

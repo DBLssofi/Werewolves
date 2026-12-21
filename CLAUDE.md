@@ -145,6 +145,8 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
   the blood moon rises with the night's name, then it fades away; it never blocks a tap. Under the dawn and day skies, `Panel`
   and `Seat` turn warm brown (`warmSurface`, `warmBorder`, `warmDeep`) instead of the night's grey.
 - Role briefings (2026-12-20, `src/ui/RoleBriefing.tsx`, texts `roles.<id>.brief.{tell, do[], know[]}`, written from the Compendium): "Tell the players" on parchment, "What you do", "Good to know". Shown on night calls (open by itself until the role has acted in an earlier night, then one tap away; the pack's also covers the Alpha and, on Night 1, the Dream Wolf), on the Hunter's shot, on the review screen (tap a tile), in All the roles, and the "tell" part in Roles in this game. Done for all 64 roles (2026-12-20); the user has not reviewed the texts of the last 49 yet.
+- Language screen (2026-12-21, `app/language.tsx`): the languages are cards dealt on the table: finished ones face up with a portrait (`PORTRAIT`)
+  and "Good night" in that language, the coming ones face down with the name on a band; the one in use has a gold frame and a tick.
 - Sentence-case labels, full-width bottom buttons.
 - The moon (`Moon` in `src/ui/kit.tsx`) is the inked moon picture `assets/images/moon.png` (512 px, rendered in Blender and
   inked like the home-screen art, 2026-12-20) with a halo drawn in code.
