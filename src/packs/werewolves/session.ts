@@ -122,8 +122,8 @@ export function newSession(game: GameState): Session {
 export type Command =
   | { kind: 'setMayor'; seat: number | null; how: 'elected' | 'named' }
   | { kind: 'nightAction'; action: NightAction }
-  | { kind: 'markWoken'; seats: number[] }
-  | { kind: 'callDone'; key: string }
+  /** The narrator finished a call. `woken`: who opened their eyes for it, crossed arms included (the Owl's answer). */
+  | { kind: 'callDone'; key: string; woken: number[] }
   | { kind: 'resolveDawn' }
   | { kind: 'ghostLetter'; seat: number; letter: string }
   | { kind: 'hunterShot'; seat: number; target: number }
@@ -263,15 +263,10 @@ function apply(s: Session, c: Command): Session | SessionError {
       return log({ ...s, state: out.state, night: out.record }, { kind: 'nightAction', action: c.action, result });
     }
 
-    case 'markWoken': {
-      if (!isNight || !s.night) return 'wrongPhase';
-      return { ...s, night: markWoken(s.night, c.seats) };
-    }
-
     case 'callDone': {
       if (!isNight || !s.night) return 'wrongPhase';
       if (s.nightDone.includes(c.key)) return s;
-      return { ...s, nightDone: [...s.nightDone, c.key] };
+      return { ...s, night: markWoken(s.night, c.woken), nightDone: [...s.nightDone, c.key] };
     }
 
     case 'resolveDawn': {

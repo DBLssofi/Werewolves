@@ -176,13 +176,13 @@ function play(seed: number, findings: Finding[], custom = false): { over: boolea
     const night = s.night!.night;
     for (let guard = 0; guard < 200; guard++) {
       const calls = currentCalls(s);
-      const todo: { key: string; callId: string; seat: number | undefined; acting: boolean; step: number; restriction?: string }[] = [];
+      const todo: { key: string; callId: string; seat: number | undefined; acting: boolean; woken: number[]; step: number; restriction?: string }[] = [];
       for (const call of calls) {
-        if (call.aloudOnly) todo.push({ key: callKey(call), callId: call.callId, seat: undefined, acting: false, step: call.step });
-        else if (call.callId === 'pack') todo.push({ key: callKey(call), callId: 'pack', seat: call.acting[0], acting: call.acting.length > 0, step: call.step, restriction: call.restriction });
+        if (call.aloudOnly) todo.push({ key: callKey(call), callId: call.callId, seat: undefined, acting: false, woken: [], step: call.step });
+        else if (call.callId === 'pack') todo.push({ key: callKey(call), callId: 'pack', seat: call.acting[0], acting: call.acting.length > 0, woken: [...call.acting, ...call.crossed], step: call.step, restriction: call.restriction });
         else {
-          for (const seat of call.acting) todo.push({ key: callKey(call, seat), callId: call.callId, seat, acting: true, step: call.step });
-          for (const seat of call.crossed) todo.push({ key: callKey(call, seat), callId: call.callId, seat, acting: false, step: call.step });
+          for (const seat of call.acting) todo.push({ key: callKey(call, seat), callId: call.callId, seat, acting: true, woken: [seat], step: call.step });
+          for (const seat of call.crossed) todo.push({ key: callKey(call, seat), callId: call.callId, seat, acting: false, woken: [seat], step: call.step });
         }
         for (const seat of call.acting) if (!s.state.players[seat]!.alive) note('deadActs', `night ${night}: P${seat} (${s.state.players[seat]!.roleId}) wakes for ${call.callId}`);
       }
@@ -241,9 +241,8 @@ function play(seed: number, findings: Finding[], custom = false): { over: boolea
             if (again.seats.length) run({ kind: 'nightAction', action: toAction(form.id, item.seat, [pick(rng, again.seats)]) });
           }
         }
-        run({ kind: 'markWoken', seats: [item.seat] });
       }
-      run({ kind: 'callDone', key: item.key });
+      run({ kind: 'callDone', key: item.key, woken: item.woken });
     }
     // Before dawn: who the Witch would be shown must die if nothing else saves them.
     const shown = witchSees(s.state, s.night!);

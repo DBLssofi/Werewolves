@@ -90,10 +90,8 @@ function Night() {
   const night = s.night.night;
   const state = s.state;
 
-  const finish = (seats: number[]) => {
-    if (seats.length > 0) game.run({ kind: 'markWoken', seats });
-    game.run({ kind: 'callDone', key: itemKey });
-  };
+  // One command for both: a second `run` in the same tap would start from the old game and lose the first.
+  const finish = (woken: number[]) => game.run({ kind: 'callDone', key: itemKey, woken });
 
   // ── all calls done ──
   if (!item) {

@@ -272,6 +272,25 @@ describe('calls', () => {
   });
 });
 
+describe('the Owl', () => {
+  test('is told who was woken: finishing a call also records who opened their eyes, in the same step', () => {
+    const s0 = newSession(gameOf([...CORE, 'owl']));
+    const s = run(s0, [
+      { kind: 'callDone', key: 'salvator', woken: [4] },
+      { kind: 'callDone', key: 'pack', woken: [0, 1] },
+      { kind: 'callDone', key: 'aloud', woken: [] },
+    ]);
+    const seen = (target: number) => {
+      const last = run(s, [{ kind: 'nightAction', action: { kind: 'owlCheck', seat: 8, target } }]).log.at(-1)!.event;
+      return last.kind === 'nightAction' ? last.result.answer : undefined;
+    };
+    expect([0, 1, 4].map(seen)).toEqual(['thumbUp', 'thumbUp', 'thumbUp']);
+    expect([2, 6].map(seen)).toEqual(['thumbDown', 'thumbDown']);
+    // One tap on Next is one step back.
+    expect(undo(run(s0, [{ kind: 'callDone', key: 'salvator', woken: [4] }])).night?.woken).toEqual([]);
+  });
+});
+
 describe('a call that already has its choice', () => {
   const callOf = (s: Session, id: string) => currentCalls(s).find((c) => c.callId === id)!;
   const reload = (s: Session) => loadSession(saveSession(s)) as Session;

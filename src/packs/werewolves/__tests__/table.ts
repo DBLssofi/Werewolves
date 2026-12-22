@@ -79,7 +79,7 @@ export class Table {
     const reachedIds = new Set<string>();
     const results: Record<string, ActionResult[]> = {};
     for (let guard = 0; guard < 300; guard++) {
-      const todo: { key: string; callId: string; seat: number | undefined; acting: boolean; restriction?: string }[] = [];
+      const todo: { key: string; callId: string; seat: number | undefined; acting: boolean; woken: number[]; restriction?: string }[] = [];
       const now = currentCalls(this.s);
       // A call that is gone before the narrator reaches it (its holder was robbed, blocked for good...) never woke anyone.
       for (const [id] of seen) if (!reachedIds.has(id) && !now.some((c) => `${c.step}:${c.callId}` === id)) seen.delete(id);
@@ -89,12 +89,12 @@ export class Table {
         const reached = [callKey(call), ...[...call.acting, ...call.crossed].map((x) => callKey(call, x))].some((k) => this.s.nightDone.includes(k));
         if (reached) reachedIds.add(id);
         else seen.set(id, { callId: call.callId, acting: [...call.acting], crossed: [...call.crossed], restriction: call.restriction });
-        if (call.aloudOnly) todo.push({ key: callKey(call), callId: call.callId, seat: undefined, acting: false });
+        if (call.aloudOnly) todo.push({ key: callKey(call), callId: call.callId, seat: undefined, acting: false, woken: [] });
         else if (call.callId === 'pack')
-          todo.push({ key: callKey(call), callId: 'pack', seat: call.acting[0], acting: call.acting.length > 0, restriction: call.restriction });
+          todo.push({ key: callKey(call), callId: 'pack', seat: call.acting[0], acting: call.acting.length > 0, woken: [...call.acting, ...call.crossed], restriction: call.restriction });
         else {
-          for (const seat of call.acting) todo.push({ key: callKey(call, seat), callId: call.callId, seat, acting: true });
-          for (const seat of call.crossed) todo.push({ key: callKey(call, seat), callId: call.callId, seat, acting: false });
+          for (const seat of call.acting) todo.push({ key: callKey(call, seat), callId: call.callId, seat, acting: true, woken: [seat] });
+          for (const seat of call.crossed) todo.push({ key: callKey(call, seat), callId: call.callId, seat, acting: false, woken: [seat] });
         }
       }
       const item = todo.find((t) => !this.s.nightDone.includes(t.key));
@@ -110,9 +110,8 @@ export class Table {
           const list = left.get(item.callId)!;
           list.splice(list.indexOf(act), 1);
         }
-        this.run({ kind: 'markWoken', seats: [item.seat] });
       }
-      this.run({ kind: 'callDone', key: item.key });
+      this.run({ kind: 'callDone', key: item.key, woken: item.woken });
     }
     const unused = [...left.entries()].filter(([, v]) => v.length > 0);
     if (unused.length) throw new Error(`night ${night}: never offered: ${unused.map(([k, v]) => `${k}:${v.map((x) => x.form)}`).join(', ')}`);
