@@ -9,6 +9,7 @@ import { DEFAULT_SETTINGS } from '@/engine/types';
 import { callSpec, targetChoices, toAction } from '../callForms';
 import { foolOffer, witchSees } from '../nightActions';
 import { getRole, ROLES } from '../roles';
+import { dawnComment, nightComment } from '../comments';
 import { callKey, currentCalls, dispatch, loadSession, newSession, saveSession, type Command, type Session } from '../session';
 import { voters } from '../day';
 
@@ -136,6 +137,9 @@ function play(seed: number, findings: Finding[], custom = false): { over: boolea
       // Save and load gives the same game.
       const back = loadSession(saveSession(out));
       if (typeof back === 'string' || JSON.stringify({ ...back, past: [] }) !== JSON.stringify({ ...out, past: [] })) note('save', `after ${c.kind}`);
+      // DBLS's remarks only name players of this game.
+      for (const r of [nightComment(out), dawnComment(out)])
+        if (r && [r.actor, r.target].some((x) => x !== undefined && !out.state.players[x])) note('remark', `${r.id} names nobody`);
       s = out;
     }
     return out;

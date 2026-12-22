@@ -4,12 +4,14 @@ import { View } from 'react-native';
 import type { NightCall } from '@/engine/night';
 import { joinNames } from '@/i18n/direction';
 import { callSpec, targetChoices, toAction, type CallForm, type TargetChoices } from '@/packs/werewolves/callForms';
+import { nightComment } from '@/packs/werewolves/comments';
 import { MEM } from '@/packs/werewolves/memory';
 import { actingRole, foolOffer, witchSees } from '@/packs/werewolves/nightActions';
 import { roleLinks } from '@/packs/werewolves/roleChange';
 import { callKey, currentCalls, currentTaps, type Session } from '@/packs/werewolves/session';
 import { useGame } from '@/state/GameStore';
 import { GameTopBar, SeatGrid } from '@/ui/game';
+import { DblsAside } from '@/ui/Dbls';
 import { CallHero, Nightfall, Note, ReadAloud, SleepSheet } from '@/ui/Scroll';
 import { Button, Moon, Panel, Screen, Txt } from '@/ui/kit';
 import { color, space, text } from '@/ui/theme';
@@ -391,5 +393,10 @@ function LastResult() {
     lines.push(chosen.length > 0 ? t('night.chosen', { names: joinNames(chosen.map(name)) }) : t('common.done'));
   }
   if (r.spread !== undefined) lines.push(t('night.spread', { name: name(r.spread) }));
-  return <Note lines={lines} />;
+  return (
+    <>
+      <Note lines={lines} />
+      <DblsAside session={s} comment={nightComment(s)} />
+    </>
+  );
 }

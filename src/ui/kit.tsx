@@ -412,16 +412,29 @@ export function Seat(props: {
 }
 
 /** Press and hold to see something privately; it hides again on release. */
-export function HoldToReveal(props: { hint: string; children: ReactNode }) {
+export function HoldToReveal(props: { hint: string; children: ReactNode; onSeen?: () => void }) {
   const [open, setOpen] = useState(false);
   return (
-    <Pressable onPressIn={() => setOpen(true)} onPressOut={() => setOpen(false)} accessibilityRole="button" accessibilityLabel={props.hint} style={styles.hold}>
-      {open ? props.children : <RoleCard face="back" size="large" />}
-      {!open && (
-        <Txt variant="label" tone="muted" center style={{ marginTop: space.lg }}>
-          {props.hint}
-        </Txt>
-      )}
+    <Pressable
+      onPressIn={() => setOpen(true)}
+      onPressOut={() => {
+        setOpen(false);
+        props.onSeen?.();
+      }}
+      accessibilityRole="button"
+      accessibilityLabel={props.hint}
+      style={styles.hold}
+    >
+      {/* The finger must rest on the Pressable itself: what is inside changes during the hold, and an iPhone never
+          reports the release of a finger whose element has left the page. */}
+      <View pointerEvents="none" style={{ alignItems: 'center' }}>
+        {open ? props.children : <RoleCard face="back" size="large" />}
+        {!open && (
+          <Txt variant="label" tone="muted" center style={{ marginTop: space.lg }}>
+            {props.hint}
+          </Txt>
+        )}
+      </View>
     </Pressable>
   );
 }

@@ -3,11 +3,13 @@ import { useEffect, useState } from 'react';
 import { TextInput, View } from 'react-native';
 import { joinNames } from '@/i18n/direction';
 import type { Announcement } from '@/packs/werewolves/dawn';
+import { dawnComment } from '@/packs/werewolves/comments';
 import { ghostsAtDawn } from '@/packs/werewolves/nightPlan';
 import { useGame } from '@/state/GameStore';
 import { GameTopBar, PromptPanel } from '@/ui/game';
 import { Button, Panel, Screen, Txt } from '@/ui/kit';
 import { color, radius, space, text } from '@/ui/theme';
+import { DblsAside } from '@/ui/Dbls';
 import { Note, PhaseHero, ReadAloud } from '@/ui/Scroll';
 import { useNames } from '@/ui/useNames';
 
@@ -110,6 +112,7 @@ export default function Dawn() {
         );
       })}
       <ReadAloud label={t('common.readAloud')} lines={announcements.flatMap(line)} />
+      <DblsAside session={s} comment={dawnComment(s)} />
       {err && (
         <Txt tone="accent" center>
           {err}

@@ -1,0 +1,1997 @@
+{
+  "ui": {
+    "name": "DBLS",
+    "ask": "Ask DBLS",
+    "hint": "Want to know more?",
+    "close": "Close",
+    "next": "Tap to continue",
+    "end": "Tap to close",
+    "count": "{{n}} of {{total}}",
+    "onlyYou": "DBLS, only for you"
+  },
+  "comments": {
+    "loversCross": "Ooh, the game just got more interesting! {{actor}} and {{target}} are on different teams. They're a new team now, and they win if they're the last two alive.",
+    "loversWolves": "{{actor}} and {{target}}, two wolves in love! So if the village finds one, the other one goes too. Hehehe.",
+    "loversSame": "{{actor}} and {{target}}, how sweet! They're on the same team, so for now they still win with it.",
+    "infect": "Uh-oh, an infection! If nothing stops it, {{target}} is a wolf by morning, and nobody will notice.",
+    "packCat": "Haha, the wolves picked the Cat! If that attack lands, somebody gets scratched.",
+    "packCursed": "Of all people, they chose the Cursed! If nothing stops it, the wolves don't get a victim, they get a new friend.",
+    "packDiseased": "The wolves chose the Diseased. Oh, I hope they brought tissues for tomorrow night.",
+    "packPrince": "They're attacking the Prince, who can't be killed at night. Good luck, wolves!",
+    "packSeer": "Oh no, they found the Seer! Do they even know? Keep a straight face.",
+    "girlCaught": "Caught peeking! Poor {{target}}. What did I say? Quick and small…",
+    "seerFound": "Bingo! {{target}} really is a wolf. Now let's see if anyone listens tomorrow.",
+    "seerFooled": "Shhh… {{target}} is a wolf, but the thumb went up. This is going to be fun.",
+    "seerLycan": "Poor {{target}}! Just an innocent Lycan, and tomorrow someone will be very sure it's a wolf.",
+    "mysticFound": "Ouch, the Mystic Wolf just found the Seer. {{target}}, sleep well while you can.",
+    "poisonWolf": "Wow, good nose! That poison is going to a wolf.",
+    "poisonFriend": "Oh no… {{target}} is one of the good ones. Don't let your face show it!",
+    "strikeWolf": "Great aim! {{target}} really is a wolf.",
+    "strikeFriend": "Oh no, {{target}} is on the village's side! Stay calm, you saw nothing.",
+    "loneBetrayal": "The Lonely Wolf is hunting the pack! With friends like that…",
+    "trapWolf": "Haha, the trap is on a real wolf! What a guess.",
+    "visitWolf": "Knock knock… {{actor}} is visiting a wolf. That's the wrong door!",
+    "paralyseSelf": "Look at that, {{actor}} is the wolf and tomorrow's poor victim. Everyone will feel sorry. Genius.",
+    "jailSeer": "The Seer is spending the night in jail. Safe, but no answers tonight.",
+    "faceWolf": "Surprise! {{actor}} just became a wolf. The village has no idea.",
+    "marryWolf": "The Lady married a wolf! If something happens to {{target}}, she becomes that wolf.",
+    "fatherWolf": "The Wild Child looks up to a wolf. If the village gets {{target}}, another wolf is born!",
+    "clientWolf": "The Lawyer has a wolf for a client! That's going to be a fun speech.",
+    "cultClose": "Careful! Only one living player is still outside the cult. This could end soon.",
+    "plagueClose": "Only one player is still healthy. The Rat is very close to winning alone!",
+    "dawnNobody": "The wolves went hunting and nobody died! You know why, they don't. Just smile.",
+    "dawnMany": "What a night! Give them a moment, and read it slowly. They'll love the drama.",
+    "lastWolf": "Only one wolf is left: {{target}}. Watch how the accusations go today!",
+    "wolvesClose": "It's getting tight: one more wrong step and the wolves could win. Don't let it show!"
+  },
+  "roles": {
+    "villager": [
+      {
+        "face": "wave",
+        "text": "Hey, I'm DBLS!"
+      },
+      {
+        "face": "point",
+        "text": "You're a Villager. No powers, but don't be sad: your voice and your vote win games."
+      },
+      {
+        "face": "open",
+        "text": "Listen, talk, and vote out the wolves. You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "think",
+        "text": "My tip? Remember who accused whom. Wolves often protect each other."
+      },
+      {
+        "face": "wink",
+        "text": "And you may say \"I'm just a plain villager\". Sadly, the wolves can say it too…"
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say any other role out loud about yourself, or you're out!"
+      }
+    ],
+    "werewolf": [
+      {
+        "face": "evil",
+        "text": "Hehehe… you're a werewolf!"
+      },
+      {
+        "face": "calm",
+        "text": "Hey, hey, don't stress out. Breathe."
+      },
+      {
+        "face": "shy",
+        "text": "In my first game as a werewolf, my stress gave me away and I got eliminated, haha."
+      },
+      {
+        "face": "point",
+        "text": "Every night you wake up with your pack and choose a victim together."
+      },
+      {
+        "face": "open",
+        "text": "You win once there are at least as many wolves as everyone else."
+      },
+      {
+        "face": "whisper",
+        "text": "Don't stare at your wolf friends in the morning…"
+      },
+      {
+        "face": "evil",
+        "text": "…and accuse one of them now and then. You'll look so innocent!"
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "alpha_wolf": [
+      {
+        "face": "proud",
+        "text": "Bow down, everyone, the boss is here! You're the Alpha Wolf."
+      },
+      {
+        "face": "point",
+        "text": "You hunt with the pack. And once per game, you can infect the victim instead of killing them."
+      },
+      {
+        "face": "evil",
+        "text": "They secretly become a wolf and keep their power. Your narrator may allow it more than once!"
+      },
+      {
+        "face": "open",
+        "text": "You win once there are at least as many wolves as everyone else."
+      },
+      {
+        "face": "whisper",
+        "text": "Infect someone the village already trusts…"
+      },
+      {
+        "face": "shy",
+        "text": "A friend of mine got infected once. We believed every word he said, and we lost, haha."
+      },
+      {
+        "face": "wink",
+        "text": "And the Seer still sees an infected player as innocent. Delicious."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "dark_wolf": [
+      {
+        "face": "whisper",
+        "text": "Shhh… you're the Dark Wolf."
+      },
+      {
+        "face": "laugh",
+        "text": "Finally, someone who can make that one loud friend shut up!"
+      },
+      {
+        "face": "point",
+        "text": "You hunt with the pack. Then you wake again and paralyse one player: tomorrow they can't speak or vote."
+      },
+      {
+        "face": "calm",
+        "text": "Just never the same player two nights in a row."
+      },
+      {
+        "face": "open",
+        "text": "You win once there are at least as many wolves as everyone else."
+      },
+      {
+        "face": "evil",
+        "text": "My favourite nasty trick: paralyse yourself! Nobody suspects the poor victim."
+      },
+      {
+        "face": "think",
+        "text": "Or silence the player who is starting to figure you out."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "seer": [
+      {
+        "face": "think",
+        "text": "Oh, I see… you're the Seer!"
+      },
+      {
+        "face": "laugh",
+        "text": "Get it? I see? Okay, okay, I'll stop."
+      },
+      {
+        "face": "point",
+        "text": "At night, point at someone. Thumb down means wolf, thumb up means not a wolf."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "whisper",
+        "text": "Don't show off what you know on day one, or you'll be the wolves' next dinner."
+      },
+      {
+        "face": "think",
+        "text": "And don't trust your eyes 100%. The Sneaky Wolf and infected players look innocent…"
+      },
+      {
+        "face": "sad",
+        "text": "…and the poor Lycan looks like a wolf."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "witch": [
+      {
+        "face": "shout",
+        "text": "BURN THE WITCH!"
+      },
+      {
+        "face": "laugh",
+        "text": "Haha, I'm joking, chill… you're one of the good ones."
+      },
+      {
+        "face": "point",
+        "text": "You have two potions for the whole game: one saves, one kills. Only one per night."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "think",
+        "text": "If you're shown a victim, they weren't a wolf that night. You can almost trust them!"
+      },
+      {
+        "face": "whisper",
+        "text": "A friend I trusted once asked me to poison the mayor. So I did…"
+      },
+      {
+        "face": "shock",
+        "text": "…and my friend had been infected! We lost, haha."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "salvator": [
+      {
+        "face": "proud",
+        "text": "Look at you, with your halo and everything! You're the Salvator, everybody's guardian angel."
+      },
+      {
+        "face": "point",
+        "text": "Each night, protect one player from all harm. It can be you!"
+      },
+      {
+        "face": "calm",
+        "text": "But never the same player two nights in a row."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "think",
+        "text": "Ask yourself: if I were a wolf, who would I eat tonight? Protect them."
+      },
+      {
+        "face": "wink",
+        "text": "You're never told if you saved someone. But a morning without a victim? Maybe that was you, hero."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "hunter": [
+      {
+        "face": "scared",
+        "text": "Ooh, nobody wants to mess with you! You're the Hunter."
+      },
+      {
+        "face": "point",
+        "text": "When you're eliminated, you must shoot another player right away, and they're out too."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "think",
+        "text": "Always have a name ready. You don't want to panic with a crossbow in your hands."
+      },
+      {
+        "face": "whisper",
+        "text": "Hint that getting rid of you is a bad idea. Wolves hate surprises."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "apprentice_seer": [
+      {
+        "face": "whisper",
+        "text": "Psst, student! You're the Apprentice Seer."
+      },
+      {
+        "face": "laugh",
+        "text": "No homework, I promise."
+      },
+      {
+        "face": "point",
+        "text": "While the Seer lives, you sleep. If the Seer is eliminated, you become the new Seer."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "wink",
+        "text": "Until then, be boring. Boring people live longer."
+      },
+      {
+        "face": "think",
+        "text": "Listen for someone who seems to know things. If they fall, you can carry on their work."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "beholder": [
+      {
+        "face": "laugh",
+        "text": "You know a secret, you know a secret! You're the Beholder."
+      },
+      {
+        "face": "point",
+        "text": "On the first night, you're shown who the Seer is."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "think",
+        "text": "When the Seer hints at something, listen! And help the village believe it."
+      },
+      {
+        "face": "whisper",
+        "text": "But don't defend the Seer too loudly, or the wolves will understand why."
+      },
+      {
+        "face": "laugh",
+        "text": "And please, stop staring!"
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "aura_seer": [
+      {
+        "face": "calm",
+        "text": "Mmm, I sense a beautiful energy in you… you're the Aura Seer!"
+      },
+      {
+        "face": "point",
+        "text": "Each night, point at someone. Thumb up: they have a special ability. Thumb down: they don't."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "stop",
+        "text": "Careful, this doesn't find wolves! A plain Werewolf has no ability, and the Seer does."
+      },
+      {
+        "face": "think",
+        "text": "Someone says \"I'm just a plain villager\", but you saw a thumb up? They're hiding something."
+      },
+      {
+        "face": "wink",
+        "text": "It could be something good, though."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "pi": [
+      {
+        "face": "think",
+        "text": "Put on your long coat, detective: you're the P.I.!"
+      },
+      {
+        "face": "point",
+        "text": "On nights 1, 3, 5 and so on, point at a player."
+      },
+      {
+        "face": "think",
+        "text": "You learn if there's at least one wolf among them and their two neighbours."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "proud",
+        "text": "Thumb up is great news: three players cleared at once!"
+      },
+      {
+        "face": "think",
+        "text": "Thumb down? Next time, move one seat over and see if the answer changes."
+      },
+      {
+        "face": "sad",
+        "text": "The Lycan can fool you: he counts as a wolf here."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "lycan": [
+      {
+        "face": "shock",
+        "text": "Oh no, you drank the weird potion, didn't you? You're the Lycan."
+      },
+      {
+        "face": "point",
+        "text": "You're a good villager, but the Seer, the P.I. and the Bear all take you for a wolf."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "calm",
+        "text": "If someone is suddenly very sure about you, don't panic. That's what a wolf would do."
+      },
+      {
+        "face": "wink",
+        "text": "Make friends early. You'll need people who believe you."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "mason": [
+      {
+        "face": "whisper",
+        "text": "Secret handshake time! You're a Mason, and you're not alone."
+      },
+      {
+        "face": "point",
+        "text": "On the first night, you wake up and see the other Masons."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "proud",
+        "text": "It's a gift to know someone is good. Listen to each other!"
+      },
+      {
+        "face": "whisper",
+        "text": "Just don't make it obvious."
+      },
+      {
+        "face": "think",
+        "text": "And stay a little careful: a Mason can be infected later, and nobody will tell you."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "little_girl": [
+      {
+        "face": "shock",
+        "text": "Aren't you supposed to be in bed? You're the Little Girl!"
+      },
+      {
+        "face": "point",
+        "text": "While the wolves are awake, you may secretly open your eyes. You're the only one who can!"
+      },
+      {
+        "face": "scared",
+        "text": "But if a wolf catches you, you become their victim."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "stop",
+        "text": "Only peek during the wolves' turn. At any other moment it's cheating, and you're out."
+      },
+      {
+        "face": "whisper",
+        "text": "Quick and small! One name is enough. Greedy eyes get eaten."
+      },
+      {
+        "face": "wink",
+        "text": "And in the morning, don't look like someone who saw a monster."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "bear": [
+      {
+        "face": "shout",
+        "text": "GRRRR!"
+      },
+      {
+        "face": "laugh",
+        "text": "Sorry, I always wanted to say that. You're the Bear!"
+      },
+      {
+        "face": "point",
+        "text": "You don't have to do anything. Every morning, the narrator says if the bear growls."
+      },
+      {
+        "face": "scared",
+        "text": "If it does, a wolf is sitting right next to you!"
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "think",
+        "text": "If a neighbour falls and the growling stops, you probably found your wolf."
+      },
+      {
+        "face": "sad",
+        "text": "But a Lycan next to you makes you growl too."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "owl": [
+      {
+        "face": "wave",
+        "text": "Hoo-hoo's there?"
+      },
+      {
+        "face": "laugh",
+        "text": "Haha, sorry. You're the Owl!"
+      },
+      {
+        "face": "point",
+        "text": "Each night, point at someone. You learn if they were woken up tonight."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "calm",
+        "text": "Waking up isn't a crime: many good roles do it too."
+      },
+      {
+        "face": "think",
+        "text": "But if a \"plain villager\" was up in the middle of the night… hmm, interesting."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "prince": [
+      {
+        "face": "proud",
+        "text": "Your Highness! You're the Prince."
+      },
+      {
+        "face": "point",
+        "text": "No attack at night can kill you. You can sleep like a baby."
+      },
+      {
+        "face": "scared",
+        "text": "Only the day is dangerous: the vote, the Hunter's shot or the Dictator."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "think",
+        "text": "Your enemy isn't the wolves, it's a village that doesn't trust you. Be nice at the table!"
+      },
+      {
+        "face": "wink",
+        "text": "And be brave in the debate. The wolves can't kill you for it tonight."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "musketeer": [
+      {
+        "face": "shout",
+        "text": "En garde!"
+      },
+      {
+        "face": "proud",
+        "text": "You're the Musketeer, one heartbeat away from the crown."
+      },
+      {
+        "face": "point",
+        "text": "On the first night, you learn who the Prince is. If he's eliminated, you become the new Prince."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "think",
+        "text": "You know someone good from the start. That's worth a lot!"
+      },
+      {
+        "face": "whisper",
+        "text": "Defend him when the village gets silly, but don't be too obvious about it."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "bodyguard": [
+      {
+        "face": "proud",
+        "text": "Sunglasses on, earpiece in. You're the Bodyguard!"
+      },
+      {
+        "face": "point",
+        "text": "On the first night, you learn who the Prince is."
+      },
+      {
+        "face": "scared",
+        "text": "If he's about to be voted out, shot, or hit by the Dictator, you're eliminated instead."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "think",
+        "text": "So every vote against the Prince is a vote against you. Defend him well!"
+      },
+      {
+        "face": "laugh",
+        "text": "It works by itself, once. No need to jump in front of anyone, so please stay in your chair."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "knight": [
+      {
+        "face": "proud",
+        "text": "Shiny armour, big heart… you're the Knight!"
+      },
+      {
+        "face": "point",
+        "text": "Each night, guard another player. If they're attacked, the attack hits you instead."
+      },
+      {
+        "face": "calm",
+        "text": "But never the same player two nights in a row."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "sad",
+        "text": "Guard someone who matters more to the village than you do. Yes, that hurts, I know."
+      },
+      {
+        "face": "shock",
+        "text": "And if the wolves try to infect the player you guard, you're the one who gets infected!"
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "forger": [
+      {
+        "face": "proud",
+        "text": "Clang, clang! You're the Forger, and business is good tonight."
+      },
+      {
+        "face": "point",
+        "text": "At night, you can make a shield or a sword and give it to another player."
+      },
+      {
+        "face": "calm",
+        "text": "Usually you have one of each. They work from the next night."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "think",
+        "text": "A shield stops one attack. A sword is one kill for whoever holds it…"
+      },
+      {
+        "face": "scared",
+        "text": "…so please don't give the sword to a wolf! Wait until you really trust someone."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "priest": [
+      {
+        "face": "calm",
+        "text": "Bless you, my child! You're the Priest."
+      },
+      {
+        "face": "point",
+        "text": "Once per game, but not on the first night, you can pray. That night, nobody can be killed."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "think",
+        "text": "A quiet night gives the village one more day to think. Keep it for when things look bad."
+      },
+      {
+        "face": "wink",
+        "text": "But don't wait forever: a prayer you never say helps nobody."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "warden": [
+      {
+        "face": "proud",
+        "text": "You have the keys, boss! You're the Warden."
+      },
+      {
+        "face": "point",
+        "text": "Each night, lock someone in jail. They can't use their power, but nothing can hurt them."
+      },
+      {
+        "face": "calm",
+        "text": "Never the same player two nights in a row."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "think",
+        "text": "Lock up someone suspicious to stop them, or someone important to keep them safe."
+      },
+      {
+        "face": "shy",
+        "text": "But a good player in your jail loses their night too. Sorry, Seer!"
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "wise": [
+      {
+        "face": "calm",
+        "text": "Ah, wise one, we've been waiting for you. You're the Wise!"
+      },
+      {
+        "face": "point",
+        "text": "You survive the first wolf attack. If the wolves kill you later, they lose their special powers."
+      },
+      {
+        "face": "scared",
+        "text": "But if the village executes you, every villager loses theirs!"
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "stop",
+        "text": "So whatever happens, don't get voted out! Talk, explain yourself, look trustworthy."
+      },
+      {
+        "face": "wink",
+        "text": "And the wolves? Let them come. It costs them more than it costs you."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "diseased": [
+      {
+        "face": "sad",
+        "text": "Achoo! Ehm, maybe keep a little distance… you're the Diseased."
+      },
+      {
+        "face": "point",
+        "text": "If the wolves kill or infect you, they're too sick to hunt the next night."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "laugh",
+        "text": "You're the worst dinner in the village. So act tasty!"
+      },
+      {
+        "face": "whisper",
+        "text": "Don't hint too much. If the wolves guess it, they'll simply eat someone else."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "hero": [
+      {
+        "face": "proud",
+        "text": "Cue the dramatic music… you're the Hero!"
+      },
+      {
+        "face": "point",
+        "text": "Once per game, at night, you can attack a player."
+      },
+      {
+        "face": "sad",
+        "text": "You die that night too, no matter what."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "laugh",
+        "text": "You only get one, so be sure. A Hero who takes out the Seer isn't a hero, haha."
+      },
+      {
+        "face": "think",
+        "text": "If you feel the village will vote you out tomorrow, tonight is your moment."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "thug": [
+      {
+        "face": "scared",
+        "text": "Okay, okay, I don't want any trouble! You're the Thug."
+      },
+      {
+        "face": "point",
+        "text": "When one of your neighbours is eliminated, you unlock one kill. Use it on any night after that."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "calm",
+        "text": "No rush. Being angry is easy, being right is better."
+      },
+      {
+        "face": "think",
+        "text": "Your target can be protected, so a failed attack doesn't mean they're special."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "witcher": [
+      {
+        "face": "proud",
+        "text": "Grumpy face, sharp sword, zero small talk… you're the Witcher!"
+      },
+      {
+        "face": "point",
+        "text": "Once, in the first three nights, set a trap on a player. If they're a wolf, they die."
+      },
+      {
+        "face": "proud",
+        "text": "And if the wolves attack them, the attack fails and a wolf dies."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "think",
+        "text": "So trap someone very suspicious, or someone the wolves would love to eat."
+      },
+      {
+        "face": "laugh",
+        "text": "You can even trap yourself. Come on, wolves, bite me!"
+      },
+      {
+        "face": "calm",
+        "text": "Don't forget: after night 3 it's too late."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "dictator": [
+      {
+        "face": "shout",
+        "text": "All rise! You're the Dictator!"
+      },
+      {
+        "face": "laugh",
+        "text": "Democracy is so overrated."
+      },
+      {
+        "face": "point",
+        "text": "Once per game, before the vote, stand up, say \"I take power\" and point at someone."
+      },
+      {
+        "face": "scared",
+        "text": "If they're a wolf, they're out and you become mayor. If not, you're both out. No vote that day."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "stop",
+        "text": "So be really, really sure. This is a terrible way to be wrong."
+      },
+      {
+        "face": "think",
+        "text": "The Minion and the Lycan don't count as wolves here, even if they look like it."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "guest": [
+      {
+        "face": "wave",
+        "text": "Knock knock! You're the Guest. I hope you brought snacks."
+      },
+      {
+        "face": "point",
+        "text": "At night, visit another player. With a Seer in the game, you only visit on even nights."
+      },
+      {
+        "face": "scared",
+        "text": "If your host is a wolf, you die. If the wolves attack you or your host, you both die."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "whisper",
+        "text": "Here's my trick: vote for the player you'll visit tonight, and make sure people notice."
+      },
+      {
+        "face": "think",
+        "text": "If you die alone, they have their clue: your host was probably a wolf!"
+      },
+      {
+        "face": "wink",
+        "text": "And if you survive, your old votes show who was safe when you visited."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "lawyer": [
+      {
+        "face": "shout",
+        "text": "Objection!"
+      },
+      {
+        "face": "laugh",
+        "text": "Haha, I love this one. You're the Lawyer."
+      },
+      {
+        "face": "point",
+        "text": "On the first night, choose two clients. If both are eliminated, you go down with them, and you lose."
+      },
+      {
+        "face": "open",
+        "text": "Otherwise you win with the village."
+      },
+      {
+        "face": "think",
+        "text": "Your only weapon is your mouth, so argue! But not so hard that you look like a wolf."
+      },
+      {
+        "face": "shy",
+        "text": "Your client might actually be a wolf. Awkward… Keep the other one alive!"
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "judge": [
+      {
+        "face": "shout",
+        "text": "Order! ORDER!"
+      },
+      {
+        "face": "proud",
+        "text": "You're the Judge."
+      },
+      {
+        "face": "point",
+        "text": "On the first night, you agree on a secret sign with the narrator."
+      },
+      {
+        "face": "calm",
+        "text": "Once per game, give the sign before the vote starts: no vote today, night falls."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "laugh",
+        "text": "Use it when the village is about to do something stupid. You'll know."
+      },
+      {
+        "face": "whisper",
+        "text": "Make sure the narrator sees it. Nobody will hear your name."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "doppelganger": [
+      {
+        "face": "shock",
+        "text": "Wait, didn't I just talk to you?"
+      },
+      {
+        "face": "laugh",
+        "text": "Oh! You're the Doppelganger."
+      },
+      {
+        "face": "point",
+        "text": "On nights 2, 4, 6 and so on, point at a player. For that night, you use their ability."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "proud",
+        "text": "When it works, you also learn who they are. Two gifts in one!"
+      },
+      {
+        "face": "think",
+        "text": "Crossed arms means it failed: maybe a wolf, a Neutral, or just someone without a night power."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "faceless_villager": [
+      {
+        "face": "wave",
+        "text": "Hello, you! Or… whoever you want to be. You're the Faceless Villager."
+      },
+      {
+        "face": "point",
+        "text": "Once, in the first three nights, point at a player and become their role."
+      },
+      {
+        "face": "evil",
+        "text": "If they're a wolf, you become a wolf too!"
+      },
+      {
+        "face": "open",
+        "text": "You win with the team of the role you become."
+      },
+      {
+        "face": "think",
+        "text": "Point at someone who seems useful, and be ready to change sides."
+      },
+      {
+        "face": "whisper",
+        "text": "A Faceless friend of mine copied a villager, and we all trusted him…"
+      },
+      {
+        "face": "shock",
+        "text": "…then he got infected and fooled the whole table! Trust is a weapon, haha."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "robber": [
+      {
+        "face": "think",
+        "text": "Hey! Has anyone seen my wallet?"
+      },
+      {
+        "face": "shock",
+        "text": "Oh. You're the Robber."
+      },
+      {
+        "face": "point",
+        "text": "Once, in the first three nights, steal a villager's role. It's yours from the next night."
+      },
+      {
+        "face": "sad",
+        "text": "And they become a plain Villager. Poor thing."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "calm",
+        "text": "If it fails, you can try again, but only until night 3."
+      },
+      {
+        "face": "think",
+        "text": "And remember who it failed on: a wolf, the Minion, a Neutral, or just someone with no ability."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "lady": [
+      {
+        "face": "proud",
+        "text": "My lady! You're the Lady, and it's time to find a husband."
+      },
+      {
+        "face": "point",
+        "text": "Once, in the first three nights, choose a husband. When he's eliminated, you take his role."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, unless his role puts you on another team."
+      },
+      {
+        "face": "wink",
+        "text": "Choose someone who looks powerful. And maybe not someone who'll live forever, hehe."
+      },
+      {
+        "face": "shock",
+        "text": "He doesn't know you're married. And if he was a wolf… surprise, so are you!"
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "fool": [
+      {
+        "face": "laugh",
+        "text": "Haha, look at that hat! You're the Fool, and you get to go shopping."
+      },
+      {
+        "face": "point",
+        "text": "You're shown three roles that aren't in the game. By the end of night 3, pick one and become it."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "think",
+        "text": "Look at what the village is missing, then choose."
+      },
+      {
+        "face": "calm",
+        "text": "Don't wait too long: after night 3 you stay a plain Villager."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "drunk": [
+      {
+        "face": "think",
+        "text": "Heyyy… how many fingers am I holding up?"
+      },
+      {
+        "face": "laugh",
+        "text": "Never mind. You're the Drunk!"
+      },
+      {
+        "face": "point",
+        "text": "You start as a plain Villager. When the first village player falls, you sober up and take their role."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "calm",
+        "text": "Until then, relax and listen."
+      },
+      {
+        "face": "sad",
+        "text": "If the first to fall is a plain Villager or the Lycan, you stay plain. Bad luck, have another drink."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "triple_face": [
+      {
+        "face": "wave",
+        "text": "Hello, hello and hello!"
+      },
+      {
+        "face": "proud",
+        "text": "You're the Triple Face, three roles for the price of one."
+      },
+      {
+        "face": "point",
+        "text": "Night 1, you're the Seer. Night 2, you're the Witch with two potions, just for that night."
+      },
+      {
+        "face": "proud",
+        "text": "From night 3 on, you're the Hunter."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "stop",
+        "text": "On night 2, use your potions or lose them. You may even use both!"
+      },
+      {
+        "face": "think",
+        "text": "From night 3, keep a name in mind for your last shot."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "cupid": [
+      {
+        "face": "laugh",
+        "text": "Awww, look who's here to spread the love! You're Cupid."
+      },
+      {
+        "face": "wink",
+        "text": "No pressure, you're only playing with people's hearts. And their lives."
+      },
+      {
+        "face": "point",
+        "text": "Once, in the first three nights, choose two players to fall in love. If one dies, the other dies too."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "whisper",
+        "text": "But if you fall in love with someone from another team, you only win together, as the last two alive."
+      },
+      {
+        "face": "think",
+        "text": "Yes, you can choose yourself. But then your life depends on your partner's."
+      },
+      {
+        "face": "evil",
+        "text": "And a wolf in love with a villager? Total chaos. I love it."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "cursed": [
+      {
+        "face": "sad",
+        "text": "Ouch, bad luck, my friend. You're the Cursed. Don't walk under any ladders today."
+      },
+      {
+        "face": "point",
+        "text": "You're a villager. But if the wolves attack you, you don't die…"
+      },
+      {
+        "face": "evil",
+        "text": "…you become one of them!"
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, or with the wolves if you become one."
+      },
+      {
+        "face": "calm",
+        "text": "For now, play as a good villager, and mean it."
+      },
+      {
+        "face": "think",
+        "text": "If you turn, people already trust you. But from then on, every check sees a wolf, even the Seer's."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "wild_child": [
+      {
+        "face": "laugh",
+        "text": "Did you comb your hair with a fork? You're the Wild Child!"
+      },
+      {
+        "face": "point",
+        "text": "On the first night, choose a father. If he's eliminated, you become a wolf."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, or with the wolves if you become one."
+      },
+      {
+        "face": "calm",
+        "text": "Want to stay good? Keep your father alive, but don't make it obvious."
+      },
+      {
+        "face": "wink",
+        "text": "Want some action? Well… choose someone who talks too much, hehe."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "ghost": [
+      {
+        "face": "shout",
+        "text": "BOO!"
+      },
+      {
+        "face": "laugh",
+        "text": "You're the Ghost. The good news: for you, dying is only the beginning."
+      },
+      {
+        "face": "point",
+        "text": "After you're eliminated, you give the village one letter every morning."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "think",
+        "text": "The first letter of a suspect's name is a good start."
+      },
+      {
+        "face": "shy",
+        "text": "Unless half the table starts with the same letter, haha."
+      },
+      {
+        "face": "calm",
+        "text": "While you're alive, remember everything. You'll have a lot of time to use it later."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "troublemaker": [
+      {
+        "face": "think",
+        "text": "Uh-oh. I know that smile. You're the Troublemaker!"
+      },
+      {
+        "face": "point",
+        "text": "Each night, you can choose two players. Any attack on one of them hits the other instead."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "evil",
+        "text": "Put a likely victim together with someone suspicious, and let the wolves bite their own friend!"
+      },
+      {
+        "face": "calm",
+        "text": "Not sure? Shake your head and do nothing. Chaos is fun, but it can kill the wrong person."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "puppeteer": [
+      {
+        "face": "evil",
+        "text": "Dance, puppets, dance!"
+      },
+      {
+        "face": "shy",
+        "text": "Ehm, sorry. You're the Puppeteer."
+      },
+      {
+        "face": "point",
+        "text": "Once per game, you take control for a night: you choose who the Seer checks, or who the Witch poisons."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "stop",
+        "text": "The poison is stronger, but there's no way back. Be sure!"
+      },
+      {
+        "face": "think",
+        "text": "Sending the Seer to your number one suspect is never a bad idea."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "raven": [
+      {
+        "face": "shout",
+        "text": "Caw!"
+      },
+      {
+        "face": "evil",
+        "text": "You're the Raven. Somebody is about to have a very bad day."
+      },
+      {
+        "face": "point",
+        "text": "Every day, just before the vote, everyone closes their eyes and you may choose a player."
+      },
+      {
+        "face": "evil",
+        "text": "They start with two votes against them."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "think",
+        "text": "Two votes can decide everything, so use them on your best suspect."
+      },
+      {
+        "face": "wink",
+        "text": "You can mark the same player day after day. Yes, it's mean. Yes, it's allowed."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "cat": [
+      {
+        "face": "wave",
+        "text": "Meow! You're the Cat. Nine lives, zero patience."
+      },
+      {
+        "face": "point",
+        "text": "If the wolves attack you, you survive."
+      },
+      {
+        "face": "evil",
+        "text": "The next night you see who the wolves are, and you take one of them down with you."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "wink",
+        "text": "You want to be attacked! Look like a delicious, important villager."
+      },
+      {
+        "face": "think",
+        "text": "Choose the wolf who worries you the most, because you only get one."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "sheep": [
+      {
+        "face": "shout",
+        "text": "Baaaa!"
+      },
+      {
+        "face": "sad",
+        "text": "You're the Sheep. Cute, fluffy, and always blamed."
+      },
+      {
+        "face": "point",
+        "text": "If a vote ends in a tie, you're executed instead, and you name the next Sheep."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "stop",
+        "text": "Ties are your enemy! Help the village agree on one name."
+      },
+      {
+        "face": "evil",
+        "text": "If you must go, pass the wool to someone you suspect. Sweet revenge."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "hoodlum": [
+      {
+        "face": "whisper",
+        "text": "Shh, I didn't see anything. You're the Hoodlum."
+      },
+      {
+        "face": "point",
+        "text": "On the first night, choose two targets. They don't know it."
+      },
+      {
+        "face": "open",
+        "text": "You win if both are eliminated and you're still alive at the end, whichever team wins."
+      },
+      {
+        "face": "stop",
+        "text": "But if someone like the Angel wins alone, you lose too."
+      },
+      {
+        "face": "think",
+        "text": "Don't push too hard against both of them, or people will wonder why."
+      },
+      {
+        "face": "wink",
+        "text": "The hard part isn't your targets, it's staying alive. Be everybody's friend."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "angel": [
+      {
+        "face": "shock",
+        "text": "Okay, this one is weird: you want them to vote you out. You're the Angel!"
+      },
+      {
+        "face": "point",
+        "text": "If the village votes you out on the first voting day, you win alone and everyone else loses."
+      },
+      {
+        "face": "open",
+        "text": "If that doesn't work, you become a plain Villager and win with the village."
+      },
+      {
+        "face": "think",
+        "text": "Be suspicious, but not too suspicious! If people smell an Angel, nobody will vote for you."
+      },
+      {
+        "face": "wink",
+        "text": "A bad excuse or a nervous laugh does wonders."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "sect_leader": [
+      {
+        "face": "proud",
+        "text": "Welcome, great leader! Nice robe. You're the Sect Leader."
+      },
+      {
+        "face": "point",
+        "text": "Every night, you secretly recruit one player into your cult. They don't know it."
+      },
+      {
+        "face": "evil",
+        "text": "You win alone when every other living player is in your cult."
+      },
+      {
+        "face": "whisper",
+        "text": "You need time, so stay alive and stay quiet."
+      },
+      {
+        "face": "think",
+        "text": "Recruit the players who will probably survive. The others leave the game anyway."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "dark_cupid": [
+      {
+        "face": "sad",
+        "text": "Love is beautiful… and then it dies."
+      },
+      {
+        "face": "evil",
+        "text": "Muahaha! You're the Dark Cupid."
+      },
+      {
+        "face": "point",
+        "text": "Once, in the first three nights, make two players fall in love. You can't choose yourself."
+      },
+      {
+        "face": "open",
+        "text": "You win if both Lovers are dead before the end, whichever team wins. Even if you're dead too!"
+      },
+      {
+        "face": "stop",
+        "text": "But if someone like the Angel wins alone, you lose too."
+      },
+      {
+        "face": "think",
+        "text": "You only need to get one of them eliminated: the other one follows."
+      },
+      {
+        "face": "whisper",
+        "text": "Choose someone the village will suspect soon. The rest is just talking."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "rat": [
+      {
+        "face": "scared",
+        "text": "Eww! I mean… hello! You're the Rat."
+      },
+      {
+        "face": "point",
+        "text": "Every night, you give someone the plague. Three days later, they die."
+      },
+      {
+        "face": "evil",
+        "text": "You win alone if every other living player carries the plague."
+      },
+      {
+        "face": "whisper",
+        "text": "The village will notice the first plague death, so look as worried as everyone else."
+      },
+      {
+        "face": "think",
+        "text": "And watch out for a Doctor, the only one who can cure your work."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "doctor": [
+      {
+        "face": "calm",
+        "text": "The doctor will see you now!"
+      },
+      {
+        "face": "laugh",
+        "text": "Oh wait, that's you. You're the Doctor."
+      },
+      {
+        "face": "point",
+        "text": "There's a Rat in this game. Each night, examine a player: if they carry the plague, you cure them."
+      },
+      {
+        "face": "open",
+        "text": "You win with the village, when the wolves are gone."
+      },
+      {
+        "face": "shy",
+        "text": "You can examine yourself too. Even doctors get sick!"
+      },
+      {
+        "face": "think",
+        "text": "Found one? Then ask yourself who would want them gone."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "lonely_wolf": [
+      {
+        "face": "sad",
+        "text": "Awww, you look like you need a hug…"
+      },
+      {
+        "face": "scared",
+        "text": "NOPE, I take it back, please don't bite! You're the Lonely Wolf."
+      },
+      {
+        "face": "point",
+        "text": "You hunt with the wolves, and they think you're one of them."
+      },
+      {
+        "face": "evil",
+        "text": "On nights 1, 3, 5 and so on, you also kill anyone you like. Even a wolf!"
+      },
+      {
+        "face": "open",
+        "text": "You win alone, as the very last player alive."
+      },
+      {
+        "face": "whisper",
+        "text": "Use the pack while it's useful, then get rid of it."
+      },
+      {
+        "face": "think",
+        "text": "Just don't kill the wolves too early. Let the village look for them instead of you."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "minion": [
+      {
+        "face": "wave",
+        "text": "Yes, master! You're the Minion, the wolves' biggest fan."
+      },
+      {
+        "face": "point",
+        "text": "You're human, but on the first night you learn who the wolves are. They don't know you!"
+      },
+      {
+        "face": "open",
+        "text": "You win when the wolves win, even if you're dead."
+      },
+      {
+        "face": "evil",
+        "text": "Every check says you're not a wolf, so people will trust you. Use it, hehe."
+      },
+      {
+        "face": "scared",
+        "text": "The wolves might eat you by accident. Show them you're on their side, very quietly."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "devil_wolf": [
+      {
+        "face": "evil",
+        "text": "Is it getting hot in here? You're the Devil Wolf!"
+      },
+      {
+        "face": "point",
+        "text": "You hunt with the pack, and you also take away a player's power."
+      },
+      {
+        "face": "calm",
+        "text": "For one night, or once for good. Your narrator knows which one you're playing."
+      },
+      {
+        "face": "open",
+        "text": "You win once there are at least as many wolves as everyone else."
+      },
+      {
+        "face": "think",
+        "text": "Someone seems to know too much? Switch them off."
+      },
+      {
+        "face": "whisper",
+        "text": "They'll notice that they were blocked, but not by whom. Keep your innocent face ready."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "dream_wolf": [
+      {
+        "face": "shy",
+        "text": "Zzz… oh, sorry, did I wake you? You're the Dream Wolf."
+      },
+      {
+        "face": "point",
+        "text": "You're a wolf, but you sleep through the hunts. The other wolves know you, but you don't know them."
+      },
+      {
+        "face": "evil",
+        "text": "When they're all gone, you wake up and hunt alone."
+      },
+      {
+        "face": "open",
+        "text": "You win once there are at least as many wolves as everyone else."
+      },
+      {
+        "face": "laugh",
+        "text": "You have the best alibi: you really were sleeping!"
+      },
+      {
+        "face": "think",
+        "text": "Play like a villager. But be careful who you accuse, it could be your own family."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "sneaky_wolf": [
+      {
+        "face": "shock",
+        "text": "Who, you? A wolf? Nooo, never!"
+      },
+      {
+        "face": "wink",
+        "text": "You're the Sneaky Wolf."
+      },
+      {
+        "face": "point",
+        "text": "You hunt with the pack, but when the Seer checks you, she sees an innocent."
+      },
+      {
+        "face": "open",
+        "text": "You win once there are at least as many wolves as everyone else."
+      },
+      {
+        "face": "proud",
+        "text": "If someone hints that you're clean, thank them and look modest."
+      },
+      {
+        "face": "scared",
+        "text": "It only works on the Seer. The P.I. and the Bear can still smell you!"
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "mystic_wolf": [
+      {
+        "face": "think",
+        "text": "Crystal ball? Check. Sharp teeth? Check."
+      },
+      {
+        "face": "evil",
+        "text": "You're the Mystic Wolf!"
+      },
+      {
+        "face": "point",
+        "text": "You hunt with the pack. Then you wake alone and point at a player: you learn if they're the Seer."
+      },
+      {
+        "face": "open",
+        "text": "You win once there are at least as many wolves as everyone else."
+      },
+      {
+        "face": "think",
+        "text": "Start with people who seem a bit too sure of themselves."
+      },
+      {
+        "face": "evil",
+        "text": "Found her? Point at her during the pack's turn. Bon appétit!"
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "parrot_wolf": [
+      {
+        "face": "wave",
+        "text": "Hello! Hello! Hello!"
+      },
+      {
+        "face": "laugh",
+        "text": "You're the Echo Wolf… Wolf… Wolf…"
+      },
+      {
+        "face": "point",
+        "text": "You hunt with the pack. And each night, you get a secret word."
+      },
+      {
+        "face": "scared",
+        "text": "Say it out loud the next day, before the vote, or you're out!"
+      },
+      {
+        "face": "open",
+        "text": "You win once there are at least as many wolves as everyone else."
+      },
+      {
+        "face": "whisper",
+        "text": "Hide the word in a normal sentence or a silly story. Don't throw it in like a brick, haha."
+      },
+      {
+        "face": "calm",
+        "text": "Say it when it's your turn to speak, and don't leave it for the last second."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "shadow_wolf": [
+      {
+        "face": "shock",
+        "text": "Woah, where did you come from? You're the Shadow Wolf."
+      },
+      {
+        "face": "point",
+        "text": "You hunt with the pack. When another wolf with a special power is eliminated, you gain that power."
+      },
+      {
+        "face": "open",
+        "text": "You win once there are at least as many wolves as everyone else."
+      },
+      {
+        "face": "think",
+        "text": "Stay in the background. The longer you live, the stronger you get."
+      },
+      {
+        "face": "sad",
+        "text": "When your friends fall, don't cry too loudly."
+      },
+      {
+        "face": "wink",
+        "text": "Or do. It's a great cover."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ],
+    "avenger_wolf": [
+      {
+        "face": "evil",
+        "text": "This time… it's personal. You're the Avenger Wolf!"
+      },
+      {
+        "face": "point",
+        "text": "You hunt with the pack. If the Witch's poison kills another wolf, you go looking for her."
+      },
+      {
+        "face": "think",
+        "text": "The next night you get two guesses. Guess right, and she's out."
+      },
+      {
+        "face": "open",
+        "text": "You win once there are at least as many wolves as everyone else."
+      },
+      {
+        "face": "think",
+        "text": "Remember who was suspicious of your friend before the poison. That's your first guess."
+      },
+      {
+        "face": "calm",
+        "text": "Until then, you're a normal wolf. Smile and wait."
+      },
+      {
+        "face": "stop",
+        "text": "One big rule: never say your role out loud, or you're out! Hinting is fine."
+      }
+    ]
+  }
+}

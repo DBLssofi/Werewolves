@@ -7,6 +7,7 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { getLocales } from 'expo-localization';
 import ar from './ar.json';
+import dblsEn from './dbls/en.json';
 import en from './en.json';
 import fr from './fr.json';
 
@@ -44,7 +45,8 @@ function deviceLanguage(): Language {
 }
 
 void i18n.use(initReactI18next).init({
-  resources: { en: { translation: en }, fr: { translation: fr }, ar: { translation: ar } },
+  // DBLS, the guide, has his own file (namespace "dbls"). He only appears in the languages that have one.
+  resources: { en: { translation: en, dbls: dblsEn }, fr: { translation: fr }, ar: { translation: ar } },
   lng: deviceLanguage(),
   fallbackLng: 'en',
   interpolation: { escapeValue: false },

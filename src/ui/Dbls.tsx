@@ -1,0 +1,190 @@
+/**
+ * DBLS, the guide (user's idea, 2026-12-22): a storyteller who explains a role to its player in short speech bubbles
+ * (one per tap, a new face each time), and whispers remarks to the narrator during the game.
+ * Texts: src/i18n/dbls/<language>.json. In a language without that file he doesn't appear at all.
+ */
+import { useEffect, useState } from 'react';
+import { Image, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import i18n from '@/i18n';
+import { COMMENTS, type Comment } from '@/packs/werewolves/comments';
+import type { Session } from '@/packs/werewolves/session';
+import { Txt } from './kit';
+import { dblsPictures, HEAD_TOP, isDblsFace, type DblsFace } from './dblsPictures';
+import { color, font, radius, space } from './theme';
+
+interface Bubble {
+  face: DblsFace;
+  text: string;
+}
+
+const speaks = () => i18n.hasResourceBundle(i18n.language, 'dbls');
+
+/** What DBLS says about a role, bubble by bubble. */
+function bubblesFor(roleId: string): Bubble[] {
+  const list = i18n.getResource(i18n.language, 'dbls', `roles.${roleId}`) as { face: string; text: string }[] | undefined;
+  return (list ?? []).map((b) => ({ text: b.text, face: isDblsFace(b.face) ? b.face : 'open' }));
+}
+
+/** DBLS's head in a round gold frame. */
+function Head(props: { face: DblsFace; size: number }) {
+  const picture = props.size * 2.25;
+  return (
+    <View
+      style={{
+        width: props.size,
+        height: props.size,
+        borderRadius: props.size / 2,
+        borderWidth: 2,
+        borderColor: color.selected,
+        backgroundColor: color.buttonFace,
+        overflow: 'hidden',
+      }}
+    >
+      <Image
+        source={dblsPictures[props.face]}
+        style={{ position: 'absolute', width: picture, height: picture, left: (props.size - picture) / 2 - 2, top: 2 - picture * HEAD_TOP[props.face] }}
+        resizeMode="contain"
+      />
+    </View>
+  );
+}
+
+/** "Want to know more?" beside his face: opens DblsTalk. */
+export function DblsButton(props: { onPress: () => void }) {
+  const { t } = useTranslation('dbls');
+  if (!speaks()) return null;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={t('ui.ask')}
+      onPress={props.onPress}
+      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.md, opacity: pressed ? 0.7 : 1 })}
+    >
+      <Head face="idle" size={64} />
+      <View>
+        <Txt tone="gold" style={{ fontFamily: font.display, fontSize: 15 }}>
+          {t('ui.ask')}
+        </Txt>
+        <Txt variant="small" tone="muted">
+          {t('ui.hint')}
+        </Txt>
+      </View>
+    </Pressable>
+  );
+}
+
+/** DBLS explains a role: a tap anywhere shows the next bubble, the last tap closes. Goes in a Screen's `overlay`. */
+export function DblsTalk(props: { roleId: string; onClose: () => void }) {
+  const { t } = useTranslation('dbls');
+  const { width, height } = useWindowDimensions();
+  const [at, setAt] = useState(0);
+  useEffect(() => setAt(0), [props.roleId]);
+  const bubbles = bubblesFor(props.roleId);
+  const bubble = bubbles[at];
+  if (!bubble) return null;
+  const last = at === bubbles.length - 1;
+  const figure = Math.min(width, height * 0.5, 400);
+  return (
+    <View style={StyleSheet.absoluteFill} accessibilityViewIsModal>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`${bubble.text} ${last ? t('ui.end') : t('ui.next')}`}
+        onPress={() => (last ? props.onClose() : setAt(at + 1))}
+        style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(5,2,6,0.88)', justifyContent: 'flex-end', alignItems: 'center' }]}
+      >
+        <View style={{ alignSelf: 'stretch', marginHorizontal: space.xl, alignItems: 'center', zIndex: 1 }}>
+          <View style={styles.bubble}>
+            <Txt variant="option" style={{ color: color.cardInk }}>
+              {bubble.text}
+            </Txt>
+          </View>
+          <View style={styles.tail} />
+        </View>
+        <Image source={dblsPictures[bubble.face]} style={{ width: figure, height: figure }} resizeMode="contain" />
+        <View style={styles.foot}>
+          <Txt variant="small" tone="gold" center>
+            {t('ui.count', { n: at + 1, total: bubbles.length })} · {last ? t('ui.end') : t('ui.next')}
+          </Txt>
+        </View>
+      </Pressable>
+      <Pressable accessibilityRole="button" accessibilityLabel={t('ui.close')} onPress={props.onClose} hitSlop={8} style={styles.close}>
+        <Txt tone="gold" style={{ fontSize: 22, lineHeight: 26 }}>
+          ×
+        </Txt>
+      </Pressable>
+    </View>
+  );
+}
+
+/** Each remark is made once per game: the log position where it was first made, by game and remark. */
+const made = new Map<string, number>();
+
+function firstTime(s: Session, c: Comment): boolean {
+  const key = `${s.state.seed}.${c.id}`;
+  // Stepping back before the first time makes it new again.
+  if ((made.get(key) ?? Infinity) > c.at) made.set(key, c.at);
+  return made.get(key) === c.at;
+}
+
+/** A remark for the narrator only: DBLS's face and a small bubble. Never shown to the players. */
+export function DblsAside(props: { session: Session; comment: Comment | null }) {
+  const { t } = useTranslation('dbls');
+  const { session: s, comment: c } = props;
+  if (!c || !speaks() || !firstTime(s, c)) return null;
+  const name = (seat?: number) => (seat === undefined ? '' : s.state.players[seat]?.name ?? '');
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
+      <Head face={COMMENTS[c.id]} size={72} />
+      {/* Dark with a gold line like every narrator note: parchment is only for what is read to the table. */}
+      <View style={styles.aside}>
+        <Txt variant="small" tone="gold" style={{ fontFamily: font.display }}>
+          {t('ui.onlyYou')}
+        </Txt>
+        <Txt>{t(`comments.${c.id}`, { actor: name(c.actor), target: name(c.target) })}</Txt>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  bubble: {
+    alignSelf: 'stretch',
+    backgroundColor: color.cardFace,
+    borderWidth: 2.5,
+    borderColor: color.buttonInk,
+    borderRadius: radius.md,
+    padding: space.lg,
+  },
+  aside: {
+    flex: 1,
+    backgroundColor: color.bgSecondary,
+    borderWidth: 1.5,
+    borderColor: color.selected,
+    borderRadius: radius.md,
+    padding: space.md,
+  },
+  tail: {
+    width: 20,
+    height: 20,
+    marginTop: -11,
+    backgroundColor: color.cardFace,
+    borderRightWidth: 2.5,
+    borderBottomWidth: 2.5,
+    borderColor: color.buttonInk,
+    transform: [{ rotate: '45deg' }],
+  },
+  foot: { alignSelf: 'stretch', backgroundColor: color.bgApp, paddingVertical: space.md },
+  close: {
+    position: 'absolute',
+    top: space.sm,
+    end: space.lg,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    borderWidth: 1.5,
+    borderColor: color.selected,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+});

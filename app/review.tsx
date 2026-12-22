@@ -5,6 +5,7 @@ import { getRole } from '@/packs/werewolves/roles';
 import { useGame } from '@/state/GameStore';
 import type { Team } from '@/engine/types';
 import { Button, HoldToReveal, RoleCard, Screen, TopBar, Txt } from '@/ui/kit';
+import { DblsButton, DblsTalk } from '@/ui/Dbls';
 import { BriefingBody, hasBriefing } from '@/ui/RoleBriefing';
 import { RoleTile, teamInk } from '@/ui/RoleTile';
 import { font, radius, space, text } from '@/ui/theme';
@@ -15,6 +16,8 @@ export default function Review() {
   const { deal, startGame } = useGame();
   const [mode, setMode] = useState<'list' | 'pick' | 'show' | 'brief'>('list');
   const [seat, setSeat] = useState<number | null>(null);
+  const [seen, setSeen] = useState(false);
+  const [talking, setTalking] = useState(false);
   if (!deal) return null;
 
   if (mode === 'show' && seat !== null) {
@@ -24,11 +27,12 @@ export default function Review() {
         moon="none"
         top={<TopBar title="" backLabel={t('common.back')} />}
         bottom={<Button label={t('review.back')} onPress={() => setMode('list')} />}
+        overlay={talking && e?.roleId ? <DblsTalk roleId={e.roleId} onClose={() => setTalking(false)} /> : undefined}
       >
         <Txt style={[text.card, { fontSize: 15 }]} tone="gold" center>
           {t('review.handOver', { name: e?.name ?? '' }).toUpperCase()}
         </Txt>
-        <HoldToReveal hint={t('deal.hold')}>
+        <HoldToReveal hint={t('deal.hold')} onSeen={() => setSeen(true)}>
           <View style={{ alignItems: 'center', gap: space.lg }}>
             <RoleCard
               face="revealed"
@@ -40,6 +44,7 @@ export default function Review() {
             <Txt center>{e?.roleId && hasBriefing(e.roleId) ? t(`roles.${e.roleId}.brief.tell`) : t(`roles.${e?.roleId}.text`)}</Txt>
           </View>
         </HoldToReveal>
+        {seen && <DblsButton onPress={() => setTalking(true)} />}
       </Screen>
     );
   }
@@ -136,6 +141,8 @@ export default function Review() {
             hidden={mode === 'pick'}
             onPress={() => {
               setSeat(i);
+              setSeen(false);
+              setTalking(false);
               setMode(mode === 'pick' ? 'show' : 'brief');
             }}
           />

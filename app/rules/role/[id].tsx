@@ -1,8 +1,10 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
 import { View } from 'react-native';
 import { getRole, ROLE_GROUPS, ROLES } from '@/packs/werewolves/roles';
 import { Button, RoleCard, Screen, TopBar, Txt } from '@/ui/kit';
 import { space } from '@/ui/theme';
+import { DblsButton, DblsTalk } from '@/ui/Dbls';
 import { BriefingBody, hasBriefing } from '@/ui/RoleBriefing';
 import { useNames } from '@/ui/useNames';
 
@@ -15,11 +17,13 @@ export default function RolePage() {
   const params = useLocalSearchParams<{ id: string }>();
   const id: string = ORDER.includes(params.id ?? '') ? (params.id as string) : 'villager';
   const def = getRole(id);
+  const [talking, setTalking] = useState(false);
   const next = ORDER[(ORDER.indexOf(id) + 1) % ORDER.length];
 
   return (
     <Screen
       moon="none"
+      overlay={talking ? <DblsTalk roleId={id} onClose={() => setTalking(false)} /> : undefined}
       top={
         <TopBar
           title={t('rules.roles.title')}
@@ -37,6 +41,7 @@ export default function RolePage() {
         <Txt variant="small" tone="muted" center>
           {t(`custom.groups.${def.group}`)}
         </Txt>
+        <DblsButton onPress={() => setTalking(true)} />
       </View>
       <View style={{ gap: space.sm }}>
         <Txt variant="buttonMedium" tone="gold">

@@ -148,6 +148,12 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
 - Role briefings (2026-12-20, `src/ui/RoleBriefing.tsx`, texts `roles.<id>.brief.{tell, do[], know[]}`, written from the Compendium): "Tell the players" on parchment, "What you do", "Good to know". Shown on night calls (open by itself until the role has acted in an earlier night, then one tap away; the pack's also covers the Alpha and, on Night 1, the Dream Wolf), on the Hunter's shot, on the review screen (tap a tile), in All the roles, and the "tell" part in Roles in this game. Done for all 64 roles (2026-12-20); the user has not reviewed the texts of the last 49 yet.
 - Language screen (2026-12-21, `app/language.tsx`): the languages are cards dealt on the table: finished ones face up with a portrait (`PORTRAIT`)
   and "Good night" in that language, the coming ones face down with the name on a band; the one in use has a gold frame and a tick.
+- DBLS, the guide (user's idea, 2026-12-22; the user drawn as a slim medieval storyteller in a wine-red cloak): `src/ui/Dbls.tsx`, 17 pictures in
+  `assets/images/dbls/` (`dblsPictures.ts`), all texts in `src/i18n/dbls/<language>.json` (English only so far; in a language without that file he
+  doesn't appear). `DblsTalk` explains a role to its player, one speech bubble per tap with a new face, never a block of text: at the deal and in "show one
+  player" (only after the card was seen) and in All the roles. `DblsAside` whispers a remark to the narrator (`comments.ts` decides which; once per game each) on
+  the night's sleep sheet and at dawn: dark with a gold line, never parchment, and never shown to players. Remarks describe choices, not outcomes.
+  The user's photos are never committed (`docs/dbls/photos`, on the PC only).
 - Sentence-case labels, full-width bottom buttons.
 - The moon (`Moon` in `src/ui/kit.tsx`) is the inked moon picture `assets/images/moon.png` (512 px, rendered in Blender and
   inked like the home-screen art, 2026-12-20) with a halo drawn in code.

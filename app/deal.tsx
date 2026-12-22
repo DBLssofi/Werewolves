@@ -5,6 +5,7 @@ import { confirmCard, isDealComplete, nextSeat, peekCard } from '@/engine/deal';
 import { getRole } from '@/packs/werewolves/roles';
 import { useGame } from '@/state/GameStore';
 import { Button, HoldToReveal, RoleCard, Screen, TopBar, Txt } from '@/ui/kit';
+import { DblsButton, DblsTalk } from '@/ui/Dbls';
 import { PlayerTable, TableNumber } from '@/ui/PlayerTable';
 import { color, radius, space, text } from '@/ui/theme';
 import { useNames } from '@/ui/useNames';
@@ -18,6 +19,9 @@ export default function DealScreen() {
   const [card, setCard] = useState<number | null>(null);
   const [name, setName] = useState('');
   const [error, setError] = useState<string | null>(null);
+  // DBLS explains the role once the player has seen the card.
+  const [seen, setSeen] = useState(false);
+  const [talking, setTalking] = useState(false);
   if (!deal) return <Screen><Txt>…</Txt></Screen>;
   const seat = nextSeat(deal);
   const total = deal.cards.length;
@@ -59,6 +63,8 @@ export default function DealScreen() {
                   setCard(i);
                   setName('');
                   setError(null);
+                  setSeen(false);
+                  setTalking(false);
                   setStage('name');
                 }}
               />
@@ -108,6 +114,7 @@ export default function DealScreen() {
   return (
     <Screen
       top={<TopBar title={name.trim()} backLabel={t('common.back')} />}
+      overlay={talking && typeof roleId === 'string' ? <DblsTalk roleId={roleId} onClose={() => setTalking(false)} /> : undefined}
       bottom={
         <Button
           label={t('deal.confirm')}
@@ -127,10 +134,11 @@ export default function DealScreen() {
       }
     >
       <View style={{ marginTop: 40 }}>
-        <HoldToReveal hint={t('deal.hold')}>
+        <HoldToReveal hint={t('deal.hold')} onSeen={() => setSeen(true)}>
           <RevealedRole roleId={typeof roleId === 'string' ? roleId : ''} />
         </HoldToReveal>
       </View>
+      {seen && <DblsButton onPress={() => setTalking(true)} />}
     </Screen>
   );
 }
