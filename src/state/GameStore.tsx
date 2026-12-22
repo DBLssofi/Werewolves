@@ -34,6 +34,8 @@ interface Store {
   canUndo: boolean;
   /** A saved game found on the phone at start-up (not yet resumed). */
   saved: Session | null;
+  /** The phone has been searched for a saved game: from now on, `saved` null means there is none. */
+  savedRead: boolean;
   resume: () => void;
   discard: () => Promise<void>;
   newGame: () => void;
@@ -52,6 +54,7 @@ export function GameStoreProvider({ children }: { children: ReactNode }) {
   const [deal, setDealState] = useState<Deal | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [saved, setSaved] = useState<Session | null>(null);
+  const [savedRead, setSavedRead] = useState(false);
 
   // Look for a saved game once at start-up.
   useEffect(() => {
@@ -61,7 +64,8 @@ export function GameStoreProvider({ children }: { children: ReactNode }) {
         const loaded = loadSession(text);
         if (typeof loaded !== 'string' && loaded.state.phase.kind !== 'over') setSaved(loaded);
       })
-      .catch(() => undefined);
+      .catch(() => undefined)
+      .finally(() => setSavedRead(true));
   }, []);
 
   const persist = useCallback((s: Session | null) => {
@@ -110,6 +114,7 @@ export function GameStoreProvider({ children }: { children: ReactNode }) {
       },
       canUndo: !!session && session.past.length > 0,
       saved,
+      savedRead,
       resume: () => {
         if (!saved) return;
         setSession(saved);
@@ -126,7 +131,7 @@ export function GameStoreProvider({ children }: { children: ReactNode }) {
         persist(null);
       },
     }),
-    [draft, deal, session, saved, persist],
+    [draft, deal, session, saved, savedRead, persist],
   );
 
   return <Ctx.Provider value={store}>{children}</Ctx.Provider>;

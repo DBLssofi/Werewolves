@@ -78,7 +78,9 @@ function Night() {
     setSleeping(false);
   }, [itemKey]);
 
-  if (!s || !s.night) {
+  // After a reload, until the saved game is back (`RestoreGame` in the root layout).
+  if (!s) return null;
+  if (!s.night) {
     return (
       <Screen moon="none" bottom={<Button label={t('common.continue')} onPress={() => router.replace('/game/dawn')} />}>
         <View style={{ alignItems: 'center', marginTop: 120 }}>
