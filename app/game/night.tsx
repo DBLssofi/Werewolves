@@ -8,7 +8,7 @@ import { nightComment } from '@/packs/werewolves/comments';
 import { MEM } from '@/packs/werewolves/memory';
 import { actingRole, foolOffer, witchSees } from '@/packs/werewolves/nightActions';
 import { roleLinks } from '@/packs/werewolves/roleChange';
-import { callKey, currentCalls, currentTaps, type Session } from '@/packs/werewolves/session';
+import { answeredForm, callKey, currentCalls, currentTaps, type Session } from '@/packs/werewolves/session';
 import { useGame } from '@/state/GameStore';
 import { GameTopBar, SeatGrid } from '@/ui/game';
 import { DblsAside } from '@/ui/Dbls';
@@ -62,7 +62,6 @@ function Night() {
   const { t, name, role, error } = useNames(s?.state);
   const [picked, setPicked] = useState<number[]>([]);
   const [form, setForm] = useState<CallForm | null>(null);
-  const [submitted, setSubmitted] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   // The "go back to sleep" panel is up (opened by a choice, a skip or Next).
   const [sleeping, setSleeping] = useState(false);
@@ -73,7 +72,6 @@ function Night() {
   useEffect(() => {
     setPicked([]);
     setForm(null);
-    setSubmitted(false);
     setErr(null);
     setSleeping(false);
   }, [itemKey]);
@@ -216,7 +214,9 @@ function Night() {
   const forms = allForms.filter((f) => !needsSeats(f) || seatsFor(f).length > 0);
   const leftOut = allForms.filter((f) => !forms.includes(f));
   const activeForm = form ?? (forms.length === 1 ? forms[0] ?? null : null);
-  const done = submitted && !activeForm?.repeatable;
+  // Read from the game, not kept on this screen: after a reload or an undo, a choice already made is not asked again.
+  const answered = acting ? answeredForm(s, call, seat) : null;
+  const done = answered !== null && !(answered.repeatable && forms.length > 0);
   // The pack must choose a victim, a Cat must scratch a wolf and a Guest must visit: no skipping (Role Compendium).
   const mustAct = forms.length > 0 && (call.callId === 'pack' || call.callId === 'cat' || call.callId === 'guest');
   // The Witch heals the one player she was shown: one button, no list.
@@ -230,7 +230,6 @@ function Night() {
     if (e) return setErr(error(e));
     setErr(null);
     setPicked([]);
-    setSubmitted(true);
   };
 
   return (
@@ -259,8 +258,24 @@ function Night() {
           visible={sleepLine !== '' && (sleeping || done)}
           label={t('common.readAloud')}
           lines={[sleepLine]}
-          result={submitted ? <LastResult /> : undefined}
-          button={<Button label={t('common.next')} onPress={() => finish(woken)} />}
+          result={answered ? <LastResult /> : undefined}
+          button={
+            <>
+              <Button label={t('common.next')} onPress={() => finish(woken)} />
+              {/* The sheet covers the top bar's undo: a mis-tap is corrected here. */}
+              {answered && game.canUndo && (
+                <Button
+                  kind="secondary"
+                  size="medium"
+                  label={t('common.undo')}
+                  onPress={() => {
+                    game.back();
+                    setSleeping(false);
+                  }}
+                />
+              )}
+            </>
+          }
         />
       }
     >
@@ -331,7 +346,7 @@ function Night() {
           {err}
         </Txt>
       )}
-      {submitted && !sleepLine && <LastResult />}
+      {answered && !sleepLine && <LastResult />}
     </Screen>
   );
 }

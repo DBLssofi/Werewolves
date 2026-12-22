@@ -9,7 +9,7 @@
 import type { NightCall } from '@/engine/night';
 import { fromSaveString, isGameState, isRecord, toSaveString, type LoadError } from '@/engine/save';
 import type { GameState, WinResult } from '@/engine/state';
-import { targetChoices, type CallForm } from './callForms';
+import { callSpec, targetChoices, toAction, type CallForm } from './callForms';
 import { resolveHunterShot, type Announcement } from './dawn';
 import {
   catScratchNow,
@@ -441,6 +441,31 @@ export function currentCalls(s: Session): NightCall[] {
 /** A stable key for one holder's turn in a call (a step can hold several calls and holders). */
 export function callKey(call: NightCall, seat?: number): string {
   return `${call.step}:${call.callId}${seat === undefined ? '' : `:${seat}`}`;
+}
+
+/**
+ * The last choice already entered tonight for a call (for one holder, or the pack without a seat), or null.
+ * Read from the log, so a reloaded or undone game shows the choice as made instead of asking for it twice.
+ */
+export function answeredForm(s: Session, call: NightCall, seat?: number): CallForm | null {
+  if (!s.night) return null;
+  const night = s.night.night;
+  const { forms } = callSpec(call.callId, { state: s.state, night, step: call.step, seat });
+  for (const { at, event } of [...s.log].reverse()) {
+    if (event.kind !== 'nightAction' || !('night' in at) || at.night !== night) continue;
+    const { action } = event;
+    if ('seat' in action && action.seat !== seat) continue;
+    const form = forms.find((f) => {
+      const a = toAction(f.id, seat ?? -1, []);
+      // Forms that share an action differ in one field (kill or infect, shield or sword, sight or poison).
+      return (
+        a.kind === action.kind &&
+        (['infect', 'item', 'mode'] as const).every((k) => (a as Record<string, unknown>)[k] === (action as Record<string, unknown>)[k])
+      );
+    });
+    if (form) return form;
+  }
+  return null;
 }
 
 /** Players tapped at the start of tonight (step 0). */

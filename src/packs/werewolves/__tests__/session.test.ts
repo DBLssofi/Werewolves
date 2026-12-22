@@ -1,6 +1,7 @@
 import { toSaveString } from '@/engine/save';
 import { gameOf } from './fixtures';
-import { currentCalls, dispatch, loadSession, newSession, saveSession, undo, type Command, type Session } from '../session';
+import type { NightAction } from '../nightActions';
+import { answeredForm, currentCalls, dispatch, loadSession, newSession, saveSession, undo, type Command, type Session } from '../session';
 
 const CORE = ['werewolf', 'werewolf', 'seer', 'witch', 'salvator', 'hunter', 'villager', 'villager'];
 
@@ -268,6 +269,44 @@ describe('calls', () => {
     expect(currentCalls(s).some((c) => c.callId === 'witch')).toBe(true);
     s = run(s, [{ kind: 'nightAction', action: { kind: 'pray', seat: 4 } }]);
     expect(currentCalls(s).some((c) => c.callId === 'witch')).toBe(false);
+  });
+});
+
+describe('a call that already has its choice', () => {
+  const callOf = (s: Session, id: string) => currentCalls(s).find((c) => c.callId === id)!;
+  const reload = (s: Session) => loadSession(saveSession(s)) as Session;
+
+  test('is still known as answered after a reload, until the choice is undone', () => {
+    const s0 = newSession(gameOf(CORE));
+    const s = run(s0, [{ kind: 'nightAction', action: { kind: 'protect', seat: 4, target: 6 } }]);
+    expect(answeredForm(s0, callOf(s0, 'salvator'), 4)).toBeNull();
+    expect(answeredForm(s, callOf(s, 'salvator'), 4)?.id).toBe('protect');
+    expect(answeredForm(reload(s), callOf(s, 'salvator'), 4)?.id).toBe('protect');
+    expect(answeredForm(undo(s), callOf(s, 'salvator'), 4)).toBeNull();
+    // Only that call: the others are still to be asked.
+    expect(answeredForm(s, callOf(s, 'seer'), 2)).toBeNull();
+    expect(answeredForm(s, callOf(s, 'pack'))).toBeNull();
+  });
+
+  test('the pack’s kill, infection and a caught Little Girl all answer the pack’s call', () => {
+    const s0 = newSession(gameOf(['alpha_wolf', 'little_girl', 'villager', 'villager', 'villager', 'villager']));
+    const after = (action: NightAction) => answeredForm(run(s0, [{ kind: 'nightAction', action }]), callOf(s0, 'pack'))?.id;
+    expect(after({ kind: 'packVictim', target: 3, infect: false })).toBe('packVictim');
+    expect(after({ kind: 'packVictim', target: 3, infect: true })).toBe('packInfect');
+    expect(after({ kind: 'littleGirlCaught', target: 1 })).toBe('littleGirlCaught');
+  });
+
+  test('last night’s choice does not count tonight', () => {
+    const s = run(newSession(gameOf(CORE)), [...savedNight(6), { kind: 'startDay' }, { kind: 'endDay' }]);
+    expect(answeredForm(s, callOf(s, 'salvator'), 4)).toBeNull();
+    expect(answeredForm(s, callOf(s, 'pack'))).toBeNull();
+  });
+
+  test('two holders of the same call answer separately', () => {
+    const s0 = newSession(gameOf(['werewolf', 'salvator', 'salvator', 'villager', 'villager', 'villager']));
+    const s = run(s0, [{ kind: 'nightAction', action: { kind: 'protect', seat: 1, target: 4 } }]);
+    expect(answeredForm(s, callOf(s, 'salvator'), 1)?.id).toBe('protect');
+    expect(answeredForm(s, callOf(s, 'salvator'), 2)).toBeNull();
   });
 });
 
