@@ -49,6 +49,10 @@ export const rolePictures: Partial<Record<string, ImageSourcePropType>> = {
   guest: require('../../assets/images/roles/guest.webp'),
   lawyer: require('../../assets/images/roles/lawyer.webp'),
   raven: require('../../assets/images/roles/raven.webp'),
+  judge: require('../../assets/images/roles/judge.webp'),
+  rat: require('../../assets/images/roles/rat.webp'),
+  cat: require('../../assets/images/roles/cat.webp'),
+  sheep: require('../../assets/images/roles/sheep.webp'),
 };
 
 /** How much bigger the whole picture is than its round frame. */
