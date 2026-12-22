@@ -4,8 +4,10 @@ import { isDblsFace } from '@/ui/dblsPictures';
 import i18n, { LANGUAGES } from '..';
 import arRoles from '../ar.json';
 import ar from '../dbls/ar.json';
+import dz from '../dbls/dz.json';
 import en from '../dbls/en.json';
 import fr from '../dbls/fr.json';
+import dzRoles from '../dz.json';
 import frRoles from '../fr.json';
 
 jest.mock('@react-native-async-storage/async-storage', () => require('@react-native-async-storage/async-storage/jest/async-storage-mock'));
@@ -23,6 +25,7 @@ const FILES: { language: string; dbls: Dbls; most: number; win: RegExp; never: R
   { language: 'en', dbls: en, most: 22, win: /\bwin\b/, never: /^One big rule: never say/ },
   { language: 'fr', dbls: fr, most: 28, win: /\bgagn/, never: /^Une règle d’or\s: ne dis jamais/ },
   { language: 'ar', dbls: ar, most: 22, win: /فوز|فزت/, never: /^قاعدة ذهبية: لا تق(ل|ولي) / },
+  { language: 'ar-DZ', dbls: dz, most: 22, win: /ربح/, never: /^حاجة وحدة مهمة: ما تقول(ش|يش) / },
 ];
 
 const texts = (d: Dbls) => [...Object.values(d.ui), ...Object.values(d.comments), ...Object.values(d.roles).flatMap((list) => list.map((b) => b.text))];
@@ -66,6 +69,7 @@ test('he calls each role by the name on its card', () => {
     Object.entries(d.roles).filter(([id, list]) => !list.some((b) => b.text.toLowerCase().includes((names[id]?.name ?? '?').replace(/^ال/, '').toLowerCase()))).map(([id]) => id);
   expect(missing(fr, frRoles.roles)).toEqual([]);
   expect(missing(ar, arRoles.roles)).toEqual([]);
+  expect(missing(dz, dzRoles.roles)).toEqual([]);
 });
 
 test('French: ? ! : ; never start a new line, curly apostrophes, no "de" or "que" before a name', () => {
@@ -73,5 +77,5 @@ test('French: ? ! : ; never start a new line, curly apostrophes, no "de" or "que
 });
 
 test('Arabic punctuation', () => {
-  expect(texts(ar).filter((text) => /[?;,]/.test(text))).toEqual([]);
+  expect([...texts(ar), ...texts(dz)].filter((text) => /[?;,]/.test(text))).toEqual([]);
 });

@@ -1,14 +1,16 @@
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Animated, Platform, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Animated, Platform, Pressable, StyleSheet, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
 import { chooseLanguage, isAvailable, LANGUAGE_CHOICES } from '@/i18n';
 import { RoleCard, Screen, TopBar, Txt, useEntrance } from '@/ui/kit';
 import { color, font, radius, space, text } from '@/ui/theme';
 
 /** Whose portrait is on each language's card. */
 const PORTRAIT: Record<string, string> = { en: 'knight', fr: 'musketeer', de: 'forger', ar: 'seer' };
+/** Algerian is a gift to the friends the game was first played with: DBLS himself, making a heart with his hands. */
+const PICTURE: Record<string, ImageSourcePropType> = { 'ar-DZ': require('../assets/images/dbls/heart-card.webp') };
 
-/** Language: four cards dealt on the table. Finished languages lie face up, the coming ones face down. */
+/** Language: one card per language, dealt on the table. Finished languages lie face up, the coming ones face down. */
 export default function LanguageScreen() {
   const { t, i18n } = useTranslation();
   const { width } = useWindowDimensions();
@@ -30,6 +32,7 @@ export default function LanguageScreen() {
             name={name}
             night={night}
             roleId={PORTRAIT[code]}
+            picture={PICTURE[code]}
             ready={isAvailable(code)}
             selected={i18n.language === code}
             onPress={() => {
@@ -51,6 +54,7 @@ function LanguageCard(props: {
   name: string;
   night: string;
   roleId?: string;
+  picture?: ImageSourcePropType;
   ready: boolean;
   selected: boolean;
   onPress: () => void;
@@ -83,7 +87,7 @@ function LanguageCard(props: {
         <View style={[styles.frame, selected && styles.frameSelected]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
           <View style={!ready && { opacity: 0.6 }}>
             {ready ? (
-              <RoleCard face="revealed" width={width} roleId={props.roleId} roleName={name.toUpperCase()} team="werewolf" footer={props.night} />
+              <RoleCard face="revealed" width={width} roleId={props.roleId} picture={props.picture} roleName={name.toUpperCase()} team="werewolf" footer={props.night} />
             ) : (
               <>
                 <RoleCard face="back" width={width} />

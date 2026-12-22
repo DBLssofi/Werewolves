@@ -1,7 +1,7 @@
 /** Right-to-left languages, and texts whose shape depends on the language. */
 import i18n from 'i18next';
 
-export const isRtl = (language: string | undefined = i18n.language) => language === 'ar';
+export const isRtl = (language: string | undefined = i18n.language) => language === 'ar' || language === 'ar-DZ';
 
 /**
  * Names in a row: "Adam, Bella". In Arabic each name is kept apart (Unicode isolates), so that names in Latin

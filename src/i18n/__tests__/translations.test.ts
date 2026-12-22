@@ -1,5 +1,6 @@
 /** Every translation file against en.json: no unknown texts, no lost {{placeholders}}, and French typography. */
 import ar from '../ar.json';
+import dz from '../dz.json';
 import en from '../en.json';
 import { initial } from '../direction';
 import fr from '../fr.json';
@@ -77,5 +78,37 @@ describe('Arabic', () => {
 
   test('uses Arabic punctuation', () => {
     expect([...arabic].filter(([, text]) => /[?;,]/.test(text))).toEqual([]);
+  });
+});
+
+/** Algerian is written in parts: until it is complete, what is missing falls back to Arabic. */
+describe('Algerian', () => {
+  const algerian = leaves(dz);
+  const known = new Set([...source.keys(), ...leaves(ar).keys()]);
+
+  test('has only known texts, with the same placeholders', () => {
+    const wrong = [...algerian].filter(([path, text]) => {
+      if (!known.has(path) || text.trim() === '') return true;
+      if (/_(zero|one|two)$/.test(path)) return false;
+      const original = source.get(path) ?? source.get(path.replace(/_(few|many)$/, '_other')) ?? '';
+      return String(placeholders(original)) !== String(placeholders(text));
+    });
+    expect(wrong).toEqual([]);
+  });
+
+  test('has every text', () => {
+    const missing = [...source.keys()].filter((path) => !algerian.has(path));
+    expect(missing).toEqual([]);
+  });
+
+  test('has a different name for each role, and a night line wherever English has one', () => {
+    const names = Object.values(dz.roles).map((r) => r.name);
+    expect(names.length).toBe(Object.keys(en.roles).length);
+    expect(new Set(names).size).toBe(names.length);
+    expect([...source.keys()].filter((path) => /^roles\..*\.(script|sleep)$/.test(path) && !algerian.has(path))).toEqual([]);
+  });
+
+  test('uses Arabic punctuation, and never a number right after a name (it would jump to the wrong side)', () => {
+    expect([...algerian].filter(([, text]) => /[?;,]|\}\}[^\u0621-\u06ff]*\d/.test(text))).toEqual([]);
   });
 });

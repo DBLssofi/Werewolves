@@ -12,7 +12,7 @@ The roadmap may lag behind the code: if they disagree, check the repo and ask th
   on free hosting; after the first visit it runs with no internet.
 - Free, no in-app purchases.
 - Languages: English, Arabic (right-to-left), French, German. The user reviews Arabic and French.
-  English, French and Arabic exist so far (`src/i18n/en.json`, `fr.json`, `ar.json`).
+  English, French and Arabic exist so far (`src/i18n/en.json`, `fr.json`, `ar.json`), plus Algerian (`dz.json`, code `ar-DZ`).
 - iPhone: released as a free web app that people add to their home screen (decided 2026-12-19,
   to avoid Apple's $99/year developer fee). No App Store for now.
 - Android: Play Store under the user's own name (one-time $25), unless the user decides otherwise.
@@ -164,7 +164,7 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
   title start just below the status bar and are cut only at the bottom. A round menu button in the top corner (`CornerMenu`) opens
   How to play (`app/rules/`: the Rulebook in 6 chapters, texts in `rules.*`, written for players from `docs/rulebook.md`,
   plus "All the roles": every card by group, tap one for its quote and how it plays) and
-  Language (`app/language.tsx`: English, French and Arabic, with German shown as coming soon; the choice is saved). The moon rises and the drips grow once per app launch. `Screen` shows a corner moon by default; the start, deal and game-over screens turn it off.
+  Language (`app/language.tsx`: English, French, Arabic and Algerian, with German shown as coming soon; the choice is saved). The moon rises and the drips grow once per app launch. `Screen` shows a corner moon by default; the start, deal and game-over screens turn it off.
 
 ## Next steps
 1. Done 2026-12-20: 28 scripted test games (`scriptedGames.test.ts`, harness `__tests__/table.ts`), every role at least once; a test fails if a role is left out.
@@ -190,6 +190,12 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
    (`docs/french-review-1.md` and `-2.md`, on the PC only). Given to players on 2026-12-21, before that review, at the user's request. Style: "tu" to
    one player, "vous" to several; no line assumes a player's gender ("Le village perd {{name}}", "Son rôle : ...") and no "de"
    before a name. Languages on offer: `LANGUAGES` in `src/i18n/index.ts`; checked by `translations.test.ts`.
+   Algerian (الدزيرية, 2026-12-23): a gift to the friends the user played with at university in Algeria. Every text is written; the user corrects
+   it bit by bit (`docs/algerian/review-part1.html` to `-part4.html`). The narrator speaks Algiers style (راح، حاب), DBLS western style (غادي، باغي).
+   A game is اللعبة, never الطرح; Custom is كيما تبغي. Role names were chosen by the user (`docs/algerian/names.txt`). Never edit `dz.json` or
+   `dbls/dz.json` by hand: change the sources in `docs/algerian/` (`node docs/algerian/make-dz.js`) and `docs/dbls/dz.txt`
+   (`node docs/dbls/make-lang.js dz`), on the PC only. Only chosen by hand, never from the phone's language. El Messiri has no ڨ, so texts with it use IBM Plex
+   Sans Arabic (`AppText.tsx`). Its language card shows DBLS making a heart (`assets/images/dbls/heart-card.webp`).
 9. Translations, Play Store account and material, Google closed test, release.
 
 ## Before release

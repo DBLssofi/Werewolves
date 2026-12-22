@@ -9,7 +9,7 @@
  */
 import { useEffect, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Image, Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
+import { Image, Pressable, StyleSheet, View, type ImageSourcePropType, type ViewStyle } from 'react-native';
 import Svg, { Circle, Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
 import type { Team } from '@/engine/types';
 import { initial, isRtl } from '@/i18n/direction';
@@ -30,6 +30,8 @@ export function RoleCard(props: {
   face: 'back' | 'revealed';
   /** The role's id, for its picture. */
   roleId?: string;
+  /** A picture instead of the role's portrait, framed and cut out in the same way (rolePictures.ts). */
+  picture?: ImageSourcePropType;
   roleName?: string;
   team?: Team;
   onPress?: () => void;
@@ -51,7 +53,7 @@ export function RoleCard(props: {
     overflow: 'hidden',
     backgroundColor: props.face === 'back' ? color.cardBack : color.cardFace,
   };
-  const body = props.face === 'back' ? <Back k={k} /> : <Face k={k} name={props.roleName ?? ''} team={props.team} roleId={props.roleId} footer={props.footer} />;
+  const body = props.face === 'back' ? <Back k={k} /> : <Face k={k} name={props.roleName ?? ''} team={props.team} roleId={props.roleId} picture={props.picture} footer={props.footer} />;
 
   if (!props.onPress) {
     return (
@@ -109,13 +111,13 @@ function Back({ k }: { k: number }) {
   );
 }
 
-function Face({ k, name, team, roleId, footer }: { k: number; name: string; team?: Team; roleId?: string; footer?: string }) {
+function Face({ k, name, team, roleId, footer, ...props }: { k: number; name: string; team?: Team; roleId?: string; picture?: ImageSourcePropType; footer?: string }) {
   const { t } = useTranslation();
   // Arabic letters are lower than Cinzel's capitals, with dots and tails below the line: larger, and never clipped.
   const arabic = isRtl();
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
   const seal = 104 * k;
-  const picture = roleId ? rolePictures[roleId] : undefined;
+  const picture = props.picture ?? (roleId ? rolePictures[roleId] : undefined);
   /** The portrait's round frame is drawn larger than the plain seal (approved mockup: 84% of the card's width). */
   const pictureSize = 175 * k * PICTURE_TO_FRAME;
   // Long names ("FACELESS VILLAGER", "TROUBLEMAKER") shrink to fit the band: the name is measured once,
