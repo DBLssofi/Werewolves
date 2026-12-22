@@ -109,8 +109,8 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
   ears, Hunter's crossbow...). 512 px WebP with transparency, about 40 KB; the frame fills the middle 1/1.3 of the square.
   Made in the user's Gemini app (portraits and frames separately, then the frame break as an edit), framed and cut out with
   scripts. Done: the 8 classic roles (Villager, Werewolf, Alpha Wolf, Dark Wolf, Seer, Witch, Salvator, Hunter) and 7 wolves
-  (Avenger, Devil, Dream, Mystic, Echo, Shadow, Sneaky); then (2026-12-20) the Lonely Wolf, Minion, Apprentice Seer, Beholder, Aura Seer and P.I.; then (2026-12-21) a new Lonely Wolf (buff, white, scarier), Lycan, Mason, Little Girl, Bear, Owl, Prince, Musketeer, Bodyguard, Knight, Forger, Priest, Warden, Wise, Diseased, Hero, Thug, Witcher, Dictator, Guest and Lawyer; then (2026-12-22) new pictures for the Owl, Diseased and Dictator, and the Raven, Cat, Sheep, Rat and Judge. Since 2026-12-20 each picture is one Gemini request with a finished card
-  (the Witch) attached as style reference; Gemini's app allows only a few pictures before a cooldown; start a new chat for every picture (user's tip, 2026-12-21): when it answers "out of tool calls", a new chat usually works; two refusals in a row = stop. Wait about 3 minutes and check that Gemini has really finished: it can say "out of tool calls" and still deliver the picture a little later. Its save dialog can't write to the scratchpad: save to Downloads, then move.
+  (Avenger, Devil, Dream, Mystic, Echo, Shadow, Sneaky); then (2026-12-20) the Lonely Wolf, Minion, Apprentice Seer, Beholder, Aura Seer and P.I.; then (2026-12-21) a new Lonely Wolf (buff, white, scarier), Lycan, Mason, Little Girl, Bear, Owl, Prince, Musketeer, Bodyguard, Knight, Forger, Priest, Warden, Wise, Diseased, Hero, Thug, Witcher, Dictator, Guest and Lawyer; then (2026-12-22) new pictures for the Owl, Diseased and Dictator, and the Raven, Cat, Sheep, Rat, Judge, Doppelganger, Faceless Villager and Robber, and a new Witcher. Since 2026-12-20 each picture is one Gemini request with a finished card
+  (the Witch) attached as style reference; Gemini's app allows only a few pictures before a cooldown; start a new chat for every picture (user's tip, 2026-12-21): when it answers "out of tool calls", a new chat usually works; two refusals in a row = stop. Wait about 3 minutes and check that Gemini has really finished: it can say "out of tool calls" and still deliver the picture a little later. When Gemini refuses, use the user's ChatGPT app (user, 2026-12-22): same Witch reference and prompt starting with "Create an image."; it matches the style, and the free plan gives 3 pictures a day. A tail or limb that breaks the frame must visibly grow from the body (user, 2026-12-22: the Rat). Its save dialog can't write to the scratchpad: save to Downloads, then move.
   The Salvator is a young, silver-haired, blessed man with a halo, not a warrior (user, 2026-12-20).
 - Player count screen (2026-12-20, `app/setup/players.tsx`, `src/ui/PlayerTable.tsx`): one small card back dealt around the
   inked moon per player, turned to face the middle, the suggested wolves glowing red; the number sits on the moon. Holding
@@ -178,8 +178,7 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
    letter with `initial` (skips the article), write a score with `signed`, all in `src/i18n/direction.ts`; use start/end, never left/right, for anything that should mirror.
 5. Done 2026-12-20: the user confirmed the narrator lines for Triple Face and Shadow Wolf.
 6. Done 2026-12-20: the first mayor election is logged "Before the first night" (log time night 0), not under Night 1.
-7. Done: role card redesign (2026-12-20) and pictures for 46 of the 64 roles (2026-12-22). Still to do: redo the Witcher
-   (user, 2026-12-21: long grey hair; Gemini has refused every wording so far: next try without trap, chain or hunter words); then the other 18, next the Doppelganger
+7. Done: role card redesign (2026-12-20) and pictures for 49 of the 64 roles (2026-12-22). Still to do: the other 15, next the Lady
    (same process, in batches for the user to review); decide whether the start, deal and game-over screens also get the corner moon.
 8. Inked pictures for the 6 How to play chapters (they borrow role portraits for now, `src/ui/rulePictures.ts`).
    French fully translated 2026-12-21 (`src/i18n/fr.json`, every text); the user approved the tone of part 1 and still has to review the rest
@@ -195,4 +194,4 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
 - Confirm source and licence of all pictures. The repo has the app icon, splash, favicon, the moon picture and the home-screen
   village (`assets/images/`, rendered in Blender in this project; the werewolf shadow in the village was generated with
   Gemini through Figma AI, so check its terms before release). The role pictures (`assets/images/roles/`) were generated with
-  Gemini (Figma AI and the user's Gemini app): check Google's terms for them too.
+  Gemini (Figma AI and the user's Gemini app) and, for the Witcher, Faceless Villager and Robber, ChatGPT: check Google's and OpenAI's terms for them too.
