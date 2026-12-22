@@ -1,0 +1,1997 @@
+{
+  "ui": {
+    "name": "DBLS",
+    "ask": "Demande à DBLS",
+    "hint": "Tu veux en savoir plus ?",
+    "close": "Fermer",
+    "next": "Touche pour continuer",
+    "end": "Touche pour fermer",
+    "count": "{{n}} sur {{total}}",
+    "onlyYou": "DBLS, rien que pour toi"
+  },
+  "comments": {
+    "loversCross": "Oh, la partie devient intéressante ! {{actor}} et {{target}} sont de camps différents. C’est un nouveau camp, qui gagne s’ils sont les deux derniers en vie.",
+    "loversWolves": "{{actor}} et {{target}}, deux loups amoureux ! Si le village en trouve un, l’autre part avec. Héhéhé.",
+    "loversSame": "{{actor}} et {{target}}, que c’est mignon ! Même camp tous les deux : pour l’instant, rien ne change pour la victoire.",
+    "infect": "Aïe, une infection ! Si rien ne l’arrête, {{target}} sera un loup au matin, et personne ne le saura.",
+    "packCat": "Haha, les loups ont choisi le Chat ! Si l’attaque passe, quelqu’un va se faire griffer.",
+    "packCursed": "Il a fallu qu’ils tombent sur le Maudit ! Si rien ne les arrête, ils n’auront pas une victime, mais un nouvel ami.",
+    "packDiseased": "Les loups ont choisi le Malade. J’espère qu’ils ont prévu des mouchoirs pour la nuit prochaine.",
+    "packPrince": "Ils attaquent le Prince, que rien ne peut tuer la nuit. Bon courage, les loups !",
+    "packSeer": "Oh non, ils ont trouvé la Voyante ! Est-ce qu’ils le savent, au moins ? Reste de marbre.",
+    "girlCaught": "Prise en flagrant délit ! Pauvre {{target}}. Qu’est-ce que j’avais dit ? Vite et discrètement…",
+    "seerFound": "Bingo ! {{target}} est vraiment un loup. Reste à savoir si on écoutera la Voyante demain.",
+    "seerFooled": "Chut… {{target}} est un loup, mais le pouce était levé. Ça promet.",
+    "seerLycan": "Pauvre {{target}} ! Un innocent Lycan, et demain quelqu’un jurera que c’est un loup.",
+    "mysticFound": "Aïe, le Loup Mystique vient de trouver la Voyante. {{target}}, dors bien tant que tu peux.",
+    "poisonWolf": "Waouh, quel flair ! Ce poison est pour un loup.",
+    "poisonFriend": "Oh non… {{target}} est du bon côté. Surtout, que ça ne se voie pas sur ton visage !",
+    "strikeWolf": "Bien visé ! {{target}} est vraiment un loup.",
+    "strikeFriend": "Oh non, {{target}} est du côté du village ! Garde ton calme, tu n’as rien vu.",
+    "loneBetrayal": "Le Loup Solitaire chasse la meute ! Avec des amis pareils…",
+    "trapWolf": "Haha, le piège est posé sur un vrai loup ! Quelle intuition.",
+    "visitWolf": "Toc toc… {{actor}} rend visite à un loup. Mauvaise porte !",
+    "paralyseSelf": "Regarde-moi ça : {{actor}} est le loup, et aussi la pauvre victime de demain. Tout le monde aura pitié. Génial.",
+    "jailSeer": "La Voyante passe la nuit en prison. Bien à l’abri, mais sans réponse cette nuit.",
+    "faceWolf": "Surprise ! {{actor}} vient de devenir un loup. Le village n’en sait rien.",
+    "marryWolf": "La Dame a épousé un loup ! S’il arrive quelque chose à {{target}}, elle deviendra ce loup.",
+    "fatherWolf": "L’Enfant sauvage a choisi un loup comme père. Si le village élimine {{target}}, un autre loup naîtra !",
+    "clientWolf": "L’Avocat a un loup parmi ses clients ! La plaidoirie va être drôle.",
+    "cultClose": "Attention ! Il ne reste qu’une personne en vie hors de la secte. Ça peut finir très vite.",
+    "plagueClose": "Il ne reste qu’une personne en bonne santé. Le Rat est tout près de gagner seul !",
+    "dawnNobody": "Les loups ont chassé et personne n’est mort ! Toi, tu sais pourquoi. Eux, non. Souris, c’est tout.",
+    "dawnMany": "Quelle nuit ! Laisse-leur un instant, et lis lentement. Ils vont adorer le suspense.",
+    "lastWolf": "Il ne reste qu’un loup : {{target}}. Regarde bien qui accuse qui aujourd’hui !",
+    "wolvesClose": "Ça se joue à rien : encore un faux pas et les loups pourraient gagner. Ne laisse rien paraître !"
+  },
+  "roles": {
+    "villager": [
+      {
+        "face": "wave",
+        "text": "Salut, moi c’est DBLS !"
+      },
+      {
+        "face": "point",
+        "text": "Tu es Villageois. Aucun pouvoir, mais ne sois pas triste : ta voix et ton vote font gagner des parties."
+      },
+      {
+        "face": "open",
+        "text": "Écoute, parle et élimine les loups. Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "think",
+        "text": "Mon conseil ? Retiens qui a accusé qui. Les loups se protègent souvent entre eux."
+      },
+      {
+        "face": "wink",
+        "text": "Et tu as le droit de dire « Je suis un simple villageois ». Malheureusement, les loups aussi…"
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais à voix haute que tu as un autre rôle, sinon tu es hors jeu !"
+      }
+    ],
+    "werewolf": [
+      {
+        "face": "evil",
+        "text": "Héhéhé… tu es un Loup-garou !"
+      },
+      {
+        "face": "calm",
+        "text": "Hé, hé, pas de stress. Respire."
+      },
+      {
+        "face": "shy",
+        "text": "À ma première partie en loup-garou, mon stress m’a trahi et je me suis fait éliminer, haha."
+      },
+      {
+        "face": "point",
+        "text": "Chaque nuit, tu te réveilles avec ta meute et vous choisissez une victime ensemble."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes dès que les loups sont au moins aussi nombreux que tous les autres."
+      },
+      {
+        "face": "whisper",
+        "text": "Le matin, ne fixe pas tes amis loups…"
+      },
+      {
+        "face": "evil",
+        "text": "…et accuse-les de temps en temps. Tu auras l’air si innocent !"
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "alpha_wolf": [
+      {
+        "face": "proud",
+        "text": "Inclinez-vous, le chef est là ! Tu es le Loup Alpha."
+      },
+      {
+        "face": "point",
+        "text": "Tu chasses avec la meute. Et une fois par partie, tu peux infecter la victime au lieu de la tuer."
+      },
+      {
+        "face": "evil",
+        "text": "Elle devient un loup en secret et garde son pouvoir. Ton narrateur te permettra peut-être de recommencer !"
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes dès que les loups sont au moins aussi nombreux que tous les autres."
+      },
+      {
+        "face": "whisper",
+        "text": "Infecte quelqu’un en qui le village a déjà confiance…"
+      },
+      {
+        "face": "shy",
+        "text": "Un de mes amis s’est fait infecter, un jour. On a cru tout ce qu’il disait, et on a perdu, haha."
+      },
+      {
+        "face": "wink",
+        "text": "Et la Voyante voit toujours un joueur infecté comme innocent. Un régal."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "dark_wolf": [
+      {
+        "face": "whisper",
+        "text": "Chuuut… tu es le Loup Noir."
+      },
+      {
+        "face": "laugh",
+        "text": "Enfin quelqu’un qui peut faire taire cet ami trop bruyant !"
+      },
+      {
+        "face": "point",
+        "text": "Tu chasses avec la meute. Puis tu te réveilles et tu paralyses un joueur : demain, il ne parle pas et ne vote pas."
+      },
+      {
+        "face": "calm",
+        "text": "Mais jamais le même joueur deux nuits de suite."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes dès que les loups sont au moins aussi nombreux que tous les autres."
+      },
+      {
+        "face": "evil",
+        "text": "Ma ruse préférée : paralyse-toi toi-même ! Personne ne soupçonne la pauvre victime."
+      },
+      {
+        "face": "think",
+        "text": "Ou fais taire la personne qui commence à te démasquer."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "seer": [
+      {
+        "face": "think",
+        "text": "Oh, je vois… tu es la Voyante !"
+      },
+      {
+        "face": "laugh",
+        "text": "Tu as compris ? Je vois ? OK, OK, j’arrête."
+      },
+      {
+        "face": "point",
+        "text": "La nuit, désigne quelqu’un. Pouce baissé : c’est un loup. Pouce levé : ce n’en est pas un."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "whisper",
+        "text": "N’étale pas ce que tu sais dès le premier jour, sinon tu seras le prochain dîner des loups."
+      },
+      {
+        "face": "think",
+        "text": "Et ne crois pas tes yeux à 100 %. Le Loup Furtif et les joueurs infectés ont l’air innocents…"
+      },
+      {
+        "face": "sad",
+        "text": "…et le pauvre Lycan a l’air d’un loup."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "witch": [
+      {
+        "face": "shout",
+        "text": "BRÛLEZ LA SORCIÈRE !"
+      },
+      {
+        "face": "laugh",
+        "text": "Haha, je plaisante, détends-toi… tu es du bon côté."
+      },
+      {
+        "face": "point",
+        "text": "Tu as deux potions pour toute la partie : une qui sauve, une qui tue. Une seule par nuit."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "think",
+        "text": "Si on te montre une victime, ce n’était pas un loup cette nuit-là. Tu peux presque lui faire confiance !"
+      },
+      {
+        "face": "whisper",
+        "text": "Un jour, un ami en qui j’avais confiance m’a demandé d’empoisonner le maire. Je l’ai fait…"
+      },
+      {
+        "face": "shock",
+        "text": "…et mon ami était infecté ! On a perdu, haha."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "salvator": [
+      {
+        "face": "proud",
+        "text": "Regarde-toi, avec ton auréole et tout ! Tu es le Salvateur, l’ange gardien de tout le monde."
+      },
+      {
+        "face": "point",
+        "text": "Chaque nuit, protège quelqu’un de tout danger. Ça peut être toi !"
+      },
+      {
+        "face": "calm",
+        "text": "Mais jamais le même joueur deux nuits de suite."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "think",
+        "text": "Demande-toi : si j’étais un loup, qui est-ce que je mangerais ce soir ? Protège cette personne."
+      },
+      {
+        "face": "wink",
+        "text": "On ne te dit jamais si tu as sauvé quelqu’un. Mais un matin sans victime ? C’était peut-être toi."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "hunter": [
+      {
+        "face": "scared",
+        "text": "Ouh là, personne n’a envie de t’embêter ! Tu es le Chasseur."
+      },
+      {
+        "face": "point",
+        "text": "Quand tu es éliminé, tu dois aussitôt tirer sur quelqu’un, qui sort du jeu aussi."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "think",
+        "text": "Aie toujours un nom en tête. Il ne faut pas paniquer avec une arbalète dans les mains."
+      },
+      {
+        "face": "whisper",
+        "text": "Laisse entendre que t’éliminer serait une mauvaise idée. Les loups détestent les surprises."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "apprentice_seer": [
+      {
+        "face": "whisper",
+        "text": "Psst, par ici ! Tu es l’Apprentie Voyante."
+      },
+      {
+        "face": "laugh",
+        "text": "Pas de devoirs, promis."
+      },
+      {
+        "face": "point",
+        "text": "Tant que la Voyante est en vie, tu dors. Si elle est éliminée, tu deviens la nouvelle Voyante."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "wink",
+        "text": "D’ici là, fais-toi oublier. Les gens ennuyeux vivent plus longtemps."
+      },
+      {
+        "face": "think",
+        "text": "Repère qui semble savoir des choses. Si cette personne tombe, tu pourras continuer son travail."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "beholder": [
+      {
+        "face": "laugh",
+        "text": "Tu connais un secret, tu connais un secret ! Tu es l’Observateur."
+      },
+      {
+        "face": "point",
+        "text": "La première nuit, on te montre qui est la Voyante."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "think",
+        "text": "Quand la Voyante laisse entendre quelque chose, écoute ! Et aide le village à y croire."
+      },
+      {
+        "face": "whisper",
+        "text": "Mais ne la défends pas trop fort, sinon les loups comprendront pourquoi."
+      },
+      {
+        "face": "laugh",
+        "text": "Et par pitié, arrête de la fixer !"
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "aura_seer": [
+      {
+        "face": "calm",
+        "text": "Mmm, je sens une belle énergie en toi… tu es la Voyante d’Aura !"
+      },
+      {
+        "face": "point",
+        "text": "Chaque nuit, désigne quelqu’un. Pouce levé : cette personne a un pouvoir spécial. Pouce baissé : non."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "stop",
+        "text": "Attention, ça ne trouve pas les loups ! Un simple Loup-garou n’a pas de pouvoir, et la Voyante en a un."
+      },
+      {
+        "face": "think",
+        "text": "Quelqu’un dit « Je suis un simple villageois », mais tu as vu un pouce levé ? On te cache quelque chose."
+      },
+      {
+        "face": "wink",
+        "text": "C’est peut-être une bonne chose, cela dit."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "pi": [
+      {
+        "face": "think",
+        "text": "Enfile ton imperméable : tu es le Détective !"
+      },
+      {
+        "face": "point",
+        "text": "Les nuits 1, 3, 5 et ainsi de suite, désigne un joueur."
+      },
+      {
+        "face": "think",
+        "text": "Tu apprends s’il y a au moins un loup parmi lui et ses deux voisins."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "proud",
+        "text": "Pouce levé ? Excellente nouvelle : trois innocents d’un coup !"
+      },
+      {
+        "face": "think",
+        "text": "Pouce baissé ? La prochaine fois, décale-toi d’une place et regarde si la réponse change."
+      },
+      {
+        "face": "sad",
+        "text": "Le Lycan peut te tromper : ici, il compte comme un loup."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "lycan": [
+      {
+        "face": "shock",
+        "text": "Oh non, tu as bu la potion bizarre, c’est ça ? Tu es le Lycan."
+      },
+      {
+        "face": "point",
+        "text": "Tu es un gentil villageois, mais la Voyante, le Détective et l’Ours te prennent pour un loup."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "calm",
+        "text": "Si quelqu’un est soudain très sûr de lui à ton sujet, ne panique pas. C’est ce que ferait un loup."
+      },
+      {
+        "face": "wink",
+        "text": "Fais-toi vite des amis. Tu auras besoin de gens qui te croient."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "mason": [
+      {
+        "face": "whisper",
+        "text": "C’est l’heure de la poignée de main secrète ! Tu es Franc-maçon, et il y en a d’autres."
+      },
+      {
+        "face": "point",
+        "text": "La première nuit, tu te réveilles et tu vois les autres Francs-maçons."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "proud",
+        "text": "Savoir que quelqu’un est du bon côté, c’est un cadeau. Écoutez-vous !"
+      },
+      {
+        "face": "whisper",
+        "text": "Mais ne le montrez pas trop."
+      },
+      {
+        "face": "think",
+        "text": "Et reste sur tes gardes : un Franc-maçon peut être infecté plus tard, et personne ne te le dira."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "little_girl": [
+      {
+        "face": "shock",
+        "text": "Tu ne devrais pas être au lit ? Tu es la Petite Fille !"
+      },
+      {
+        "face": "point",
+        "text": "Pendant que les loups sont réveillés, tu peux ouvrir les yeux en cachette. Personne d’autre n’en a le droit !"
+      },
+      {
+        "face": "scared",
+        "text": "Mais si un loup te surprend, tu deviens leur victime."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "stop",
+        "text": "Espionne seulement pendant le tour des loups. À tout autre moment, c’est de la triche et tu sors du jeu."
+      },
+      {
+        "face": "whisper",
+        "text": "Vite et discrètement ! Un seul nom suffit. Les yeux gourmands se font manger."
+      },
+      {
+        "face": "wink",
+        "text": "Et le matin, n’aie pas la tête de quelqu’un qui a vu un monstre."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "bear": [
+      {
+        "face": "shout",
+        "text": "GRRRR !"
+      },
+      {
+        "face": "laugh",
+        "text": "Pardon, j’ai toujours rêvé de dire ça. Tu es l’Ours !"
+      },
+      {
+        "face": "point",
+        "text": "Tu n’as rien à faire. Chaque matin, le narrateur dit si l’ours grogne."
+      },
+      {
+        "face": "scared",
+        "text": "S’il grogne, un loup est assis juste à côté de toi !"
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "think",
+        "text": "Si un voisin tombe et que les grognements s’arrêtent, tu as sûrement trouvé ton loup."
+      },
+      {
+        "face": "sad",
+        "text": "Mais un Lycan à côté de toi te fait grogner aussi."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "owl": [
+      {
+        "face": "wave",
+        "text": "Hou-hou, il y a quelqu’un ?"
+      },
+      {
+        "face": "laugh",
+        "text": "Haha, pardon. Tu es le Hibou !"
+      },
+      {
+        "face": "point",
+        "text": "Chaque nuit, désigne quelqu’un. Tu apprends si on l’a réveillé cette nuit."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "calm",
+        "text": "Se réveiller n’est pas un crime : beaucoup de gentils le font aussi."
+      },
+      {
+        "face": "think",
+        "text": "Mais si un « simple villageois » était debout en pleine nuit… hmm, intéressant."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "prince": [
+      {
+        "face": "proud",
+        "text": "Votre Altesse ! Tu es le Prince."
+      },
+      {
+        "face": "point",
+        "text": "Aucune attaque de nuit ne peut te tuer. Tu peux dormir comme un bébé."
+      },
+      {
+        "face": "scared",
+        "text": "Seul le jour est dangereux : le vote, le tir du Chasseur ou le Dictateur."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "think",
+        "text": "Ton ennemi, ce n’est pas les loups, c’est un village qui se méfie de toi. Sois agréable à table !"
+      },
+      {
+        "face": "wink",
+        "text": "Et ose parler pendant le débat. Les loups ne pourront pas te tuer cette nuit pour ça."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "musketeer": [
+      {
+        "face": "shout",
+        "text": "En garde !"
+      },
+      {
+        "face": "proud",
+        "text": "Tu es le Mousquetaire, à un battement de cœur de la couronne."
+      },
+      {
+        "face": "point",
+        "text": "La première nuit, tu apprends qui est le Prince. S’il est éliminé, tu deviens le nouveau Prince."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "think",
+        "text": "Dès le début, tu connais quelqu’un du bon côté. Ça vaut de l’or !"
+      },
+      {
+        "face": "whisper",
+        "text": "Défends le Prince quand le village s’emballe, mais sans que ça se voie trop."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "bodyguard": [
+      {
+        "face": "proud",
+        "text": "Lunettes noires, oreillette en place. Tu es le Garde du corps !"
+      },
+      {
+        "face": "point",
+        "text": "La première nuit, tu apprends qui est le Prince."
+      },
+      {
+        "face": "scared",
+        "text": "S’il va être éliminé par le vote, un tir ou le Dictateur, c’est toi qui sors à sa place."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "think",
+        "text": "Donc chaque vote contre le Prince est un vote contre toi. Défends-le bien !"
+      },
+      {
+        "face": "laugh",
+        "text": "Ça marche tout seul, une seule fois. Pas besoin de te jeter devant qui que ce soit : reste sur ta chaise."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "knight": [
+      {
+        "face": "proud",
+        "text": "Armure qui brille, grand cœur… tu es le Chevalier !"
+      },
+      {
+        "face": "point",
+        "text": "Chaque nuit, garde un autre joueur. S’il est attaqué, c’est toi qui prends l’attaque."
+      },
+      {
+        "face": "calm",
+        "text": "Mais jamais le même joueur deux nuits de suite."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "sad",
+        "text": "Garde quelqu’un qui compte plus que toi pour le village. Oui, ça fait mal, je sais."
+      },
+      {
+        "face": "shock",
+        "text": "Et si les loups essaient d’infecter ton protégé, c’est toi qui es infecté !"
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "forger": [
+      {
+        "face": "proud",
+        "text": "Cling, clang ! Tu es le Forgeron, et les affaires marchent bien ce soir."
+      },
+      {
+        "face": "point",
+        "text": "La nuit, tu peux forger un bouclier ou une épée et l’offrir à un autre joueur."
+      },
+      {
+        "face": "calm",
+        "text": "En général, tu en as un de chaque. Ils marchent dès la nuit suivante."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "think",
+        "text": "Un bouclier arrête une attaque. Une épée permet de tuer une fois…"
+      },
+      {
+        "face": "scared",
+        "text": "…alors, s’il te plaît, ne donne pas l’épée à un loup ! Attends d’avoir vraiment confiance."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "priest": [
+      {
+        "face": "calm",
+        "text": "Sois béni, mon enfant ! Tu es le Prêtre."
+      },
+      {
+        "face": "point",
+        "text": "Une fois par partie, mais pas la première nuit, tu peux prier. Cette nuit-là, personne ne peut être tué."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "think",
+        "text": "Une nuit calme offre au village un jour de plus pour réfléchir. Garde-la pour les moments difficiles."
+      },
+      {
+        "face": "wink",
+        "text": "Mais n’attends pas trop : une prière jamais dite n’aide personne."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "warden": [
+      {
+        "face": "proud",
+        "text": "C’est toi qui as les clés, chef ! Tu es le Geôlier."
+      },
+      {
+        "face": "point",
+        "text": "Chaque nuit, enferme quelqu’un. Son pouvoir ne marche plus, mais rien ne peut lui faire de mal."
+      },
+      {
+        "face": "calm",
+        "text": "Jamais le même joueur deux nuits de suite."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "think",
+        "text": "Enferme quelqu’un de louche pour l’arrêter, ou quelqu’un d’important pour le mettre à l’abri."
+      },
+      {
+        "face": "shy",
+        "text": "Mais un gentil dans ta prison perd aussi sa nuit. Désolé, la Voyante !"
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "wise": [
+      {
+        "face": "calm",
+        "text": "Ah, vénérable Ancien, on t’attendait. Oui, l’Ancien, c’est toi !"
+      },
+      {
+        "face": "point",
+        "text": "Tu survis à la première attaque des loups. S’ils te tuent plus tard, ils perdent leurs pouvoirs spéciaux."
+      },
+      {
+        "face": "scared",
+        "text": "Mais si le village t’exécute, tous les villageois perdent les leurs !"
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "stop",
+        "text": "Alors quoi qu’il arrive, évite l’exécution ! Parle, explique-toi, inspire confiance."
+      },
+      {
+        "face": "wink",
+        "text": "Et les loups ? Qu’ils viennent. Ça leur coûte plus cher qu’à toi."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "diseased": [
+      {
+        "face": "sad",
+        "text": "Atchoum ! Euh, garde peut-être un peu tes distances… tu es le Malade."
+      },
+      {
+        "face": "point",
+        "text": "Si les loups te tuent ou t’infectent, ils sont trop malades pour chasser la nuit suivante."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "laugh",
+        "text": "Tu es le pire dîner du village. Alors aie l’air délicieux !"
+      },
+      {
+        "face": "whisper",
+        "text": "N’en dis pas trop. Si les loups devinent, ils mangeront simplement quelqu’un d’autre."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "hero": [
+      {
+        "face": "proud",
+        "text": "Musique dramatique, s’il vous plaît… tu es le Héros !"
+      },
+      {
+        "face": "point",
+        "text": "Une fois par partie, la nuit, tu peux attaquer quelqu’un."
+      },
+      {
+        "face": "sad",
+        "text": "Et tu meurs cette nuit-là, quoi qu’il arrive."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "laugh",
+        "text": "Tu n’as qu’un essai, alors sois sûr de toi. Un Héros qui élimine la Voyante n’est pas un héros, haha."
+      },
+      {
+        "face": "think",
+        "text": "Si tu sens que le village va voter contre toi demain, c’est cette nuit ou jamais."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "thug": [
+      {
+        "face": "scared",
+        "text": "OK, OK, je ne veux pas d’ennuis ! Tu es le Brigand."
+      },
+      {
+        "face": "point",
+        "text": "Quand un de tes voisins est éliminé, tu gagnes le droit de tuer une fois, la nuit de ton choix ensuite."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "calm",
+        "text": "Rien ne presse. S’énerver, c’est facile. Avoir raison, c’est mieux."
+      },
+      {
+        "face": "think",
+        "text": "Ta cible peut être protégée : si ton attaque échoue, ça ne veut pas dire qu’elle est spéciale."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "witcher": [
+      {
+        "face": "proud",
+        "text": "Tête grognon, épée bien aiguisée, zéro bavardage… tu es le Sorceleur !"
+      },
+      {
+        "face": "point",
+        "text": "Une fois, pendant les trois premières nuits, pose un piège sur quelqu’un. Si c’est un loup, il meurt."
+      },
+      {
+        "face": "proud",
+        "text": "Et si les loups attaquent cette personne, l’attaque échoue et un loup meurt."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "think",
+        "text": "Piège donc quelqu’un de très louche, ou quelqu’un que les loups adoreraient manger."
+      },
+      {
+        "face": "laugh",
+        "text": "Tu peux même te piéger toi-même. Allez, les loups, mordez !"
+      },
+      {
+        "face": "calm",
+        "text": "N’oublie pas : après la nuit 3, c’est trop tard."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "dictator": [
+      {
+        "face": "shout",
+        "text": "Tout le monde debout ! Tu es le Dictateur !"
+      },
+      {
+        "face": "laugh",
+        "text": "La démocratie, c’est tellement surfait."
+      },
+      {
+        "face": "point",
+        "text": "Une fois par partie, avant le vote, lève-toi, dis « Je prends le pouvoir » et désigne quelqu’un."
+      },
+      {
+        "face": "scared",
+        "text": "Si c’est un loup, il sort et tu deviens maire. Sinon, vous sortez tous les deux. Pas de vote ce jour-là."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "stop",
+        "text": "Alors il faut être vraiment, vraiment sûr. Se tromper comme ça, c’est terrible."
+      },
+      {
+        "face": "think",
+        "text": "Le Sbire et le Lycan ne comptent pas comme des loups ici, même s’ils en ont l’air."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "guest": [
+      {
+        "face": "wave",
+        "text": "Toc toc ! Tu es l’Invité. J’espère que tu as apporté des chips."
+      },
+      {
+        "face": "point",
+        "text": "La nuit, rends visite à quelqu’un. S’il y a une Voyante, tu ne sors que les nuits paires."
+      },
+      {
+        "face": "scared",
+        "text": "Si ton hôte est un loup, tu meurs. Si les loups attaquent l’un de vous, vous mourez tous les deux."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "whisper",
+        "text": "Mon astuce : vote contre la personne que tu vas voir cette nuit, et fais-le remarquer."
+      },
+      {
+        "face": "think",
+        "text": "Si tu meurs seul, voilà leur indice : ton hôte était sûrement un loup !"
+      },
+      {
+        "face": "wink",
+        "text": "Et si tu survis, tes anciens votes montrent chez qui c’était sans danger."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "lawyer": [
+      {
+        "face": "shout",
+        "text": "Objection !"
+      },
+      {
+        "face": "laugh",
+        "text": "Haha, j’adore celui-là. Tu es l’Avocat."
+      },
+      {
+        "face": "point",
+        "text": "La première nuit, choisis deux clients. S’ils sont éliminés tous les deux, tu tombes avec eux et tu perds."
+      },
+      {
+        "face": "open",
+        "text": "Sinon, tu gagnes avec le village."
+      },
+      {
+        "face": "think",
+        "text": "Ta seule arme, c’est ta langue, alors plaide ! Mais pas au point de passer pour un loup."
+      },
+      {
+        "face": "shy",
+        "text": "Ton client est peut-être un loup. Gênant… Garde l’autre en vie !"
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "judge": [
+      {
+        "face": "shout",
+        "text": "Silence ! SILENCE !"
+      },
+      {
+        "face": "proud",
+        "text": "Tu es le Juge."
+      },
+      {
+        "face": "point",
+        "text": "La première nuit, tu conviens d’un signe secret avec le narrateur."
+      },
+      {
+        "face": "calm",
+        "text": "Une fois par partie, fais ce signe avant le début du vote : pas de vote aujourd’hui, la nuit tombe."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "laugh",
+        "text": "Garde-le pour le jour où le village va faire une énorme bêtise. Tu le sauras."
+      },
+      {
+        "face": "whisper",
+        "text": "Assure-toi que le narrateur te voit. Personne n’entendra ton nom."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "doppelganger": [
+      {
+        "face": "shock",
+        "text": "Attends, je ne viens pas de te parler ?"
+      },
+      {
+        "face": "laugh",
+        "text": "Oh ! Tu es le Sosie."
+      },
+      {
+        "face": "point",
+        "text": "Les nuits 2, 4, 6 et ainsi de suite, désigne quelqu’un. Pour cette nuit, tu utilises son pouvoir."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "proud",
+        "text": "Quand ça marche, tu apprends aussi son rôle. Deux cadeaux en un !"
+      },
+      {
+        "face": "think",
+        "text": "Bras croisés ? C’est raté : peut-être un loup, un solitaire, ou quelqu’un sans pouvoir de nuit."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "faceless_villager": [
+      {
+        "face": "wave",
+        "text": "Salut, toi ! Ou… la personne que tu veux être. Tu es le Sans-Visage."
+      },
+      {
+        "face": "point",
+        "text": "Une fois, pendant les trois premières nuits, désigne quelqu’un et prends son rôle."
+      },
+      {
+        "face": "evil",
+        "text": "Si c’est un loup, tu deviens un loup aussi !"
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le camp du rôle que tu as pris."
+      },
+      {
+        "face": "think",
+        "text": "Désigne quelqu’un qui a l’air utile, et sois prêt à changer de camp."
+      },
+      {
+        "face": "whisper",
+        "text": "Un ami Sans-Visage avait copié un villageois, et on lui faisait tous confiance…"
+      },
+      {
+        "face": "shock",
+        "text": "…puis il a été infecté et il a trompé toute la table ! La confiance est une arme, haha."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "robber": [
+      {
+        "face": "think",
+        "text": "Hé ! Quelqu’un a vu mon portefeuille ?"
+      },
+      {
+        "face": "shock",
+        "text": "Oh. Tu es le Voleur."
+      },
+      {
+        "face": "point",
+        "text": "Une fois, pendant les trois premières nuits, vole le rôle d’un villageois. Il est à toi dès la nuit suivante."
+      },
+      {
+        "face": "sad",
+        "text": "Et ta victime devient un simple Villageois. La pauvre."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "calm",
+        "text": "Si ça rate, tu peux réessayer, mais seulement jusqu’à la nuit 3."
+      },
+      {
+        "face": "think",
+        "text": "Et retiens avec qui ça a raté : un loup, le Sbire, un solitaire, ou quelqu’un sans pouvoir."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "lady": [
+      {
+        "face": "proud",
+        "text": "Madame ! Tu es la Dame, et il est temps de te trouver un mari."
+      },
+      {
+        "face": "point",
+        "text": "Une fois, pendant les trois premières nuits, choisis un mari. Quand il est éliminé, tu prends son rôle."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, sauf si son rôle te fait changer de camp."
+      },
+      {
+        "face": "wink",
+        "text": "Choisis quelqu’un qui a l’air puissant. Et peut-être pas quelqu’un d’immortel, héhé."
+      },
+      {
+        "face": "shock",
+        "text": "Il ne sait pas que vous êtes mariés. Et si c’était un loup… surprise, toi aussi !"
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "fool": [
+      {
+        "face": "laugh",
+        "text": "Haha, regardez-moi ce chapeau ! Tu es le Fou, et tu vas faire du shopping."
+      },
+      {
+        "face": "point",
+        "text": "On te montre trois rôles absents de la partie. Avant la fin de la nuit 3, choisis-en un et prends-le."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "think",
+        "text": "Regarde ce qui manque au village, puis choisis."
+      },
+      {
+        "face": "calm",
+        "text": "N’attends pas trop : après la nuit 3, tu restes simple Villageois."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "drunk": [
+      {
+        "face": "think",
+        "text": "Héééé… combien de doigts tu vois, là ?"
+      },
+      {
+        "face": "laugh",
+        "text": "Laisse tomber. Tu es l’Ivrogne !"
+      },
+      {
+        "face": "point",
+        "text": "Tu commences comme simple Villageois. Quand le premier membre du village tombe, tu dessoûles et tu prends son rôle."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "calm",
+        "text": "D’ici là, détends-toi et écoute."
+      },
+      {
+        "face": "sad",
+        "text": "Si le premier à tomber est un simple Villageois ou le Lycan, tu restes villageois. Pas de chance, reprends un verre."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "triple_face": [
+      {
+        "face": "wave",
+        "text": "Salut, salut et salut !"
+      },
+      {
+        "face": "proud",
+        "text": "Tu es Triple Visage : trois rôles pour le prix d’un."
+      },
+      {
+        "face": "point",
+        "text": "Nuit 1, tu es la Voyante. Nuit 2, tu es la Sorcière avec deux potions, rien que pour cette nuit."
+      },
+      {
+        "face": "proud",
+        "text": "À partir de la nuit 3, tu es le Chasseur."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "stop",
+        "text": "La nuit 2, utilise tes potions ou elles sont perdues. Tu peux même utiliser les deux !"
+      },
+      {
+        "face": "think",
+        "text": "Dès la nuit 3, garde un nom en tête pour ton dernier tir."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "cupid": [
+      {
+        "face": "laugh",
+        "text": "Ooooh, regardez qui vient répandre l’amour ! Tu es Cupidon."
+      },
+      {
+        "face": "wink",
+        "text": "Aucune pression, tu joues seulement avec le cœur des gens. Et leur vie."
+      },
+      {
+        "face": "point",
+        "text": "Une fois, pendant les trois premières nuits, rends deux joueurs amoureux. Si l’un meurt, l’autre meurt aussi."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "whisper",
+        "text": "Mais si ton Amoureux est d’un autre camp, vous gagnez seulement à deux, en étant les derniers en vie."
+      },
+      {
+        "face": "think",
+        "text": "Oui, tu peux te choisir. Mais ta vie dépendra alors de celle de l’autre."
+      },
+      {
+        "face": "evil",
+        "text": "Et un loup amoureux d’un villageois ? Le chaos total. J’adore."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "cursed": [
+      {
+        "face": "sad",
+        "text": "Aïe, pas de chance, mon ami. Tu es le Maudit. Ne passe sous aucune échelle aujourd’hui."
+      },
+      {
+        "face": "point",
+        "text": "Tu es un villageois. Mais si les loups t’attaquent, tu ne meurs pas…"
+      },
+      {
+        "face": "evil",
+        "text": "…tu deviens l’un d’eux !"
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, ou avec les loups si tu en deviens un."
+      },
+      {
+        "face": "calm",
+        "text": "Pour l’instant, joue comme un bon villageois, et sincèrement."
+      },
+      {
+        "face": "think",
+        "text": "Si tu te transformes, on te fait déjà confiance. Mais tout le monde verra un loup, même la Voyante."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "wild_child": [
+      {
+        "face": "laugh",
+        "text": "Tu t’es coiffé avec une fourchette ? Tu es l’Enfant sauvage !"
+      },
+      {
+        "face": "point",
+        "text": "La première nuit, choisis un père. S’il est éliminé, tu deviens un loup."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, ou avec les loups si tu en deviens un."
+      },
+      {
+        "face": "calm",
+        "text": "Tu veux rester gentil ? Garde ton père en vie, mais sans que ça se voie."
+      },
+      {
+        "face": "wink",
+        "text": "Tu veux de l’action ? Eh bien… choisis quelqu’un qui parle trop, héhé."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "ghost": [
+      {
+        "face": "shout",
+        "text": "BOUH !"
+      },
+      {
+        "face": "laugh",
+        "text": "Tu es le Fantôme. La bonne nouvelle : pour toi, mourir n’est que le début."
+      },
+      {
+        "face": "point",
+        "text": "Une fois éliminé, tu donnes une lettre au village chaque matin."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "think",
+        "text": "La première lettre du nom d’un suspect, c’est un bon début."
+      },
+      {
+        "face": "shy",
+        "text": "Sauf si la moitié de la table commence par la même lettre, haha."
+      },
+      {
+        "face": "calm",
+        "text": "Tant que tu es en vie, retiens tout. Tu auras largement le temps de t’en servir plus tard."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "troublemaker": [
+      {
+        "face": "think",
+        "text": "Oh là là. Je connais ce sourire. Tu es le Semeur de troubles !"
+      },
+      {
+        "face": "point",
+        "text": "Chaque nuit, tu peux choisir deux joueurs. Toute attaque contre l’un touche l’autre à la place."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "evil",
+        "text": "Associe une victime probable à quelqu’un de louche, et laisse les loups mordre leur propre ami !"
+      },
+      {
+        "face": "calm",
+        "text": "Tu hésites ? Secoue la tête et ne fais rien. Le chaos, c’est drôle, mais ça peut tuer la mauvaise personne."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "puppeteer": [
+      {
+        "face": "evil",
+        "text": "Dansez, mes marionnettes, dansez !"
+      },
+      {
+        "face": "shy",
+        "text": "Hum, pardon. Tu es le Marionnettiste."
+      },
+      {
+        "face": "point",
+        "text": "Une fois par partie, tu prends le contrôle : tu choisis qui la Voyante sonde, ou qui la Sorcière empoisonne."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "stop",
+        "text": "Le poison est plus fort, mais on ne revient pas en arrière. Sois sûr de toi !"
+      },
+      {
+        "face": "think",
+        "text": "Envoyer la Voyante chez ton suspect numéro un n’est jamais une mauvaise idée."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "raven": [
+      {
+        "face": "shout",
+        "text": "Croâ !"
+      },
+      {
+        "face": "evil",
+        "text": "Tu es le Corbeau. Quelqu’un va passer une très mauvaise journée."
+      },
+      {
+        "face": "point",
+        "text": "Chaque jour, juste avant le vote, tout le monde ferme les yeux et tu peux choisir quelqu’un."
+      },
+      {
+        "face": "evil",
+        "text": "Cette personne commence avec deux voix contre elle."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "think",
+        "text": "Deux voix peuvent tout changer, alors garde-les pour ton meilleur suspect."
+      },
+      {
+        "face": "wink",
+        "text": "Tu peux marquer la même personne tous les jours. Oui, c’est méchant. Oui, c’est permis."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "cat": [
+      {
+        "face": "wave",
+        "text": "Miaou ! Tu es le Chat. Neuf vies, zéro patience."
+      },
+      {
+        "face": "point",
+        "text": "Si les loups t’attaquent, tu survis."
+      },
+      {
+        "face": "evil",
+        "text": "La nuit suivante, tu vois qui sont les loups, et tu en emportes un avec toi."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "wink",
+        "text": "Tu veux te faire attaquer ! Aie l’air d’un villageois important et délicieux."
+      },
+      {
+        "face": "think",
+        "text": "Choisis le loup qui t’inquiète le plus, car tu n’en auras qu’un."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "sheep": [
+      {
+        "face": "shout",
+        "text": "Bêêêêê !"
+      },
+      {
+        "face": "sad",
+        "text": "Tu es le Mouton. Mignon, tout doux, et toujours accusé."
+      },
+      {
+        "face": "point",
+        "text": "Si un vote finit à égalité, c’est toi qu’on exécute, et tu désignes le prochain Mouton."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "stop",
+        "text": "Les égalités sont tes ennemies ! Aide le village à se mettre d’accord sur un nom."
+      },
+      {
+        "face": "evil",
+        "text": "Si tu dois partir, passe la laine à quelqu’un que tu soupçonnes. Douce vengeance."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "hoodlum": [
+      {
+        "face": "whisper",
+        "text": "Chut, je n’ai rien vu. Tu es le Voyou."
+      },
+      {
+        "face": "point",
+        "text": "La première nuit, choisis deux cibles. Elles n’en savent rien."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes si les deux sont éliminées et que tu es encore en vie à la fin, quel que soit le camp vainqueur."
+      },
+      {
+        "face": "stop",
+        "text": "Mais si quelqu’un comme l’Ange gagne seul, tu perds aussi."
+      },
+      {
+        "face": "think",
+        "text": "Ne t’acharne pas trop sur les deux, sinon on se demandera pourquoi."
+      },
+      {
+        "face": "wink",
+        "text": "Le plus dur, ce n’est pas tes cibles, c’est de rester en vie. Sois l’ami de tout le monde."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "angel": [
+      {
+        "face": "shock",
+        "text": "Bon, celui-là est bizarre : tu veux que le village vote contre toi. Tu es l’Ange !"
+      },
+      {
+        "face": "point",
+        "text": "Si le village t’élimine au premier jour de vote, tu gagnes seul et tous les autres perdent."
+      },
+      {
+        "face": "open",
+        "text": "Si ça ne marche pas, tu deviens un simple Villageois et tu gagnes avec le village."
+      },
+      {
+        "face": "think",
+        "text": "Sois louche, mais pas trop ! Si on flaire un Ange, personne ne votera contre toi."
+      },
+      {
+        "face": "wink",
+        "text": "Une mauvaise excuse ou un rire nerveux, ça fait des merveilles."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "sect_leader": [
+      {
+        "face": "proud",
+        "text": "Bienvenue, grand maître ! Jolie robe. Tu es le Gourou."
+      },
+      {
+        "face": "point",
+        "text": "Chaque nuit, tu recrutes quelqu’un en secret dans ta secte. Cette personne n’en sait rien."
+      },
+      {
+        "face": "evil",
+        "text": "Tu gagnes seul quand tous les autres joueurs en vie sont dans ta secte."
+      },
+      {
+        "face": "whisper",
+        "text": "Il te faut du temps, alors reste en vie et fais-toi discret."
+      },
+      {
+        "face": "think",
+        "text": "Recrute ceux qui vont sûrement survivre. Les autres quitteront la partie de toute façon."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "dark_cupid": [
+      {
+        "face": "sad",
+        "text": "L’amour, c’est beau… et puis ça meurt."
+      },
+      {
+        "face": "evil",
+        "text": "Mouahaha ! Tu es le Cupidon Noir."
+      },
+      {
+        "face": "point",
+        "text": "Une fois, pendant les trois premières nuits, rends deux joueurs amoureux. Tu ne peux pas te choisir."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes si les deux Amoureux sont morts avant la fin, quel que soit le camp vainqueur. Même mort !"
+      },
+      {
+        "face": "stop",
+        "text": "Mais si quelqu’un comme l’Ange gagne seul, tu perds aussi."
+      },
+      {
+        "face": "think",
+        "text": "Il suffit d’en faire éliminer un : l’autre suit."
+      },
+      {
+        "face": "whisper",
+        "text": "Choisis quelqu’un que le village va vite soupçonner. Pour le reste, il suffit de parler."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "rat": [
+      {
+        "face": "scared",
+        "text": "Beurk ! Euh, je veux dire… bonjour ! Tu es le Rat."
+      },
+      {
+        "face": "point",
+        "text": "Chaque nuit, tu donnes la peste à quelqu’un. Trois jours plus tard, cette personne meurt."
+      },
+      {
+        "face": "evil",
+        "text": "Tu gagnes seul si tous les autres joueurs en vie ont la peste."
+      },
+      {
+        "face": "whisper",
+        "text": "Le village remarquera le premier mort de la peste, alors aie l’air aussi inquiet que tout le monde."
+      },
+      {
+        "face": "think",
+        "text": "Et méfie-toi du Médecin : lui seul peut soigner ton œuvre."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "doctor": [
+      {
+        "face": "calm",
+        "text": "Le docteur va te recevoir !"
+      },
+      {
+        "face": "laugh",
+        "text": "Ah mais non, c’est toi. Tu es le Médecin."
+      },
+      {
+        "face": "point",
+        "text": "Il y a un Rat dans cette partie. Chaque nuit, examine quelqu’un : si c’est la peste, tu le guéris."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes avec le village, quand il n’y a plus aucun loup."
+      },
+      {
+        "face": "shy",
+        "text": "Tu peux aussi t’examiner toi-même. Même les médecins tombent malades !"
+      },
+      {
+        "face": "think",
+        "text": "Tu as trouvé un malade ? Demande-toi qui voudrait s’en débarrasser."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "lonely_wolf": [
+      {
+        "face": "sad",
+        "text": "Oooh, on dirait que tu as besoin d’un câlin…"
+      },
+      {
+        "face": "scared",
+        "text": "NON, j’ai rien dit, pitié, ne mords pas ! Tu es le Loup Solitaire."
+      },
+      {
+        "face": "point",
+        "text": "Tu chasses avec les loups, et ils te prennent pour l’un des leurs."
+      },
+      {
+        "face": "evil",
+        "text": "Les nuits 1, 3, 5 et ainsi de suite, tu tues aussi qui tu veux. Même un loup !"
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes seul, en étant le tout dernier en vie."
+      },
+      {
+        "face": "whisper",
+        "text": "Sers-toi de la meute tant qu’elle est utile, puis débarrasse-t’en."
+      },
+      {
+        "face": "think",
+        "text": "Mais ne tue pas les loups trop tôt. Que le village les cherche, eux, plutôt que toi."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "minion": [
+      {
+        "face": "wave",
+        "text": "Oui, maître ! Tu es le Sbire, le plus grand fan des loups."
+      },
+      {
+        "face": "point",
+        "text": "Tu es humain, mais la première nuit, tu apprends qui sont les loups. Eux ne te connaissent pas !"
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes quand les loups gagnent, même si tu es mort."
+      },
+      {
+        "face": "evil",
+        "text": "Aux yeux de tous, tu n’es pas un loup, alors on te fera confiance. Profites-en, héhé."
+      },
+      {
+        "face": "scared",
+        "text": "Les loups pourraient te manger par erreur. Montre-leur que tu es de leur côté, tout doucement."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "devil_wolf": [
+      {
+        "face": "evil",
+        "text": "Il fait chaud ici, non ? Tu es le Loup Démon !"
+      },
+      {
+        "face": "point",
+        "text": "Tu chasses avec la meute, et tu retires aussi son pouvoir à quelqu’un."
+      },
+      {
+        "face": "calm",
+        "text": "Pour une nuit, ou une seule fois mais pour de bon. Ton narrateur sait quelle version vous jouez."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes dès que les loups sont au moins aussi nombreux que tous les autres."
+      },
+      {
+        "face": "think",
+        "text": "Quelqu’un semble en savoir trop ? Éteins-le."
+      },
+      {
+        "face": "whisper",
+        "text": "Il remarquera le blocage, mais pas qui l’a fait. Garde ton air innocent sous la main."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "dream_wolf": [
+      {
+        "face": "shy",
+        "text": "Zzz… oh, pardon, je t’ai réveillé ? Tu es le Loup Rêveur."
+      },
+      {
+        "face": "point",
+        "text": "Tu es un loup, mais tu dors pendant les chasses. Les autres loups te connaissent, mais toi, tu ne les connais pas."
+      },
+      {
+        "face": "evil",
+        "text": "Quand ils ont tous disparu, tu te réveilles et tu chasses seul."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes dès que les loups sont au moins aussi nombreux que tous les autres."
+      },
+      {
+        "face": "laugh",
+        "text": "Tu as le meilleur alibi : tu dormais vraiment !"
+      },
+      {
+        "face": "think",
+        "text": "Joue comme un villageois. Mais attention à qui tu accuses, c’est peut-être ta propre famille."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "sneaky_wolf": [
+      {
+        "face": "shock",
+        "text": "Qui, toi ? Un loup ? Nooon, jamais !"
+      },
+      {
+        "face": "wink",
+        "text": "Tu es le Loup Furtif."
+      },
+      {
+        "face": "point",
+        "text": "Tu chasses avec la meute, mais quand la Voyante te sonde, elle voit un innocent."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes dès que les loups sont au moins aussi nombreux que tous les autres."
+      },
+      {
+        "face": "proud",
+        "text": "Si quelqu’un laisse entendre que tu es innocent, remercie-le et prends un air modeste."
+      },
+      {
+        "face": "scared",
+        "text": "Ça ne marche que sur la Voyante. Le Détective et l’Ours te sentent toujours !"
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "mystic_wolf": [
+      {
+        "face": "think",
+        "text": "Boule de cristal ? OK. Dents pointues ? OK."
+      },
+      {
+        "face": "evil",
+        "text": "Tu es le Loup Mystique !"
+      },
+      {
+        "face": "point",
+        "text": "Tu chasses avec la meute. Puis tu te réveilles seul et tu désignes quelqu’un : tu apprends si c’est la Voyante."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes dès que les loups sont au moins aussi nombreux que tous les autres."
+      },
+      {
+        "face": "think",
+        "text": "Commence par les gens qui ont l’air un peu trop sûrs d’eux."
+      },
+      {
+        "face": "evil",
+        "text": "Tu l’as trouvée ? Désigne-la pendant le tour de la meute. Bon appétit !"
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "parrot_wolf": [
+      {
+        "face": "wave",
+        "text": "Bonjour ! Bonjour ! Bonjour !"
+      },
+      {
+        "face": "laugh",
+        "text": "Tu es le Loup Écho… Écho… Écho…"
+      },
+      {
+        "face": "point",
+        "text": "Tu chasses avec la meute. Et chaque nuit, tu reçois un mot secret."
+      },
+      {
+        "face": "scared",
+        "text": "Dis-le à voix haute le lendemain, avant le vote, sinon tu es hors jeu !"
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes dès que les loups sont au moins aussi nombreux que tous les autres."
+      },
+      {
+        "face": "whisper",
+        "text": "Cache le mot dans une phrase normale ou une histoire idiote. Ne le lance pas comme une brique, haha."
+      },
+      {
+        "face": "calm",
+        "text": "Dis-le quand c’est ton tour de parler, et n’attends pas la dernière seconde."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "shadow_wolf": [
+      {
+        "face": "shock",
+        "text": "Ouah, tu sors d’où, toi ? Tu es le Loup de l’Ombre."
+      },
+      {
+        "face": "point",
+        "text": "Tu chasses avec la meute. Quand un autre loup à pouvoir spécial est éliminé, tu gagnes ce pouvoir."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes dès que les loups sont au moins aussi nombreux que tous les autres."
+      },
+      {
+        "face": "think",
+        "text": "Reste en retrait. Plus tu vis longtemps, plus tu deviens fort."
+      },
+      {
+        "face": "sad",
+        "text": "Quand tes amis tombent, ne pleure pas trop fort."
+      },
+      {
+        "face": "wink",
+        "text": "Ou si. C’est une excellente couverture."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ],
+    "avenger_wolf": [
+      {
+        "face": "evil",
+        "text": "Cette fois… c’est personnel. Tu es le Loup Vengeur !"
+      },
+      {
+        "face": "point",
+        "text": "Tu chasses avec la meute. Si le poison de la Sorcière tue un autre loup, tu pars à sa recherche."
+      },
+      {
+        "face": "think",
+        "text": "La nuit suivante, tu as deux essais. Si tu devines juste, elle sort du jeu."
+      },
+      {
+        "face": "open",
+        "text": "Tu gagnes dès que les loups sont au moins aussi nombreux que tous les autres."
+      },
+      {
+        "face": "think",
+        "text": "Souviens-toi de qui soupçonnait ton ami avant le poison. C’est ton premier essai."
+      },
+      {
+        "face": "calm",
+        "text": "D’ici là, tu es un loup normal. Souris et attends."
+      },
+      {
+        "face": "stop",
+        "text": "Une règle d’or : ne dis jamais ton rôle à voix haute, sinon tu es hors jeu ! Les sous-entendus, ça va."
+      }
+    ]
+  }
+}

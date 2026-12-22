@@ -149,8 +149,8 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
 - Language screen (2026-12-21, `app/language.tsx`): the languages are cards dealt on the table: finished ones face up with a portrait (`PORTRAIT`)
   and "Good night" in that language, the coming ones face down with the name on a band; the one in use has a gold frame and a tick.
 - DBLS, the guide (user's idea, 2026-12-22; the user drawn as a slim medieval storyteller in a wine-red cloak): `src/ui/Dbls.tsx`, 17 pictures in
-  `assets/images/dbls/` (`dblsPictures.ts`), all texts in `src/i18n/dbls/<language>.json` (English only so far; in a language without that file he
-  doesn't appear). `DblsTalk` explains a role to its player, one speech bubble per tap with a new face, never a block of text: at the deal and in "show one
+  `assets/images/dbls/` (`dblsPictures.ts`), all texts in `src/i18n/dbls/<language>.json` (English, and since 2026-12-22 French and Arabic, not reviewed by the user yet: `docs/dbls-french-review.md`,
+  `docs/dbls-arabic-review.md`, on the PC only; in a language without that file he doesn't appear; keep bubbles and faces the same in every language). `DblsTalk` explains a role to its player, one speech bubble per tap with a new face, never a block of text: at the deal and in "show one
   player" (only after the card was seen) and in All the roles. `DblsAside` whispers a remark to the narrator (`comments.ts` decides which; once per game each) on
   the night's sleep sheet and at dawn: dark with a gold line, never parchment, and never shown to players. Remarks describe choices, not outcomes.
   The user's photos are never committed (`docs/dbls/photos`, on the PC only).
