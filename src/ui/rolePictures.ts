@@ -51,6 +51,7 @@ export const rolePictures: Partial<Record<string, ImageSourcePropType>> = {
   raven: require('../../assets/images/roles/raven.webp'),
   judge: require('../../assets/images/roles/judge.webp'),
   robber: require('../../assets/images/roles/robber.webp'),
+  ghost: require('../../assets/images/roles/ghost.webp'),
   triple_face: require('../../assets/images/roles/triple_face.webp'),
   drunk: require('../../assets/images/roles/drunk.webp'),
   fool: require('../../assets/images/roles/fool.webp'),
