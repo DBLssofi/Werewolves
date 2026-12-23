@@ -9,6 +9,12 @@
     "count": "{{n}} sur {{total}}",
     "onlyYou": "DBLS, rien que pour toi"
   },
+  "says": {
+    "mayor": "Attention, on n’élimine personne ! Vous choisissez un maire : il mène la discussion, parle en dernier, et sa voix compte double.",
+    "oath": "Deux choses à ne jamais dire : votre rôle, et « je le jure ». C’est l’élimination immédiate, et un serment annule aussi le vote du jour !",
+    "oathVote": "Attends ! Un serment annule aussi le vote du jour. Tu l’as vraiment entendu ?",
+    "paralysed": "Une vraie statue jusqu’à ce soir ! La paralysie frappe {{name}} : ni parole, ni vote. Mais vous pouvez voter contre {{name}}."
+  },
   "comments": {
     "loversCross": "Oh, la partie devient intéressante ! {{actor}} et {{target}} sont de camps différents. C’est un nouveau camp, qui gagne s’ils sont les deux derniers en vie.",
     "loversWolves": "{{actor}} et {{target}}, deux loups amoureux ! Si le village en trouve un, l’autre part avec. Héhéhé.",

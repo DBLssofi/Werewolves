@@ -9,6 +9,12 @@
     "count": "{{n}} of {{total}}",
     "onlyYou": "DBLS, only for you"
   },
+  "says": {
+    "mayor": "Careful, you're not throwing anyone out! You're picking a mayor. They lead the talking, speak last, and their vote counts twice.",
+    "oath": "Two things never to say: your own role, and \"I swear\". You're out at once, and an oath also cancels today's vote!",
+    "oathVote": "Wait! An oath also cancels today's vote. Did you really hear one?",
+    "paralysed": "Turned to stone until tonight! {{name}} is paralysed: no talking and no voting today. But you can still vote against {{name}}."
+  },
   "comments": {
     "loversCross": "Ooh, the game just got more interesting! {{actor}} and {{target}} are on different teams. They're a new team now, and they win if they're the last two alive.",
     "loversWolves": "{{actor}} and {{target}}, two wolves in love! So if the village finds one, the other one goes too. Hehehe.",

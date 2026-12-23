@@ -1,6 +1,6 @@
 /**
  * DBLS, the guide (user's idea, 2026-12-22): a storyteller who explains a role to its player in short speech bubbles
- * (one per tap, a new face each time), and whispers remarks to the narrator during the game.
+ * (one per tap, a new face each time), tells the whole table a rule when it is needed (DblsSays), and whispers remarks to the narrator during the game.
  * Texts: src/i18n/dbls/<language>.json. In a language without that file he doesn't appear at all.
  */
 import { useEffect, useState } from 'react';
@@ -9,7 +9,9 @@ import { useTranslation } from 'react-i18next';
 import i18n from '@/i18n';
 import { COMMENTS, type Comment } from '@/packs/werewolves/comments';
 import type { Session } from '@/packs/werewolves/session';
+import { isRtl } from '@/i18n/direction';
 import { Txt } from './kit';
+import { ReadAloud } from './Scroll';
 import { dblsPictures, HEAD_TOP, isDblsFace, type DblsFace } from './dblsPictures';
 import { color, font, radius, space } from './theme';
 
@@ -18,7 +20,7 @@ interface Bubble {
   text: string;
 }
 
-const speaks = () => i18n.hasResourceBundle(i18n.language, 'dbls');
+export const speaks = () => i18n.hasResourceBundle(i18n.language, 'dbls');
 
 /** What DBLS says about a role, bubble by bubble. */
 function bubblesFor(roleId: string): Bubble[] {
@@ -134,21 +136,54 @@ export function DblsAside(props: { session: Session; comment: Comment | null }) 
   // The village's wall is a running joke: every time. The others are said once per game.
   if (!c || !speaks() || (c.id !== 'villageWall' && !firstTime(s, c))) return null;
   const name = (seat?: number) => (seat === undefined ? '' : s.state.players[seat]?.name ?? '');
+  return <Whisper face={COMMENTS[c.id]} text={t(`comments.${c.id}`, { actor: name(c.actor), target: name(c.target) })} />;
+}
+
+function Whisper(props: { face: DblsFace; text: string }) {
+  const { t } = useTranslation('dbls');
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
-      <Head face={COMMENTS[c.id]} size={72} />
+      <Head face={props.face} size={72} />
       {/* Dark with a gold line like every narrator note: parchment is only for what is read to the table. */}
       <View style={styles.aside}>
         <Txt variant="small" tone="gold" style={{ fontFamily: font.display }}>
           {t('ui.onlyYou')}
         </Txt>
-        <Txt>{t(`comments.${c.id}`, { actor: name(c.actor), target: name(c.target) })}</Txt>
+        <Txt>{props.text}</Txt>
+      </View>
+    </View>
+  );
+}
+
+/** Before the narrator confirms an oath: it costs the whole village its vote. */
+export function DblsOathWarning() {
+  const { t } = useTranslation('dbls');
+  return speaks() ? <Whisper face="stop" text={t('says.oathVote')} /> : null;
+}
+
+const SAYS_FACE = { mayor: 'point', oath: 'stop', paralysed: 'shock' } as const satisfies Record<string, DblsFace>;
+
+/** DBLS tells the whole table a rule, in the narrator's voice: on parchment, like everything read aloud. */
+export function DblsSays(props: { what: keyof typeof SAYS_FACE; name?: string }) {
+  const { t } = useTranslation('dbls');
+  const { t: app } = useTranslation();
+  if (!speaks()) return null;
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.md }}>
+      <Head face={SAYS_FACE[props.what]} size={76} />
+      <View style={{ flex: 1 }}>
+        <ReadAloud label={app('common.readAloud')} lines={[t(`says.${props.what}`, { name: props.name ?? '' })]} />
+        <View style={[styles.sideTail, isRtl() ? styles.tailRight : styles.tailLeft]} />
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  // A square on its corner over the bubble's edge: only its outer half shows a border.
+  sideTail: { position: 'absolute', top: '50%', start: -7, width: 16, height: 16, marginTop: -8, backgroundColor: color.cardFace, borderColor: color.buttonInk, transform: [{ rotate: '45deg' }] },
+  tailLeft: { borderLeftWidth: 2, borderBottomWidth: 2 },
+  tailRight: { borderRightWidth: 2, borderTopWidth: 2 },
   bubble: {
     alignSelf: 'stretch',
     backgroundColor: color.cardFace,

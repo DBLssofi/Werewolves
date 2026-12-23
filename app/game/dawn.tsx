@@ -72,7 +72,7 @@ export default function Dawn() {
       case 'catAttacked':
         return [{ kind: 'cat', lines: [t('dawn.catAttacked')] }];
       case 'paralysed':
-        return [{ kind: 'paralysed', lines: [t('dawn.paralysed', { name: name(a.seat) })] }];
+        return [{ kind: 'paralysed', name: name(a.seat), lines: [t('dawn.paralysed', { name: name(a.seat) })] }];
       case 'bear':
         return [{ kind: 'bear', lines: [a.growls ? t('dawn.bearGrowls') : t('dawn.bearQuiet')] }];
     }

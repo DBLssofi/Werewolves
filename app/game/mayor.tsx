@@ -9,6 +9,7 @@ import { Animated, Image, useWindowDimensions, View } from 'react-native';
 import { joinNames } from '@/i18n/direction';
 import { drawCandidates, drawOne, electionResult, electors, MAX_CANDIDATES, votingOrder } from '@/packs/werewolves/election';
 import { useGame } from '@/state/GameStore';
+import { DblsSays } from '@/ui/Dbls';
 import { crownPicture } from '@/ui/dblsPictures';
 import { SeatGrid } from '@/ui/game';
 import { Button, Screen, TopBar, Txt, useEntrance } from '@/ui/kit';
@@ -146,6 +147,7 @@ export default function Mayor() {
           {t(picked.length > MAX_CANDIDATES ? 'mayor.tooMany' : 'mayor.hint')}
         </Txt>
       </View>
+      {!again && <DblsSays what="mayor" />}
       <SeatGrid state={state} picked={picked} onChange={setPicked} max={state.players.length} only={seats} />
     </Screen>
   );

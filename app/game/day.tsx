@@ -7,7 +7,7 @@ import { dayComment } from '@/packs/werewolves/comments';
 import type { Command } from '@/packs/werewolves/session';
 import { useGame } from '@/state/GameStore';
 import { GameTopBar, PromptPanel, SeatGrid } from '@/ui/game';
-import { DblsAside } from '@/ui/Dbls';
+import { DblsAside, DblsOathWarning, DblsSays } from '@/ui/Dbls';
 import { deathsOfDay, EliminatedCards } from '@/ui/Eliminated';
 import { Button, Counter, Panel, Screen, Txt } from '@/ui/kit';
 import { space, text } from '@/ui/theme';
@@ -186,6 +186,8 @@ export default function Day() {
           <DblsAside session={s} comment={dayComment(s)} />
         </>
       )}
+      {/* Before the first discussion: an "I swear" slips out easily, and costs everyone the vote */}
+      {day === 1 && canVote && !s.revote && <DblsSays what="oath" />}
       {!voted && !noVote && <ReadAloud label={t('common.readAloud')} lines={[state.mayorSeat === null ? t('day.noMayor') : t('day.speaking')]} />}
       {canVote && !s.revote && (
         <SpeakingPanel key={day} state={state} speaking={s.speaking ?? null} onChoose={(c) => run({ kind: 'speakingOrder', ...c })} />
@@ -229,6 +231,7 @@ export default function Day() {
                 </View>
               )}
               <SeatGrid state={state} picked={picked} onChange={setPicked} />
+              {power === 'ruleBreak' && offence === 'oath' && !noVote && <DblsOathWarning />}
               <Button
                 size="medium"
                 label={t('common.confirm')}

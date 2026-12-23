@@ -6,6 +6,7 @@
 import type { ReactNode } from 'react';
 import { Animated, Image, View, type ImageSourcePropType } from 'react-native';
 import { gravestonePicture, paralysedPicture } from './dawnPictures';
+import { DblsSays, speaks } from './Dbls';
 import { dblsPictures } from './dblsPictures';
 import { Txt, useEntrance } from './kit';
 import { PICTURE_TO_FRAME, rolePictures } from './rolePictures';
@@ -14,12 +15,13 @@ import { color, font, radius, space } from './theme';
 
 export type News =
   | { kind: 'graves'; graves: { name: string; role?: string }[]; lines: string[] }
-  | { kind: 'nobody' | 'quiet' | 'paralysed' | 'cat' | 'bear' | 'ghost'; lines: string[] };
+  | { kind: 'paralysed'; name: string; lines: string[] }
+  | { kind: 'nobody' | 'quiet' | 'cat' | 'bear' | 'ghost'; lines: string[] };
 
 const PICTURE: Record<Exclude<News['kind'], 'graves'>, { source: ImageSourcePropType | undefined; size: number }> = {
   nobody: { source: dblsPictures.laugh, size: 260 },
   quiet: { source: dblsPictures.whisper, size: 260 },
-  paralysed: { source: paralysedPicture, size: 260 },
+  paralysed: { source: paralysedPicture, size: 200 },
   cat: { source: rolePictures.cat, size: 200 * PICTURE_TO_FRAME },
   bear: { source: rolePictures.bear, size: 200 * PICTURE_TO_FRAME },
   ghost: { source: rolePictures.ghost, size: 200 * PICTURE_TO_FRAME },
@@ -50,7 +52,8 @@ export function NewsPage(props: { news: News; label: string }) {
     <View style={{ gap: space.md }}>
       <Animated.View style={{ alignItems: 'center', opacity: up, transform: [{ translateY: rise }] }}>{picture}</Animated.View>
       <Animated.View style={{ opacity: words }}>
-        <ReadAloud label={props.label} lines={news.lines} />
+        {/* DBLS announces the paralysed player himself, and says what it means. */}
+        {news.kind === 'paralysed' && speaks() ? <DblsSays what="paralysed" name={news.name} /> : <ReadAloud label={props.label} lines={news.lines} />}
       </Animated.View>
     </View>
   );

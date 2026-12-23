@@ -16,6 +16,7 @@ type Bubbles = Record<string, { face: string; text: string }[]>;
 type Texts = Record<string, string>;
 interface Dbls {
   ui: Texts;
+  says: Texts;
   comments: Texts;
   roles: Bubbles;
 }
@@ -28,7 +29,7 @@ const FILES: { language: string; dbls: Dbls; most: number; win: RegExp; never: R
   { language: 'ar-DZ', dbls: dz, most: 22, win: /ربح/, never: /^حاجة وحدة مهمة: ما تقول(ش|يش) / },
 ];
 
-const texts = (d: Dbls) => [...Object.values(d.ui), ...Object.values(d.comments), ...Object.values(d.roles).flatMap((list) => list.map((b) => b.text))];
+const texts = (d: Dbls) => [...Object.values(d.ui), ...Object.values(d.says), ...Object.values(d.comments), ...Object.values(d.roles).flatMap((list) => list.map((b) => b.text))];
 const placeholders = (text = '') => [...text.matchAll(/\{\{(\w+)\}\}/g)].map((m) => m[1]).sort();
 
 test('DBLS speaks every language on offer', () => {
@@ -46,6 +47,7 @@ describe.each(FILES)('DBLS in $language', ({ dbls, most, win, never }) => {
   test('every bubble has a known face and is short enough to read at a glance', () => {
     const wrong = roles.flatMap(([id, list]) => list.filter((b) => !isDblsFace(b.face) || b.text.trim() === '' || b.text.split(/\s+/).length > most).map((b) => `${id}: ${b.text}`));
     expect(wrong).toEqual([]);
+    expect(Object.values(dbls.says).filter((text) => text.split(/\s+/).length > most)).toEqual([]);
   });
 
   test('every role hears how to win, and never to say the role out loud', () => {
@@ -56,7 +58,7 @@ describe.each(FILES)('DBLS in $language', ({ dbls, most, win, never }) => {
   test('has the same bubbles, faces, remarks and {{names}} as in English', () => {
     const faces = (d: Dbls) => Object.fromEntries(Object.entries(d.roles).map(([id, list]) => [id, list.map((b) => b.face)]));
     expect(faces(dbls)).toEqual(faces(en));
-    for (const part of ['ui', 'comments'] as const) {
+    for (const part of ['ui', 'says', 'comments'] as const) {
       const source: Texts = en[part];
       expect(Object.keys(dbls[part]).sort()).toEqual(Object.keys(source).sort());
       expect(Object.keys(source).filter((id) => !dbls[part][id]?.trim() || String(placeholders(dbls[part][id])) !== String(placeholders(source[id])))).toEqual([]);
