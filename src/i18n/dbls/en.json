@@ -13,7 +13,7 @@
     "loversCross": "Ooh, the game just got more interesting! {{actor}} and {{target}} are on different teams. They're a new team now, and they win if they're the last two alive.",
     "loversWolves": "{{actor}} and {{target}}, two wolves in love! So if the village finds one, the other one goes too. Hehehe.",
     "loversSame": "{{actor}} and {{target}}, how sweet! They're on the same team, so for now they still win with it.",
-    "infect": "Uh-oh, an infection! If nothing stops it, {{target}} is a wolf by morning, and nobody will notice.",
+    "infect": "Uh-oh, an infection! {{target}} is a wolf now, and the village won't notice a thing.",
     "packCat": "Haha, the wolves picked the Cat! If that attack lands, somebody gets scratched.",
     "packCursed": "Of all people, they chose the Cursed! If nothing stops it, the wolves don't get a victim, they get a new friend.",
     "packDiseased": "The wolves chose the Diseased. Oh, I hope they brought tissues for tomorrow night.",
@@ -39,6 +39,7 @@
     "clientWolf": "The Lawyer has a wolf for a client! That's going to be a fun speech.",
     "cultClose": "Careful! Only one living player is still outside the cult. This could end soon.",
     "plagueClose": "Only one player is still healthy. The Rat is very close to winning alone!",
+    "villageWall": "Haha! The village just ran straight into a wall!",
     "dawnNobody": "The wolves went hunting and nobody died! You know why, they don't. Just smile.",
     "dawnMany": "What a night! Give them a moment, and read it slowly. They'll love the drama.",
     "lastWolf": "Only one wolf is left: {{target}}. Watch how the accusations go today!",
@@ -184,7 +185,7 @@
       },
       {
         "face": "point",
-        "text": "At night, point at someone. Thumb down means wolf, thumb up means not a wolf."
+        "text": "At night, point at someone. The wolf sign (a clawed hand) means wolf, thumb up means not a wolf."
       },
       {
         "face": "open",

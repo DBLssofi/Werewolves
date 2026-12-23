@@ -131,7 +131,8 @@ function firstTime(s: Session, c: Comment): boolean {
 export function DblsAside(props: { session: Session; comment: Comment | null }) {
   const { t } = useTranslation('dbls');
   const { session: s, comment: c } = props;
-  if (!c || !speaks() || !firstTime(s, c)) return null;
+  // The village's wall is a running joke: every time. The others are said once per game.
+  if (!c || !speaks() || (c.id !== 'villageWall' && !firstTime(s, c))) return null;
   const name = (seat?: number) => (seat === undefined ? '' : s.state.players[seat]?.name ?? '');
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>

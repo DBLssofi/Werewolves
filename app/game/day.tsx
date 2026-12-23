@@ -3,13 +3,16 @@ import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { joinNames } from '@/i18n/direction';
 import { isNoVoteDay, isParalysed, voters } from '@/packs/werewolves/day';
+import { dayComment } from '@/packs/werewolves/comments';
 import type { Command } from '@/packs/werewolves/session';
 import { useGame } from '@/state/GameStore';
 import { GameTopBar, PromptPanel, SeatGrid } from '@/ui/game';
+import { DblsAside } from '@/ui/Dbls';
 import { deathsOfDay, EliminatedCards } from '@/ui/Eliminated';
 import { Button, Counter, Panel, Screen, Txt } from '@/ui/kit';
 import { space, text } from '@/ui/theme';
 import { Note, PhaseHero, ReadAloud } from '@/ui/Scroll';
+import { SpeakingPanel } from '@/ui/SpeakingPanel';
 import { useNames } from '@/ui/useNames';
 import { countVotes, VoteSummary, VoteTurn, type Ballot } from '@/ui/VotePanel';
 import { parrotWord } from '@/ui/parrot';
@@ -47,7 +50,7 @@ export default function Day() {
   const state = s.state;
   const day = state.phase.kind === 'day' ? state.phase.day : 0;
   const tied = s.revote ?? [];
-  const mustVote = voters(state, tied);
+  const mustVote = voters(state, tied, s.speaking);
   const voted = s.votedDay === day;
   const noVote = isNoVoteDay(state);
   const alive = (roleId: string) => state.players.find((p) => p.alive && p.roleId === roleId && !p.abilitiesRemoved);
@@ -180,9 +183,13 @@ export default function Day() {
         <>
           <EliminatedCards key={deaths.length} state={state} deaths={deaths} />
           <ReadAloud label={t('common.readAloud')} lines={deathLines} />
+          <DblsAside session={s} comment={dayComment(s)} />
         </>
       )}
       {!voted && !noVote && <ReadAloud label={t('common.readAloud')} lines={[state.mayorSeat === null ? t('day.noMayor') : t('day.speaking')]} />}
+      {canVote && !s.revote && (
+        <SpeakingPanel key={day} state={state} speaking={s.speaking ?? null} onChoose={(c) => run({ kind: 'speakingOrder', ...c })} />
+      )}
       {paralysedSeat !== undefined && (
         <Txt variant="small" tone="gold">
           {t('dawn.paralysed', { name: name(paralysedSeat) })}

@@ -160,6 +160,8 @@ export interface ActionOk {
   linked?: number[];
   /** A player tapped after the actor sleeps (the Robber's victim: "you are now a plain Villager"). */
   tapped?: number;
+  /** An infection: the player to wake now, who meets the wolves; null when it did not take (nobody is told). */
+  told?: number | null;
   /** The player who caught the plague from the actor (for the narrator only: nobody is told). */
   spread?: number;
 }
@@ -331,11 +333,11 @@ export function applyNightAction(state: GameState, record: NightRecord, action: 
       if (isWolf(t, getRole)) return 'targetIsWolf';
       const blockedRecord = {
         ...record,
-        facts: { ...record.facts, devilBlocked: [...record.facts.devilBlocked, action.target] },
+        facts: { ...record.facts, devilBlocked: [...record.facts.devilBlocked, swapped(record, action.target)] },
       };
       if (permanent) {
         // Every ability lost for good (active, passive and unused killing abilities); the team doesn't change.
-        const s = setPlayer(setMemory(state, action.seat, { [MEM.used]: true }), action.target, { abilitiesRemoved: true });
+        const s = setPlayer(setMemory(state, action.seat, { [MEM.used]: true }), swapped(record, action.target), { abilitiesRemoved: true });
         return ok(s, blockedRecord);
       }
       return ok(remember(state, action.target), blockedRecord);
@@ -347,7 +349,7 @@ export function applyNightAction(state: GameState, record: NightRecord, action: 
       if (action.target === action.seat) return 'notSelf';
       const t = targetOf(action.target);
       if (typeof t === 'string') return t;
-      return ok(remember(state, action.target), { ...record, facts: { ...record.facts, jailed: [...record.facts.jailed, action.target] } });
+      return ok(remember(state, action.target), { ...record, facts: { ...record.facts, jailed: [...record.facts.jailed, swapped(record, action.target)] } });
     }
 
     case 'protect': {
@@ -355,7 +357,8 @@ export function applyNightAction(state: GameState, record: NightRecord, action: 
       if (e) return e;
       const t = targetOf(action.target);
       if (typeof t === 'string') return t;
-      return touched(remember(state, action.target), { ...record, protect: [...record.protect, action.target] }, t.seat);
+      const safe = swapped(record, t.seat);
+      return touched(remember(state, t.seat), { ...record, protect: [...record.protect, safe] }, safe);
     }
 
     case 'guard': {
@@ -364,7 +367,7 @@ export function applyNightAction(state: GameState, record: NightRecord, action: 
       if (action.target === action.seat) return 'notSelf';
       const t = targetOf(action.target);
       if (typeof t === 'string') return t;
-      return ok(remember(state, action.target), { ...record, guard: [...record.guard, { knight: action.seat, target: action.target }] });
+      return ok(remember(state, action.target), { ...record, guard: [...record.guard, { knight: action.seat, target: swapped(record, action.target) }] });
     }
 
     case 'setTrap': {
@@ -462,7 +465,8 @@ export function applyNightAction(state: GameState, record: NightRecord, action: 
       );
       const by = usable[0];
       if (!by) return holders.some((p) => !holdsWolfPower(p, state, 'alpha_wolf')) ? 'powersLost' : 'used';
-      return ok(state, { ...record, pack: { target: action.target, infect: true, by: by.seat } });
+      const infecting = { ...record, pack: { target: action.target, infect: true, by: by.seat } };
+      return ok(state, infecting, { told: infectedTonight(state, infecting) });
     }
 
     case 'littleGirlCaught': {
@@ -817,7 +821,36 @@ export function markWoken(record: NightRecord, seats: readonly number[]): NightR
 
 /** The player the Witch is shown tonight (the pack's victim), or null for "nobody". */
 export function witchSees(state: GameState, record: NightRecord): number | null {
-  if (!record.pack || record.pack.infect) return null;
+  return !record.pack || record.pack.infect ? null : packAttackLandsOn(state, record);
+}
+
+/**
+ * Who the pack infected tonight, or null. Known as soon as the wolves choose, because the Troublemaker has already
+ * swapped: that player is woken at once and meets them (user, 2026-12-23).
+ */
+export function infectedTonight(state: GameState, record: NightRecord): number | null {
+  if (!record.pack?.infect) return null;
+  const seat = packAttackLandsOn(state, record);
+  const t = seat === null ? undefined : state.players[seat];
+  return !t || isWolf(t, getRole) || t.roleId === 'lonely_wolf' ? null : t.seat;
+}
+
+/**
+ * Where something aimed at a player lands after the Troublemaker's swap. It moves every night attack, and (user,
+ * 2026-12-23) the Salvator's protection, the Knight's guard, the Warden's jail and the Devil Wolf's block.
+ */
+export function swapped(record: NightRecord, seat: number): number {
+  return record.swap.reduce((at, [a, b]) => (at === a ? b : at === b ? a : at), seat);
+}
+
+/** The choices the swap moves. */
+export const SWAPPED_KINDS: ReadonlySet<NightAction['kind']> = new Set<NightAction['kind']>([
+  'devilBlock', 'jail', 'protect', 'guard', 'packVictim', 'littleGirlCaught', 'loneHunt', 'poison', 'swordStrike', 'heroStrike', 'thugStrike',
+]);
+
+/** The player the pack's attack reaches, or null when it is stopped or absorbed. */
+function packAttackLandsOn(state: GameState, record: NightRecord): number | null {
+  if (!record.pack) return null;
   // Stopped or absorbed attacks show "nobody": the same checks, in the same order, as the pack attack at dawn
   // (dawn.ts, R2): Prince, jail, Salvator, shield, Knight, Wise's first, Witcher's trap, Cursed, Cat's first.
   // A Knight who takes the attack goes through the same checks (he can be protected too).
@@ -839,5 +872,5 @@ export function witchSees(state: GameState, record: NightRecord): number | null 
     if (t.roleId === 'cat' && hasAbility && !flag(t, 'catAttacked')) return null;
     return t.seat;
   };
-  return shown(record.pack.target, false);
+  return shown(swapped(record, record.pack.target), false);
 }

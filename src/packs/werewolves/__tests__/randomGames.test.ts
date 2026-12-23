@@ -170,7 +170,7 @@ function play(seed: number, findings: Finding[], custom = false): { over: boolea
 
   run({ kind: 'setMayor', seat: Math.floor(rng() * n), how: 'elected' });
 
-  for (let round = 0; round < 40; round++) {
+  for (let round = 0; round < 60; round++) {
     if (isOver()) break;
     // ── night ──
     const night = s.night!.night;
@@ -254,7 +254,7 @@ function play(seed: number, findings: Finding[], custom = false): { over: boolea
       return { over: false, days: round };
     }
     const dawnEvent = s.log.filter((e) => e.event.kind === 'dawn').pop()!.event as { deaths: { seat: number }[] };
-    if (shown !== null && healed === null && before.night!.swap.length === 0 && !dawnEvent.deaths.some((d) => d.seat === shown)) {
+    if (shown !== null && healed === null && !dawnEvent.deaths.some((d) => d.seat === shown)) {
       note('witchShownSurvives', `night ${night}: Witch shown P${shown} (${before.state.players[shown]!.roleId}) who did not die; record ${JSON.stringify({ pack: before.night!.pack, protect: before.night!.protect, guest: before.night!.guest, swap: before.night!.swap, puppet: before.night!.puppet, forged: before.night!.forged, guard: before.night!.guard, trap: before.night!.trap, lone: before.night!.loneHunt })} dawn ${JSON.stringify(s.log.filter((e) => e.event.kind === "dawn").pop()!.event)}`);
     }
     if (!answerPrompts()) return { over: false, days: round };
@@ -300,8 +300,8 @@ function play(seed: number, findings: Finding[], custom = false): { over: boolea
 
   if (s.state.phase.kind !== 'over') {
     const alive = s.state.players.filter((p) => p.alive);
-    note('neverEnds', `40 rounds; alive: ${alive.map((p) => `${p.roleId}/${p.team}`).join(' ')}`);
-    return { over: false, days: 40 };
+    note('neverEnds', `60 rounds; alive: ${alive.map((p) => `${p.roleId}/${p.team}`).join(' ')}`);
+    return { over: false, days: 60 };
   }
   const uses = new Map<string, number>();
   for (const e of s.log) {

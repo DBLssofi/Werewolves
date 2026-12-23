@@ -17,6 +17,7 @@ import {
   endDay,
   execute,
   isNoVoteDay,
+  isParalysed,
   judgeAdjourns,
   nameNextSheep,
   parrotWordCheck,
@@ -30,6 +31,7 @@ import {
   type DayError,
   type DayOutcome,
   type Vote,
+  type Speaking,
   type VoteResult,
 } from './day';
 import { resolveDawn } from './dawn';
@@ -55,7 +57,7 @@ export const PACK_ID = 'werewolves';
 export type LogTime = { night: number } | { day: number };
 
 /** What the action showed the narrator (check answers, cards shown, failures). */
-export type ActionResult = Pick<ActionOk, 'answer' | 'group' | 'failed' | 'shownRole' | 'linked' | 'tapped' | 'spread'>;
+export type ActionResult = Pick<ActionOk, 'answer' | 'group' | 'failed' | 'shownRole' | 'linked' | 'tapped' | 'told' | 'spread'>;
 
 export type LogEvent =
   | { kind: 'mayor'; seat: number | null; how: 'elected' | 'named' }
@@ -93,6 +95,8 @@ export interface Session {
   prompts: Prompt[];
   /** The players tied in the vote, while a revote is due. */
   revote: number[] | null;
+  /** Who speaks first today and which way round, once chosen. Missing in games saved before 2026-12-23. */
+  speaking?: Speaking | null;
   /** The day whose execution vote is finished. */
   votedDay: number | null;
   log: LogEntry[];
@@ -111,6 +115,7 @@ export function newSession(game: GameState): Session {
     nightDone: [],
     prompts: [],
     revote: null,
+    speaking: null,
     votedDay: null,
     log: [{ at: { night: 1 }, event: { kind: 'nightStart' } }],
     past: [],
@@ -130,6 +135,7 @@ export type Command =
   | { kind: 'catScratchNow'; seat: number; target: number }
   | { kind: 'nameSheep'; seat: number; target: number }
   | { kind: 'startDay' }
+  | { kind: 'speakingOrder'; first: number; step: 1 | -1 }
   | { kind: 'ravenMark'; seat: number; target: number | null }
   | { kind: 'judge'; seat: number }
   | { kind: 'coup'; seat: number; target: number }
@@ -149,7 +155,8 @@ export type SessionError =
   | 'alreadyVoted'
   | 'notAGhost'
   | 'badLetter'
-  | 'mustAct';
+  | 'mustAct'
+  | 'mayorSpeaksLast';
 
 /** Prompts that must be answered before the game moves on (and before the win check). */
 const ELIMINATION_PROMPTS = new Set<Prompt['kind']>(['hunterShot', 'catScratchNow']);
@@ -257,7 +264,7 @@ function apply(s: Session, c: Command): Session | SessionError {
       const out = applyNightAction(s.state, s.night, c.action);
       if (typeof out === 'string') return out;
       const result: ActionResult = {};
-      for (const key of ['answer', 'group', 'failed', 'shownRole', 'linked', 'tapped', 'spread'] as const) {
+      for (const key of ['answer', 'group', 'failed', 'shownRole', 'linked', 'tapped', 'told', 'spread'] as const) {
         if (out[key] !== undefined) (result as Record<string, unknown>)[key] = out[key];
       }
       return log({ ...s, state: out.state, night: out.record }, { kind: 'nightAction', action: c.action, result });
@@ -328,6 +335,16 @@ function apply(s: Session, c: Command): Session | SessionError {
       return log({ ...s, state: startDay(s.state, day) }, { kind: 'dayStart' }, { day });
     }
 
+    case 'speakingOrder': {
+      if (!isDay) return 'wrongPhase';
+      const p = s.state.players[c.first];
+      if (!p) return 'noSuchPlayer';
+      if (!p.alive) return 'dead';
+      if (isParalysed(s.state, c.first)) return 'blocked';
+      if (c.first === s.state.mayorSeat) return 'mayorSpeaksLast';
+      return { ...s, speaking: { first: c.first, step: c.step } };
+    }
+
     case 'ravenMark': {
       if (!isDay) return 'wrongPhase';
       const state = ravenMark(s.state, c.seat, c.target);
@@ -392,7 +409,7 @@ function apply(s: Session, c: Command): Session | SessionError {
       if (s.prompts.some(blocking)) return 'promptsPending';
       const state = endDay(s.state);
       const night = phase.day + 1;
-      return log({ ...s, state, night: startNightRecord(night, startOfNightFacts(state, night)), nightDone: [] }, { kind: 'nightStart' }, { night });
+      return log({ ...s, state, speaking: null, night: startNightRecord(night, startOfNightFacts(state, night)), nightDone: [] }, { kind: 'nightStart' }, { night });
     }
   }
 }
@@ -463,6 +480,14 @@ export function answeredForm(s: Session, call: NightCall, seat?: number): CallFo
   return null;
 }
 
+/**
+ * Does this holder act in the call, rather than see crossed arms? Using a power up tonight turns their call into a
+ * crossed-arms one at once, but until they go back to sleep they still have to be shown the result.
+ */
+export function actsTonight(s: Session, call: NightCall, seat: number): boolean {
+  return call.acting.includes(seat) || answeredForm(s, call, seat) !== null;
+}
+
 /** Players tapped at the start of tonight (step 0). */
 export function currentTaps(s: Session): StartTap[] {
   if (s.state.phase.kind !== 'night' || !s.night) return [];
@@ -498,6 +523,8 @@ function checkSession(x: unknown): Session | null {
   if (x['night'] !== null && !isNightRecord(x['night'])) return null;
   if (!Array.isArray(x['prompts']) || !x['prompts'].every((p) => isRecord(p) && typeof p['kind'] === 'string')) return null;
   if (x['revote'] !== null && !Array.isArray(x['revote'])) return null;
+  const speaking = x['speaking'];
+  if (speaking != null && !(isRecord(speaking) && typeof speaking['first'] === 'number' && (speaking['step'] === 1 || speaking['step'] === -1))) return null;
   if (x['votedDay'] !== null && typeof x['votedDay'] !== 'number') return null;
   if (!Array.isArray(x['nightDone']) || !x['nightDone'].every((k) => typeof k === 'string')) return null;
   if (!Array.isArray(x['log']) || !x['log'].every((e) => isRecord(e) && isRecord(e['at']) && isRecord(e['event']))) return null;

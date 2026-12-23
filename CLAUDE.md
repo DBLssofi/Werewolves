@@ -77,7 +77,13 @@ Open rule questions, with the provisional defaults in the code:
   the player she heals, a sick Salvator the player he protects, and the Guest and the host infect each other; it counts from that night and the Doctor can cure it the same night. Provisional
   defaults: the Rat never catches it, and someone already sick keeps their date. The narrator gets a private note. The Cat's scratch
   can't carry it (she and the wolf die at that dawn anyway). More carriers: ask first.
-- Not a bug: the Troublemaker wakes last (step 38), so the Witch (step 25) is shown the victim before a swap moves the attack.
+- Decided by the user 2026-12-23 (replaces the documents): the Troublemaker wakes **first** (step 1). His swap moves every night attack and also the
+  Salvator's protection, the Knight's guard, the Warden's jail and the Devil Wolf's block (`swapped` in `nightActions.ts`), so the Witch is shown the
+  real victim. Provisional defaults: checks, the Witch's heal, the plague, the Dark Wolf's paralysis, the Witcher's trap and Forger's items don't move;
+  a moved block can land on a wolf.
+- Decided by the user 2026-12-23 (replaces step 39 for infections): the infected player is tapped during the wolves' call and sees them at once
+  (`infectedTonight`, result `told`). He still joins the pack's call from the next night. A turned Cursed is still told at dawn. Provisional: the tap
+  doesn't count as "woken" for the Owl. From then on his own night calls carry the infection sign (`InfectionMark`, narrator only).
 
 `randomGames.test.ts` plays random whole games through `dispatch` the way the screens do and fails on contradictions
 (crashes, frozen games, dead players acting or coming back, offered choices refused, wrong winners, save/load drift).
@@ -132,6 +138,19 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
 - Before night falls (user, 2026-12-21: no blocks of text): the settings are four tiles (`RuleTiles`), the roles in play are cards by team
   (`RolesInPlay`); tapping one opens `RoleSheet` with the words to read aloud.
 - Voting (user, 2026-12-21): one voter at a time on its own screen (`VoteTurn` in `VotePanel.tsx`), then a summary where a tap changes a vote.
+- Speaking order (user, 2026-12-23, `SpeakingPanel.tsx`, `speakingOrder` in `day.ts`): on the day screen the narrator enters who speaks first and who is
+  next; the vote follows that order, the mayor last. Optional: without it the vote goes by seat number.
+- Mayor election (user, 2026-12-23, `app/game/mayor.tsx`, rules in `election.ts`): tap 2 or 3 candidates (more: the app draws 3; one: mayor without a vote; nobody: random),
+  then every player votes, one at a time in a random order, on posters (`Poster.tsx`). A tie is voted again between the tied, then drawn. The crown flies to the winner's seat
+  (`PlayerTable` with `crowned`) and DBLS holds it up. The same screen elects a new mayor when one falls ("Hold the election").
+- Hand signs (user, 2026-12-23, `SignPicture.tsx`, `signPictures`): DBLS shows them. The Seer's "a wolf" is a hand bent like a claw (was thumb down; the engine's answer is
+  still `thumbDown`), also shown to a new wolf; the Alpha infects by biting his own hand (was a fist). Choices told apart by a sign are pictures to tap (`FORM_SIGN` in `night.tsx`).
+- "Your move" (user, 2026-12-23, `YourMove.tsx`, `handPictures.ts`, `assets/images/hands/`, texts `moves.*`): the parchment holds only words to say (no brackets in scripts, tested);
+  a strip under it shows the narrator's hand signs as close-ups with DBLS's sleeve. The card in the hand is the game's own card back: redo it if the back changes. Triple Face has a script per night (`scriptNight1`, `scriptNight2`).
+- A power used up tonight still counts as acting until its holder sleeps (`actsTonight` in `session.ts`), so the result is shown instead of crossed arms.
+- Dawn news (user, 2026-12-23, `app/game/dawn.tsx`, `DawnNews.tsx`): one piece per tap: all the deaths on gravestones (role carved only when cards are shown), then the Cat, the paralysed
+  player, the Bear, the Ghost's letter; DBLS laughs when nobody died. What the narrator does before waking the village comes first, on its own page. Pictures in `assets/images/dawn/`.
+- DBLS's "الدوار دخل في حيط" (user, 2026-12-23): when the village executes its own player with a power, every time (`dayComment`), only when cards are shown.
 - Eliminated today (user, 2026-12-21, `Eliminated.tsx`): the card turns over to show the role (stays face down when cards are hidden).
   If the Bodyguard dies for the Prince, the announcement names who really died.
 - Night scripts are split (user, 2026-12-20): `roles.<id>.script` / `calls.packScript` hold only the wake-up part; the

@@ -138,6 +138,10 @@
         "meaning": "The answer to a check (each card says which is which)"
        },
        {
+        "sign": "A hand bent like a claw",
+        "meaning": "The wolf sign: that player is a wolf, or you now hunt with the wolves"
+       },
+       {
         "sign": "Crossed arms",
         "meaning": "Nothing happens, or you can't act tonight"
        },
@@ -414,11 +418,21 @@
  },
  "mayor": {
   "title": "Elect the mayor",
-  "hint": "Volunteers give a short speech, then everyone votes. Tap the winner.",
-  "random": "Pick one at random",
-  "succession": "The mayor has fallen",
-  "name": "{{name}} names the new mayor",
-  "election": "Hold an election and tap the new mayor"
+  "hint": "Who is running? Tap 2 or 3 candidates, then each gives a short speech.",
+  "tooMany": "More than 3 want it: draw 3 of them at random.",
+  "drawThree": "Draw 3 of them",
+  "startVote": "Start the vote",
+  "alone": "Mayor without a vote",
+  "random": "Nobody? Pick one at random",
+  "voteFor": "Vote for",
+  "tie": "A tie between {{names}}! Everyone votes again, only for one of them.",
+  "again": "Vote again",
+  "stillTied": "Still a tie between {{names}}. Fate will decide.",
+  "fate": "Let fate decide",
+  "elected": "The new mayor: {{name}}.",
+  "longLive": "Long live the mayor!",
+  "twice": "In every execution vote, the mayor's vote counts twice.",
+  "hold": "Hold the election"
  },
  "instructions": {
   "title": "Before night falls",
@@ -475,7 +489,7 @@
   "meaning": {
    "seerCheck": {
     "thumbUp": "Thumb up: not a wolf",
-    "thumbDown": "Thumb down: a wolf"
+    "thumbDown": "Wolf sign: a wolf"
    },
    "auraCheck": {
     "thumbUp": "Thumb up: has an ability",
@@ -503,7 +517,14 @@
    }
   },
   "spread": "For you only: {{name}} caught the plague.",
-  "chosen": "Chosen: {{names}}"
+  "chosen": "Chosen: {{names}}",
+  "infectedTold": "Before the wolves sleep: tap {{name}}, show the wolf sign, and let them all see each other.",
+  "infectedNobody": "The infection didn't take: nobody to wake now.",
+  "infectedSign": "Infected: {{name}} plays for the wolves now.",
+  "swapped": "Swapped by the Troublemaker: it lands on {{name}}.",
+  "wolfSign": "Wolf sign",
+  "crossedSign": "Crossed arms",
+  "forged": "Once the Forger sleeps: tap {{name}} and show this sign."
  },
  "forms": {
   "pray": "Prays",
@@ -580,9 +601,13 @@
    "catScratchNow": "{{name}} (Cat) takes a wolf with her: tap the wolf",
    "sheepNames": "{{name}} (Sheep) names the next Sheep",
    "mayorName": "{{name}} names the new mayor",
-   "mayorElection": "Hold a mayor election and tap the winner",
+   "mayorElection": "The mayor has fallen. The village elects a new one.",
    "confirmFirst": "Press Confirm to make this choice count."
-  }
+  },
+  "news": "The news of the night",
+  "nextNews": "Next news",
+  "tapWolfTitle": "Before the village wakes",
+  "wakeVillage": "Wake the village"
  },
  "day": {
   "title": "Day {{n}}",
@@ -625,6 +650,13 @@
    "role": "Showed or said their role",
    "oath": "Swore an oath",
    "peek": "Peeked at night"
+  },
+  "order": {
+   "title": "Speaking order",
+   "first": "Who speaks first?",
+   "next": "And who is next?",
+   "hint": "The vote follows the same order.",
+   "change": "Change"
   }
  },
  "over": {
@@ -736,7 +768,8 @@
   "alreadyVoted": "The vote is done for today.",
   "notAGhost": "Not a ghost.",
   "badLetter": "One letter only.",
-  "mustAct": "The wolves must choose a victim, and a Cat on her scratch night must choose a wolf."
+  "mustAct": "The wolves must choose a victim, and a Cat on her scratch night must choose a wolf.",
+  "mayorSpeaksLast": "The mayor speaks last."
  },
  "parrotWords": [
   "umbrella",
@@ -808,12 +841,12 @@
    "name": "Alpha Wolf",
    "quote": "I am the alpha.",
    "text": "You hunt with the wolves. Once per game (unless the narrator says otherwise), you may infect the victim instead of killing them: they secretly become a werewolf.",
-   "script": "…Alpha, do you kill or infect? (thumb up = kill, fist = infect)…",
+   "script": "…Alpha, do you kill or infect? (thumb up = kill, bite your hand = infect)…",
    "brief": {
     "tell": "The Alpha Wolf hunts with the pack. Once in the game, unless the settings allow more, after the wolves choose their victim the Alpha may infect them instead of killing them. Then nobody dies: the infected player secretly becomes a werewolf, keeps their old power and wakes with the pack from the next night.",
     "do": [
-     "After the pack chooses, ask the Alpha: thumb up = kill, fist = infect.",
-     "If they infect, nobody dies at dawn. Just before the village wakes, tap the infected player and make the wolf sign (the app reminds you).",
+     "After the pack chooses, ask the Alpha: thumb up = kill, biting their own hand = infect.",
+     "If they infect, nobody dies at dawn. Before the wolves sleep, tap the infected player, make the wolf sign and let them see each other (the app tells you who).",
      "From the next night, the infected player wakes with the pack."
     ],
     "know": [
@@ -847,13 +880,13 @@
    "name": "Seer",
    "quote": "Every mask slips at night.",
    "text": "Each night, point to a player. The narrator shows you if they are a wolf or not.",
-   "script": "Seer, wake up… Point to a player… [thumb]…",
+   "script": "Seer, wake up… Point to a player…",
    "sleep": "Seer, go back to sleep.",
    "brief": {
-    "tell": "Each night the Seer points at one player, and the narrator silently shows her whether that player is a wolf: thumb down means a wolf, thumb up means not a wolf.",
+    "tell": "Each night the Seer points at one player, and the narrator silently shows her whether that player is a wolf: the wolf sign (a hand bent like a claw) means a wolf, thumb up means not a wolf.",
     "do": [
-     "Tap the player she points at. The app shows you which thumb to give.",
-     "Show the thumb without saying anything."
+     "Tap the player she points at. The app shows you which sign to make.",
+     "Make the sign without saying anything."
     ],
     "know": [
      "She can't check herself, but she may check the same player again.",
@@ -866,7 +899,7 @@
    "name": "Witch",
    "quote": "Not all witches are evil.",
    "text": "You have 1 healing potion and 1 poison potion for the whole game. Each night the narrator shows you who is about to die. You may heal them, poison someone else, or do nothing, but only one potion per night.",
-   "script": "Witch, wake up… This player is about to die [point / crossed arms]… Do you heal them?… Do you poison someone?…",
+   "script": "Witch, wake up… This player is about to die… Do you heal them?… Do you poison someone?…",
    "sleep": "Witch, go back to sleep.",
    "brief": {
     "tell": "The Witch has two potions for the whole game: one heals, one poisons. Each night the narrator shows her who the wolves attacked. She may heal that player, poison someone else, or do nothing, but she can use only one potion per night.",
@@ -945,7 +978,7 @@
    "name": "Beholder",
    "quote": "My third eye will know.",
    "text": "On the first night, the narrator shows you who the Seer is.",
-   "script": "Beholder, wake up… This is the Seer [point]…",
+   "script": "Beholder, wake up… This is the Seer…",
    "sleep": "Beholder, go back to sleep.",
    "brief": {
     "tell": "On the first night the Beholder wakes up and the narrator points out who the Seer is.",
@@ -963,7 +996,7 @@
    "name": "Aura Seer",
    "quote": "Everyone shines. Some shine brighter.",
    "text": "Each night, point to a player. The narrator shows you if they have a special ability.",
-   "script": "Aura Seer, wake up… Point to a player… [thumb]…",
+   "script": "Aura Seer, wake up… Point to a player…",
    "sleep": "Aura Seer, go back to sleep.",
    "brief": {
     "tell": "Each night the Aura Seer points at one player, and the narrator shows whether that player's card has a special ability: thumb up means yes, thumb down means no.",
@@ -983,7 +1016,7 @@
    "name": "P.I.",
    "quote": "There must be a pattern.",
    "text": "Every other night, point to a player. The narrator shows you if there is a wolf among that player and their two neighbours.",
-   "script": "P.I., wake up… Point to a player… [thumb]…",
+   "script": "P.I., wake up… Point to a player…",
    "sleep": "P.I., go back to sleep.",
    "brief": {
     "tell": "Every other night (nights 1, 3, 5…) the P.I. points at a player. The narrator shows whether there is a wolf among that player and their two neighbours: thumb down means at least one wolf, thumb up means none.",
@@ -1070,7 +1103,7 @@
    "name": "Owl",
    "quote": "I saw everything.",
    "text": "Each night, point to a player. The narrator shows you if they were woken up tonight.",
-   "script": "Owl, wake up… Point to a player… [thumb]…",
+   "script": "Owl, wake up… Point to a player…",
    "sleep": "Owl, go back to sleep.",
    "brief": {
     "tell": "Each night the Owl wakes last and points at a player. The narrator shows whether that player was woken up during the night: thumb up means yes, thumb down means no.",
@@ -1105,7 +1138,7 @@
    "name": "Musketeer",
    "quote": "My blade belongs to the crown.",
    "text": "On the first night, you learn who the Prince is. If the Prince is eliminated, you become the new Prince.",
-   "script": "Musketeer, wake up… This is your Prince [point]…",
+   "script": "Musketeer, wake up… This is your Prince…",
    "sleep": "Musketeer, go back to sleep.",
    "brief": {
     "tell": "On the first night the Musketeer learns who the Prince is. If the Prince is eliminated, the Musketeer becomes the new Prince.",
@@ -1123,7 +1156,7 @@
    "name": "Bodyguard",
    "quote": "His life before mine.",
    "text": "On the first night, you learn who the Prince is. If the Prince would be eliminated, you are eliminated instead.",
-   "script": "Bodyguard, wake up… This is the one you protect [point]…",
+   "script": "Bodyguard, wake up… This is the one you protect…",
    "sleep": "Bodyguard, go back to sleep.",
    "brief": {
     "tell": "On the first night the Bodyguard learns who the Prince is. If the Prince would be executed, shot or removed by a coup, the Bodyguard dies instead.",
@@ -1160,7 +1193,7 @@
    "name": "Forger",
    "quote": "A shield or a weapon? What do you need?",
    "text": "At night, you may forge a shield or a sword and give it to another player. You have the number of each set by the narrator (normally 1 of each).",
-   "script": "Forger, wake up… Shield [flat palm], sword [fist], or nothing?… Point to who receives it…",
+   "script": "Forger, wake up… A flat palm for a shield, a fist for a sword, or nothing?… Point to who receives it…",
    "sleep": "Forger, go back to sleep.",
    "brief": {
     "tell": "At night the Forger may make a shield or a sword and give it to another player. A shield stops its holder's next night attack. A sword lets its holder strike one player at night. The Forger normally has one of each.",
@@ -1269,7 +1302,7 @@
    "name": "Thug",
    "quote": "A soul for a soul.",
    "text": "When one of your neighbours is eliminated, you get one kill. Use it on any night after that.",
-   "script": "Thug, wake up… [thumb up / crossed arms]… Point to your target, or shake your head…",
+   "script": "Thug, wake up… Point to your target, or shake your head…",
    "sleep": "Thug, go back to sleep.",
    "brief": {
     "tell": "When one of the Thug's neighbours is eliminated, the Thug gets one kill, to use on any later night.",
@@ -1306,7 +1339,7 @@
    "name": "Dictator",
    "quote": "Nobody knows how to make things better, but I can!",
    "text": "Once per game, before the vote, seize power and shoot one player. If they are a wolf, you become mayor. If not, you both die.",
-   "script": "The Dictator has seized power… [is / is not a wolf]… Night falls.",
+   "script": "The Dictator has seized power… Night falls.",
    "brief": {
     "tell": "Once in the game, before the vote, the Dictator may stand up, say \"I take power\" and shoot a player. If they are a wolf, they die and the Dictator becomes mayor. If not, both die. Either way there is no vote that day.",
     "do": [
@@ -1377,8 +1410,8 @@
    "name": "Doppelganger",
    "quote": "I am you.",
    "text": "Every other night, point to a player. Tonight only, you use their ability.",
-   "script": "Doppelganger, wake up… Point to the player you become tonight… [show card]…",
-   "sleep": "Doppelganger, go back to sleep. [Call him again in that role's turn]",
+   "script": "Doppelganger, wake up… Point to the player you become tonight…",
+   "sleep": "Doppelganger, go back to sleep.",
    "brief": {
     "tell": "Every other night (nights 2, 4, 6…) the Doppelganger points at a player and uses that player's night ability for that night only.",
     "do": [
@@ -1397,7 +1430,7 @@
    "name": "Faceless Villager",
    "quote": "Who am I?",
    "text": "Once, in the first 3 nights, point to a player. You become their role. If they are a wolf, you become a wolf.",
-   "script": "Faceless Villager, wake up… Do you take someone's face? Point, or shake your head… [show card]…",
+   "script": "Faceless Villager, wake up… Do you take someone's face? Point, or shake your head…",
    "sleep": "Faceless Villager, go back to sleep.",
    "brief": {
     "tell": "Once in the first three nights, the Faceless Villager points at a player and becomes their role for good. If that player is a wolf, the Faceless Villager becomes a wolf.",
@@ -1415,7 +1448,7 @@
    "name": "Robber",
    "quote": "Sorry, but I need it to survive.",
    "text": "Once, in the first 3 nights, steal a villager's role. They become a plain Villager.",
-   "script": "Robber, wake up… Do you rob someone? Point, or shake your head… [show card / crossed arms]…",
+   "script": "Robber, wake up… Do you rob someone? Point, or shake your head…",
    "sleep": "Robber, go back to sleep.",
    "brief": {
     "tell": "Once in the first three nights, the Robber may steal another villager's role. The victim becomes a plain Villager.",
@@ -1453,7 +1486,7 @@
    "name": "The Fool",
    "quote": "Haha, I want to be this.",
    "text": "The narrator shows you 3 roles that aren't in the game. By the end of Night 3, pick one and become it.",
-   "script": "Fool, wake up… These are your choices [show 3]… Point to one, or shake your head…",
+   "script": "Fool, wake up… These are your choices… Point to one, or shake your head…",
    "sleep": "Fool, go back to sleep.",
    "brief": {
     "tell": "The narrator shows the Fool three roles that aren't in the game. By the end of the third night, the Fool picks one and becomes it.",
@@ -1486,7 +1519,9 @@
    "name": "Triple Face",
    "quote": "I am a magical being.",
    "text": "Night 1 you are the Seer. Night 2 you are the Witch, with one heal and one poison for that night. From Night 3 on, you are the Hunter.",
-   "script": "Triple Face, wake up… [Night 1: point to a player… thumb] [Night 2: this player is about to die… heal? poison?]…",
+   "script": "Triple Face, wake up…",
+   "scriptNight1": "Triple Face, wake up… Point to a player…",
+   "scriptNight2": "Triple Face, wake up… This player is about to die… Do you heal them?… Do you poison someone?…",
    "sleep": "Triple Face, go back to sleep.",
    "brief": {
     "tell": "Triple Face has three faces. Night 1 she is the Seer and checks one player. Night 2 she is the Witch, with one heal and one poison for that night. From Night 3 she is the Hunter: when she is eliminated, she shoots a player.",
@@ -1507,7 +1542,7 @@
    "quote": "Fall in love, fall together.",
    "text": "Once, in the first 3 nights, choose 2 players to fall in love. You may choose yourself. If one Lover dies, the other dies too.",
    "script": "Cupid, wake up… Point to the two players who fall in love…",
-   "sleep": "Cupid, go back to sleep… [tap both] Lovers, open your eyes and see each other… Lovers, go back to sleep.",
+   "sleep": "Cupid, go back to sleep… Lovers, open your eyes and see each other… Lovers, go back to sleep.",
    "brief": {
     "tell": "Once in the first three nights, Cupid makes two players fall in love; Cupid may be one of them. If one Lover dies, the other dies too.",
     "do": [
@@ -1578,17 +1613,17 @@
   "troublemaker": {
    "name": "Troublemaker",
    "quote": "Let there be chaos.",
-   "text": "Each night, you wake last and choose 2 players. Any attack aimed at one of them tonight hits the other instead.",
+   "text": "Each night, you wake first and choose 2 players. Tonight, any attack or protection aimed at one of them goes to the other instead.",
    "script": "Troublemaker, wake up… Point to two players, or shake your head…",
    "sleep": "Troublemaker, go back to sleep.",
    "brief": {
-    "tell": "Each night the Troublemaker wakes near the end and chooses two players. Any attack aimed at one of them tonight hits the other instead.",
+    "tell": "Each night the Troublemaker wakes first and chooses two players. Tonight, any attack, protection, jail or Devil Wolf block aimed at one of them goes to the other instead.",
     "do": [
      "Tap the two players, or Nobody if he shakes his head."
     ],
     "know": [
      "Attacks move: the wolves' kill or infection, the lone hunt, poison, a sword, the Hero, the Thug.",
-     "Protection, heals, jail, shields and guards stay where they were.",
+     "These move too: the Salvator's protection, the Knight's guard, the Warden's jail and the Devil Wolf's block. Checks, heals and shields already held don't move.",
      "He may include himself."
     ]
    }
@@ -1603,7 +1638,7 @@
     "tell": "Once in the game, the Puppeteer may take control for one night: choose who the Seer checks, or who the Witch poisons.",
     "do": [
      "Ask: thumb for the Seer, fist for the poison, or a shake of the head. Then tap the target.",
-     "Seer control: in her turn, point at the Puppeteer's target, then show her the thumb.",
+     "Seer control: in her turn, point at the Puppeteer's target, then show her the sign.",
      "Poison control: show the Witch a fist, then crossed arms. She can't heal that night."
     ],
     "know": [
@@ -1634,7 +1669,7 @@
    "name": "Cat",
    "quote": "You think you can kill me and escape?",
    "text": "If the wolves attack you, you survive. The next night you see who the wolves are, choose one, and take them down with you.",
-   "script": "Cat, wake up… These are the wolves [point]… Choose one…",
+   "script": "Cat, wake up… These are the wolves… Choose one…",
    "sleep": "Cat, go back to sleep.",
    "brief": {
     "tell": "If the wolves attack the Cat, she survives. The next night she sees who the wolves are, chooses one, and both die at dawn.",
@@ -1722,7 +1757,7 @@
    "quote": "Spread love and kill it.",
    "text": "Once, in the first 3 nights, make 2 players fall in love. You win if both Lovers are dead before the game ends.",
    "script": "Dark Cupid, wake up… Point to the two players who fall in love…",
-   "sleep": "Dark Cupid, go back to sleep… [tap both] Lovers, open your eyes…",
+   "sleep": "Dark Cupid, go back to sleep… Lovers, open your eyes…",
    "brief": {
     "tell": "Once in the first three nights, Dark Cupid makes two players fall in love. Dark Cupid wins if both Lovers die before the game ends.",
     "do": [
@@ -1759,7 +1794,7 @@
    "name": "Doctor",
    "quote": "Let me have a look at you.",
    "text": "Each night, examine a player. If they carry the plague, you cure them.",
-   "script": "Doctor, wake up… Who do you examine tonight?… [thumb]…",
+   "script": "Doctor, wake up… Who do you examine tonight?…",
    "sleep": "Doctor, go back to sleep.",
    "brief": {
     "tell": "Each night the Doctor examines a player. If they have the plague, the Doctor cures them.",
@@ -1866,7 +1901,7 @@
    "name": "Mystic Wolf",
    "quote": "I will find you, Seer.",
    "text": "You hunt with the wolves. Then you wake alone and point to a player: the narrator tells you if they are the Seer.",
-   "script": "Mystic Wolf, wake up… Point to a player… [thumb]…",
+   "script": "Mystic Wolf, wake up… Point to a player…",
    "sleep": "Mystic Wolf, go back to sleep.",
    "brief": {
     "tell": "The Mystic Wolf hunts with the pack, then wakes alone to search for the Seer: each night he points at one player, and the narrator shows him whether that player is the Seer.",
@@ -1885,7 +1920,7 @@
    "name": "Echo Wolf",
    "quote": "Say it again… say it again.",
    "text": "You hunt with the wolves. Each night you get a secret word. Say it out loud the next day, or you are eliminated.",
-   "script": "Echo Wolf, wake up… This is your word [show]…",
+   "script": "Echo Wolf, wake up… This is your word…",
    "sleep": "Echo Wolf, go back to sleep.",
    "brief": {
     "tell": "The Echo Wolf hunts with the pack. Each night he is shown a secret word. The next day he must say it out loud before the vote starts, or he is eliminated.",
@@ -1924,7 +1959,7 @@
    "name": "Avenger Wolf",
    "quote": "I will kill you, witch.",
    "text": "You hunt with the wolves. If the Witch's poison kills a wolf, the next night you get 2 guesses to find her. Guess right and she dies.",
-   "script": "Avenger Wolf, wake up… Your pack was poisoned. Point to the one you blame… [thumb]… Once more?… [thumb]…",
+   "script": "Avenger Wolf, wake up… Your pack was poisoned. Point to the one you blame… Once more?…",
    "sleep": "Avenger Wolf, go back to sleep.",
    "brief": {
     "tell": "The Avenger Wolf hunts with the pack. If the Witch's poison kills another wolf, the next night he wakes alone and gets two guesses to find the poisoner. If he guesses right, she dies at dawn.",
@@ -1947,5 +1982,42 @@
   "know": "Good to know",
   "show": "Show",
   "hide": "Hide"
+ },
+ "moves": {
+  "title": "Your move",
+  "seerCheck": {
+   "thumbUp": "Not a wolf",
+   "thumbDown": "A wolf"
+  },
+  "auraCheck": {
+   "thumbUp": "Has an ability",
+   "thumbDown": "No ability"
+  },
+  "piCheck": {
+   "thumbUp": "No wolf among the three",
+   "thumbDown": "A wolf among the three"
+  },
+  "mysticCheck": {
+   "thumbUp": "The Seer",
+   "thumbDown": "Not the Seer"
+  },
+  "owlCheck": {
+   "thumbUp": "Woken tonight",
+   "thumbDown": "Slept all night"
+  },
+  "examine": {
+   "thumbUp": "Had the plague",
+   "thumbDown": "No plague"
+  },
+  "revengeGuess": {
+   "thumbUp": "Right",
+   "thumbDown": "Wrong"
+  },
+  "strike": "You may strike now",
+  "card": "Show that player's card",
+  "stolen": "It works: show the card",
+  "stolenNot": "It fails: crossed arms",
+  "three": "Show the three cards",
+  "lovers": "After {{role}} sleeps, tap: {{names}}"
  }
 }

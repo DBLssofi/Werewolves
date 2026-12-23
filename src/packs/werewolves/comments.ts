@@ -38,6 +38,7 @@ export const COMMENTS = {
   clientWolf: 'laugh',
   cultClose: 'scared',
   plagueClose: 'scared',
+  villageWall: 'laugh',
   dawnNobody: 'wink',
   dawnMany: 'shock',
   lastWolf: 'think',
@@ -76,7 +77,8 @@ function onAction(state: GameState, a: NightAction, r: ActionResult): Remark | n
       return x?.team === 'village' ? { id: 'loversSame', actor: a.a, target: a.b } : null;
     }
     case 'packVictim':
-      if (a.infect) return say('infect');
+      // Settled at once: about the player who really became a wolf (a swap or the Knight can move it).
+      if (a.infect) return typeof r.told === 'number' ? { id: 'infect', target: r.told } : null;
       if (t?.abilitiesRemoved) return null;
       if (t?.roleId === 'cat') return say('packCat');
       if (t?.roleId === 'cursed') return say('packCursed');
@@ -142,6 +144,20 @@ export function dawnComment(s: Session): Comment | null {
   const at = s.log.map((e) => e.event.kind).lastIndexOf('dawn');
   const remark = onDawn(s);
   return remark && { ...remark, at };
+}
+
+/**
+ * After the vote: the village has just executed one of its own with a power (user, 2026-12-23). Only when the card
+ * was turned over: with hidden cards the screen keeps the role a secret.
+ */
+export function dayComment(s: Session): Comment | null {
+  if (s.state.phase.kind !== 'day' || s.state.settings.reveal !== 'revealed') return null;
+  const day = s.state.phase.day;
+  const at = s.log.findIndex((e) => e.event.kind === 'execution' && 'day' in e.at && e.at.day === day);
+  const event = s.log[at]?.event;
+  const target = event?.kind === 'execution' ? event.deaths[0]?.seat : undefined;
+  const p = target === undefined ? undefined : s.state.players[target];
+  return friend(p) && p && getRole(p.roleId).seenAs.auraAbility ? { id: 'villageWall', target, at } : null;
 }
 
 function onDawn(s: Session): Remark | null {

@@ -92,9 +92,18 @@ export function PromptPanel({ onError, onPending }: { onError: (e: SessionError)
       case 'sheepNames':
         return { kind: 'nameSheep', seat: prompt.seat, target };
       case 'mayorSuccession':
-        return { kind: 'setMayor', seat: target, how: prompt.mode === 'name' ? 'named' : 'elected' };
+        return { kind: 'setMayor', seat: target, how: 'named' };
     }
   };
+  // A new election is held on its own screen: candidates, votes, crown.
+  if (prompt.kind === 'mayorSuccession' && prompt.mode === 'election') {
+    return (
+      <Panel>
+        <Txt variant="option">{label}</Txt>
+        <Button label={t('mayor.hold')} onPress={() => router.push('/game/mayor')} />
+      </Panel>
+    );
+  }
   return (
     <Panel>
       <Txt variant="option">{label}</Txt>
@@ -159,7 +168,7 @@ export function useLogText(state: GameState | undefined) {
         const a = e.action;
         const who = 'seat' in a ? `${name(a.seat)} (${role(state?.players[a.seat]?.roleId ?? '')})` : t('calls.pack');
         const targets = ['target', 'a', 'b'].filter((k) => k in a).map((k) => name((a as unknown as Record<string, number>)[k] as number));
-        const answer = e.result.answer ? ` · ${t(`night.answer.${e.result.answer}`)}` : e.result.failed ? ` · ${t('night.failed')}` : '';
+        const answer = e.result.answer ? ` · ${a.kind === 'seerCheck' && e.result.answer === 'thumbDown' ? t('night.wolfSign') : t(`night.answer.${e.result.answer}`)}` : e.result.failed ? ` · ${t('night.failed')}` : '';
         line = t('log.action', { who, what: `${t(`forms.${formOf(a.kind, a)}`, { defaultValue: a.kind })} ${targets.join(' + ')}${answer}` });
         break;
       }

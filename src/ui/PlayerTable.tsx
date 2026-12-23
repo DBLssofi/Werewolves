@@ -3,9 +3,10 @@
  * face the middle. The suggested number of wolves glow red among them, spread evenly (only a picture: the cards
  * are not dealt yet). The number itself sits on the moon.
  */
-import { StyleSheet, View } from 'react-native';
+import { Animated, StyleSheet, View } from 'react-native';
 import { color, font } from './theme';
-import { Moon, Txt } from './kit';
+import { Moon, Txt, useEntrance } from './kit';
+import { MayorBadge } from './MayorBadge';
 
 /** The glowing red of a suggested wolf's card. Artwork colour, from the palette. */
 const wolfGlow = color.accent;
@@ -13,9 +14,10 @@ const wolfGlow = color.accent;
 /**
  * `turn`: during the deal, the seat whose turn it is glows gold and the seats before it (players who already have
  * their role) are dimmed. Wolves are then not shown (0), so the table gives nothing away.
+ * `crowned`: after an election, the crown flies from the moon to this seat, whose card glows gold.
  */
-export function PlayerTable(props: { players: number; wolves: number; size: number; turn?: number }) {
-  const { players, wolves, size, turn } = props;
+export function PlayerTable(props: { players: number; wolves: number; size: number; turn?: number; crowned?: number }) {
+  const { players, wolves, size, turn, crowned } = props;
   const k = size / 320;
   // The ring of cards: wide enough for 50 players, close around the moon for few.
   const ring = (players > 30 ? 152 : 142) * k;
@@ -37,7 +39,7 @@ export function PlayerTable(props: { players: number; wolves: number; size: numb
         const angle = -90 + (i * 360) / players;
         const r = (angle * Math.PI) / 180;
         const wolf = wolfSeats.has(i);
-        const current = turn === i;
+        const current = turn === i || crowned === i;
         const dealt = turn !== undefined && i < turn;
         const glow = wolf ? wolfGlow : current ? color.textGold : null;
         return (
@@ -82,7 +84,28 @@ export function PlayerTable(props: { players: number; wolves: number; size: numb
           </View>
         );
       })}
+      {crowned !== undefined && <FlyingCrown size={size} angle={((-90 + (crowned * 360) / players) * Math.PI) / 180} ring={ring} />}
     </View>
+  );
+}
+
+/** The mayor's crown: large on the moon, then it flies out and lands on the winner's card. */
+function FlyingCrown(props: { size: number; angle: number; ring: number }) {
+  const badge = props.size * 0.3;
+  const fly = useEntrance(1100, 700);
+  const to = (d: number) => fly.interpolate({ inputRange: [0, 1], outputRange: [0, d] });
+  const scale = fly.interpolate({ inputRange: [0, 0.35, 1], outputRange: [1, 1.25, 0.5] });
+  return (
+    <Animated.View
+      style={{
+        position: 'absolute',
+        left: (props.size - badge) / 2,
+        top: (props.size - badge) / 2,
+        transform: [{ translateX: to(props.ring * Math.cos(props.angle)) }, { translateY: to(props.ring * Math.sin(props.angle)) }, { scale }],
+      }}
+    >
+      <MayorBadge size={badge} />
+    </Animated.View>
   );
 }
 

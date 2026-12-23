@@ -21,6 +21,19 @@ export const dblsPictures = {
   idle: require('../../assets/images/dbls/idle.webp') as ImageSourcePropType,
 };
 
+/** DBLS making the silent signs the narrator needs at night (2026-12-23), and holding up the mayor's crown. */
+export const signPictures = {
+  claw: require('../../assets/images/dbls/claw.webp') as ImageSourcePropType,
+  bite: require('../../assets/images/dbls/bite.webp') as ImageSourcePropType,
+  thumbUp: require('../../assets/images/dbls/thumbUp.webp') as ImageSourcePropType,
+  thumbDown: require('../../assets/images/dbls/thumbDown.webp') as ImageSourcePropType,
+  crossed: require('../../assets/images/dbls/crossed.webp') as ImageSourcePropType,
+  palm: require('../../assets/images/dbls/palm.webp') as ImageSourcePropType,
+  fist: require('../../assets/images/dbls/fist.webp') as ImageSourcePropType,
+};
+export type Sign = keyof typeof signPictures;
+export const crownPicture = require('../../assets/images/dbls/crown.webp') as ImageSourcePropType;
+
 export type DblsFace = keyof typeof dblsPictures;
 
 export const isDblsFace = (x: string): x is DblsFace => x in dblsPictures;

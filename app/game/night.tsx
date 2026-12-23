@@ -6,18 +6,31 @@ import { joinNames } from '@/i18n/direction';
 import { callSpec, targetChoices, toAction, type CallForm, type TargetChoices } from '@/packs/werewolves/callForms';
 import { nightComment } from '@/packs/werewolves/comments';
 import { MEM } from '@/packs/werewolves/memory';
-import { actingRole, foolOffer, witchSees } from '@/packs/werewolves/nightActions';
+import { actingRole, foolOffer, infectedTonight, SWAPPED_KINDS, swapped, witchSees } from '@/packs/werewolves/nightActions';
 import { roleLinks } from '@/packs/werewolves/roleChange';
-import { answeredForm, callKey, currentCalls, currentTaps, type Session } from '@/packs/werewolves/session';
+import { actsTonight, answeredForm, callKey, currentCalls, currentTaps, type Session } from '@/packs/werewolves/session';
 import { useGame } from '@/state/GameStore';
 import { GameTopBar, SeatGrid } from '@/ui/game';
 import { DblsAside } from '@/ui/Dbls';
+import type { Sign } from '@/ui/dblsPictures';
+import { SignChoice, SignNote, SignPicture } from '@/ui/SignPicture';
 import { CallHero, Nightfall, Note, ReadAloud, SleepSheet } from '@/ui/Scroll';
 import { Button, Moon, Panel, Screen, Txt } from '@/ui/kit';
 import { color, space, text } from '@/ui/theme';
 import { RoleBriefing } from '@/ui/RoleBriefing';
 import { useNames } from '@/ui/useNames';
+import { movesFor, YourMove, type Move } from '@/ui/YourMove';
 import { parrotWord } from '@/ui/parrot';
+
+/** The sign a player makes to choose between two powers (the scripts read them aloud). */
+const FORM_SIGN: Partial<Record<CallForm['id'], Sign>> = {
+  packVictim: 'thumbUp',
+  packInfect: 'bite',
+  forgeShield: 'palm',
+  forgeSword: 'fist',
+  puppetSight: 'thumbUp',
+  puppetPoison: 'fist',
+};
 
 type Item =
   | { key: string; kind: 'taps' }
@@ -36,7 +49,7 @@ function items(s: Session): Item[] {
     else if (call.callId === 'pack') list.push({ key: callKey(call), kind: 'pack', call });
     else {
       for (const seat of call.acting) list.push({ key: callKey(call, seat), kind: 'holder', call, seat, acting: true });
-      for (const seat of call.crossed) list.push({ key: callKey(call, seat), kind: 'holder', call, seat, acting: false });
+      for (const seat of call.crossed) list.push({ key: callKey(call, seat), kind: 'holder', call, seat, acting: actsTonight(s, call, seat) });
     }
   }
   return list;
@@ -130,6 +143,7 @@ function Night() {
             {t('night.taps').toUpperCase()}
           </Txt>
         </View>
+        {wildChildren.length > 0 && <SignPicture sign="claw" label={t('night.wolfSign')} />}
         <Panel style={{ borderColor: color.selected }}>
           {currentTaps(s).map((tap) => (
             <Txt key={`${tap.seat}${tap.kind}`}>
@@ -148,8 +162,10 @@ function Night() {
 
   const call = item.call;
   const callName = call.callId === 'pack' ? t('calls.pack') : call.callId === 'swordHolder' ? t('calls.swordHolder') : role(call.callId);
-  const script =
+  const roleScript =
     call.callId === 'pack' ? t('calls.packScript') : call.callId === 'swordHolder' ? t('calls.swordHolderScript') : t(`roles.${call.callId}.script`, { defaultValue: '' });
+  // Triple Face is the Seer on Night 1 and the Witch on Night 2: each has its own words.
+  const script = (call.callId === 'triple_face' && t(`roles.triple_face.scriptNight${night}`, { defaultValue: '' })) || roleScript;
   const sleepLine =
     call.callId === 'pack' ? t('calls.packSleep') : call.callId === 'swordHolder' ? t('calls.swordHolderSleep') : t(`roles.${call.callId}.sleep`, { defaultValue: '' });
   const portrait = call.callId === 'pack' ? 'werewolf' : call.callId === 'swordHolder' ? undefined : call.callId;
@@ -201,6 +217,9 @@ function Night() {
       e.at.night < night &&
       (item.kind === 'pack' ? e.event.action.kind === 'packVictim' : 'seat' in e.event.action && e.event.action.seat === seat),
   );
+  // Infected tonight (known since the wolves' call) or earlier: this player now plays for the wolves.
+  const tonight = infectedTonight(state, s.night);
+  const isInfected = (x: number) => state.players[x]?.infected === true || x === tonight;
   const woken = item.kind === 'pack' ? [...call.acting, ...call.crossed] : [seat as number];
   const spec = callSpec(call.callId, { state, night, step: call.step, seat });
   // On a Priest night the wolves wake without a victim.
@@ -210,6 +229,8 @@ function Night() {
   const seatsFor = (f: CallForm) => choices.get(f.id)?.seats ?? [];
   const needsSeats = (f: CallForm) => f.input === 'one' || f.input === 'two';
   const forms = allForms.filter((f) => !needsSeats(f) || seatsFor(f).length > 0);
+  // Two powers told apart by a sign: DBLS shows what each one looks like, and a tap on him chooses it.
+  const signed = forms.filter((f) => FORM_SIGN[f.id]).length > 1 ? forms.filter((f) => FORM_SIGN[f.id]) : [];
   const leftOut = allForms.filter((f) => !forms.includes(f));
   const activeForm = form ?? (forms.length === 1 ? forms[0] ?? null : null);
   // Read from the game, not kept on this screen: after a reload or an undo, a choice already made is not asked again.
@@ -283,13 +304,24 @@ function Night() {
         wakeLabel={acting ? t('night.acting') : t('night.crossed')}
         acting={item.kind === 'pack' ? call.acting.map(name) : acting ? woken.map(name) : []}
         crossed={item.kind === 'pack' ? call.crossed.map(name) : acting ? [] : woken.map(name)}
+        infected={woken.filter(isInfected).map(name)}
+        infectedNote={seat !== undefined && isInfected(seat) ? t('night.infectedSign', { name: name(seat) }) : undefined}
       />
+      {!acting && <SignPicture sign="crossed" label={t('night.crossedSign')} size={130} />}
       {script ? <ReadAloud label={t('common.readAloud')} lines={[script]} /> : null}
+      {acting && <YourMove moves={[...pointing(s, call, seat, t, name), ...movesFor(activeForm?.id, t)]} />}
       <RoleBriefing key={item.key} roleIds={briefRoles} initiallyOpen={!calledBefore} />
-      {acting && <Info s={s} call={call} seat={seat} />}
+      {acting && <Info s={s} call={call} />}
       {acting && forms.length > 1 && !done && (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
-          {forms.map((f) => (
+          {signed.length > 0 && (
+            <SignChoice
+              signs={signed.map((f) => ({ id: f.id, sign: FORM_SIGN[f.id] as Sign, label: t(`forms.${f.id}`) }))}
+              chosen={activeForm?.id}
+              onChoose={(id) => setForm(signed.find((f) => f.id === id) ?? null)}
+            />
+          )}
+          {forms.filter((f) => !signed.includes(f)).map((f) => (
             <Button
               key={f.id}
               size="medium"
@@ -349,36 +381,43 @@ function Night() {
   );
 }
 
-/** What the narrator shows or points out before the choice. */
-function Info({ s, call, seat }: { s: Session; call: NightCall; seat?: number }) {
-  const { t, name, role } = useNames(s.state);
+/** Whom to point at before the choice: the Witch's victim, the wolves, the Seer, the players a role is linked to. */
+function pointing(s: Session, call: NightCall, seat: number | undefined, t: (key: string, o?: Record<string, unknown>) => string, name: (seat: number) => string): Move[] {
   const state = s.state;
   const night = s.night?.night ?? 0;
-  const spec = callSpec(call.callId);
-  const lines: string[] = [];
+  const { info } = callSpec(call.callId);
   const holder = seat === undefined ? undefined : state.players[seat];
   const acting = holder ? actingRole(holder, night) : call.callId;
   if (acting === 'witch' || (acting === 'triple_face' && night === 2)) {
     const victim = s.night ? witchSees(state, s.night) : null;
-    lines.push(victim === null ? t('night.witchSeesNobody') : t('night.witchSees', { name: name(victim) }));
+    return [victim === null ? { hand: 'crossed', label: t('night.witchSeesNobody') } : { hand: 'point', label: t('night.witchSees', { name: name(victim) }) }];
   }
+  const scratch = callSpec(call.callId).forms.find((f) => f.id === 'catScratch');
+  const seats =
+    scratch && s.night
+      ? targetChoices(state, s.night, scratch, seat ?? -1).seats
+      : info === 'linked' && seat !== undefined
+      ? roleLinks(state, seat)
+      : info === 'wolves'
+        ? state.players.filter((p) => p.alive && (p.infected || p.turned || (p.team === 'werewolf' && p.roleId !== 'minion'))).map((p) => p.seat)
+        : info === 'seer'
+          ? state.players.filter((p) => p.alive && p.roleId === 'seer').map((p) => p.seat)
+          : [];
+  return seats.length > 0 ? [{ hand: 'point', label: t('night.linked', { names: joinNames(seats.map(name)) }) }] : [];
+}
+
+/** What the narrator says or shows on the phone before the choice. */
+function Info({ s, call }: { s: Session; call: NightCall }) {
+  const { t } = useNames(s.state);
+  const state = s.state;
+  const night = s.night?.night ?? 0;
+  const spec = callSpec(call.callId);
+  const lines: string[] = [];
   if (call.callId === 'pack' && state.players.some((p) => p.alive && p.roleId === 'alpha_wolf')) lines.push(t('calls.alpha'));
   if (spec.info === 'packMeets' && night === 1) {
     lines.push(t('night.packMeets'));
     const dream = state.players.find((p) => p.alive && p.roleId === 'dream_wolf' && p.memory[MEM.awake] !== true);
     if (dream) lines.push(t('night.dreamWolf', { name: dream.name }));
-  }
-  if (spec.info === 'linked' && seat !== undefined) {
-    const links = roleLinks(state, seat);
-    if (links.length > 0) lines.push(t('night.linked', { names: joinNames(links.map(name)) }));
-  }
-  if (spec.info === 'wolves') {
-    const wolves = state.players.filter((p) => p.alive && (p.infected || p.turned || (p.team === 'werewolf' && p.roleId !== 'minion'))).map((p) => p.name);
-    lines.push(t('night.linked', { names: joinNames(wolves) }));
-  }
-  if (spec.info === 'seer') {
-    const seers = state.players.filter((p) => p.alive && p.roleId === 'seer').map((p) => p.name);
-    lines.push(t('night.linked', { names: joinNames(seers) }));
   }
   if (spec.info === 'word') lines.push(t('night.word', { word: parrotWord(state, night) }));
   if (spec.info === 'secretSign') lines.push(t('night.secretSign'));
@@ -401,16 +440,41 @@ function LastResult() {
   if (r.shownRole && !r.failed) lines.push(t('night.shown', { role: role(r.shownRole) }));
   if (r.linked && r.linked.length > 0) lines.push(t('night.linked', { names: joinNames(r.linked.map(name)) }));
   if (r.tapped !== undefined) lines.push(t('night.tapped', { name: name(r.tapped) }));
+  if (last.action.kind === 'forge' && !r.failed) lines.push(t('night.forged', { name: name(last.action.target) }));
+  if (r.told !== undefined) lines.push(r.told === null ? t('night.infectedNobody') : t('night.infectedTold', { name: name(r.told) }));
+  if (last.action.kind === 'bind') lines.push(t('moves.lovers', { role: role(s?.state.players[last.action.seat]?.roleId ?? ''), names: joinNames([last.action.a, last.action.b].map(name)) }));
   if (lines.length === 0) {
     // Nothing to show or answer: say who was chosen, so the narrator can check before moving on.
     const act = last.action as { target?: number; a?: number; b?: number };
     const chosen = [act.target, act.a, act.b].filter((x): x is number => typeof x === 'number' && x >= 0);
     lines.push(chosen.length > 0 ? t('night.chosen', { names: joinNames(chosen.map(name)) }) : t('common.done'));
   }
+  // The Troublemaker's swap: say where the choice really lands. An infection already names the right player.
+  if (s?.night && r.told === undefined && SWAPPED_KINDS.has(last.action.kind) && 'target' in last.action) {
+    const lands = swapped(s.night, last.action.target as number);
+    if (lands !== last.action.target) lines.push(t('night.swapped', { name: name(lands) }));
+  }
   if (r.spread !== undefined) lines.push(t('night.spread', { name: name(r.spread) }));
+  // The gesture to copy now: the answer, crossed arms for a failure, the wolf sign for a new wolf, the item for its owner.
+  const act = last.action;
+  const sign: Sign | null = r.failed
+    ? 'crossed'
+    : r.answer
+      ? act.kind === 'seerCheck' && r.answer === 'thumbDown'
+        ? 'claw'
+        : r.answer
+      : typeof r.told === 'number'
+        ? 'claw'
+        : act.kind === 'forge'
+          ? act.item === 'shield'
+            ? 'palm'
+            : 'fist'
+          : null;
+  // The hand to use now: hold up the card, or tap the two Lovers.
+  const hand = !r.failed && r.shownRole ? 'card' : act.kind === 'bind' ? 'tap' : null;
   return (
     <>
-      <Note lines={lines} />
+      {hand ? <YourMove moves={[{ hand, label: lines.join('\n') }]} /> : sign ? <SignNote sign={sign} lines={lines} /> : <Note lines={lines} />}
       <DblsAside session={s} comment={nightComment(s)} />
     </>
   );

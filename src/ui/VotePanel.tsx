@@ -21,20 +21,10 @@ export function countVotes(votes: Ballot, mayorSeat: number | null, tied: readon
   return real;
 }
 
-export function VoteTurn(props: {
-  state: GameState;
-  voter: number;
-  position: number;
-  total: number;
-  votes: Ballot;
-  tied: readonly number[];
-  onVote: (target: number) => void;
-}) {
-  const { state, voter, position, total, votes, tied } = props;
+/** Whose turn it is: how far the vote has got, and the voter's name under their seat number. */
+export function VoterHeader(props: { state: GameState; voter: number; position: number; total: number; twice?: boolean }) {
+  const { state, voter, position, total } = props;
   const { t, name } = useNames(state);
-  const real = countVotes(votes, state.mayorSeat, tied);
-  const given = votes[voter];
-  const only = tied.length > 0 ? [...tied] : state.players.filter((p) => p.alive).map((p) => p.seat);
   return (
     <>
       <View style={{ gap: space.sm }}>
@@ -50,7 +40,7 @@ export function VoteTurn(props: {
         <Txt variant="heading" tone="gold" center>
           {t('day.whoVote', { name: name(voter) })}
         </Txt>
-        {voter === state.mayorSeat && !tied.includes(voter) && (
+        {props.twice && (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
             <MayorBadge size={24} />
             <Txt variant="small" tone="muted">
@@ -59,6 +49,27 @@ export function VoteTurn(props: {
           </View>
         )}
       </View>
+    </>
+  );
+}
+
+export function VoteTurn(props: {
+  state: GameState;
+  voter: number;
+  position: number;
+  total: number;
+  votes: Ballot;
+  tied: readonly number[];
+  onVote: (target: number) => void;
+}) {
+  const { state, voter, position, total, votes, tied } = props;
+  const { t } = useNames(state);
+  const real = countVotes(votes, state.mayorSeat, tied);
+  const given = votes[voter];
+  const only = tied.length > 0 ? [...tied] : state.players.filter((p) => p.alive).map((p) => p.seat);
+  return (
+    <>
+      <VoterHeader state={state} voter={voter} position={position} total={total} twice={voter === state.mayorSeat && !tied.includes(voter)} />
       <SeatGrid
         state={state}
         picked={given === undefined ? [] : [given]}

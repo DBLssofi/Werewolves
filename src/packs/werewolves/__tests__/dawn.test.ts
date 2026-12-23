@@ -153,15 +153,16 @@ describe('infection', () => {
 });
 
 describe('Troublemaker', () => {
-  test('the swap moves the attack; protections and heals stay where they were placed', () => {
+  test('the swap moves the attack; the Witch heals the player who is really hit', () => {
     const g = gameOf([...CORE, 'troublemaker']);
-    const r = playNight(g, 1, [victim(6), { kind: 'heal', seat: 3, target: 6 }, { kind: 'swap', seat: 8, a: 6, b: 7 }]);
-    expect(deadSeats(r)).toEqual([7]);
+    const swap = { kind: 'swap' as const, seat: 8, a: 6, b: 7 };
+    expect(deadSeats(playNight(g, 1, [swap, victim(6)]))).toEqual([7]);
+    expect(deadSeats(playNight(g, 1, [swap, victim(6), { kind: 'heal', seat: 3, target: 7 }]))).toEqual([]);
   });
 
   test('an attack swapped onto a wolf lands', () => {
     const g = gameOf([...CORE, 'troublemaker']);
-    expect(deadSeats(playNight(g, 1, [victim(6), { kind: 'swap', seat: 8, a: 6, b: 0 }]))).toEqual([0]);
+    expect(deadSeats(playNight(g, 1, [{ kind: 'swap', seat: 8, a: 6, b: 0 }, victim(6)]))).toEqual([0]);
   });
 });
 

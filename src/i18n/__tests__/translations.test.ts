@@ -112,3 +112,8 @@ describe('Algerian', () => {
     expect([...algerian].filter(([, text]) => /[?;,]|\}\}[^\u0621-\u06ff]*\d/.test(text))).toEqual([]);
   });
 });
+
+test('night lines hold only words to say: what the narrator does is in "Your move", never in brackets', () => {
+  const all = [source, french, leaves(ar), leaves(dz)].flatMap((texts) => [...texts]);
+  expect(all.filter(([path, text]) => /\.(script\w*|sleep)$/.test(path) && /[[\]]/.test(text))).toEqual([]);
+});

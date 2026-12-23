@@ -13,7 +13,7 @@
     "loversCross": "Oh, la partie devient intéressante ! {{actor}} et {{target}} sont de camps différents. C’est un nouveau camp, qui gagne s’ils sont les deux derniers en vie.",
     "loversWolves": "{{actor}} et {{target}}, deux loups amoureux ! Si le village en trouve un, l’autre part avec. Héhéhé.",
     "loversSame": "{{actor}} et {{target}}, que c’est mignon ! Même camp tous les deux : pour l’instant, rien ne change pour la victoire.",
-    "infect": "Aïe, une infection ! Si rien ne l’arrête, {{target}} sera un loup au matin, et personne ne le saura.",
+    "infect": "Aïe, une infection ! {{target}} est un loup maintenant, et le village n’en saura rien.",
     "packCat": "Haha, les loups ont choisi le Chat ! Si l’attaque passe, quelqu’un va se faire griffer.",
     "packCursed": "Il a fallu qu’ils tombent sur le Maudit ! Si rien ne les arrête, ils n’auront pas une victime, mais un nouvel ami.",
     "packDiseased": "Les loups ont choisi le Malade. J’espère qu’ils ont prévu des mouchoirs pour la nuit prochaine.",
@@ -39,6 +39,7 @@
     "clientWolf": "L’Avocat a un loup parmi ses clients ! La plaidoirie va être drôle.",
     "cultClose": "Attention ! Il ne reste qu’une personne en vie hors de la secte. Ça peut finir très vite.",
     "plagueClose": "Il ne reste qu’une personne en bonne santé. Le Rat est tout près de gagner seul !",
+    "villageWall": "Haha ! Le village a foncé droit dans le mur !",
     "dawnNobody": "Les loups ont chassé et personne n’est mort ! Toi, tu sais pourquoi. Eux, non. Souris, c’est tout.",
     "dawnMany": "Quelle nuit ! Laisse-leur un instant, et lis lentement. Ils vont adorer le suspense.",
     "lastWolf": "Il ne reste qu’un loup : {{target}}. Regarde bien qui accuse qui aujourd’hui !",
@@ -184,7 +185,7 @@
       },
       {
         "face": "point",
-        "text": "La nuit, désigne quelqu’un. Pouce baissé : c’est un loup. Pouce levé : ce n’en est pas un."
+        "text": "La nuit, désigne quelqu’un. Le signe du loup (la main en griffe) : c’est un loup. Pouce levé : ce n’en est pas un."
       },
       {
         "face": "open",

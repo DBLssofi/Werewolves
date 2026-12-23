@@ -458,12 +458,12 @@ describe('scripted games', () => {
     expect(g.wolf(3)).toBe(true);
   });
 
-  test('28 · a heal stays where it was put when the Troublemaker moves the attack', () => {
+  test('28 · the Troublemaker moves the attack first, so the Witch is shown and heals the real victim', () => {
     //               0           1           2               3        4           5           6           7
     const g = table(['werewolf', 'werewolf', 'troublemaker', 'witch', 'villager', 'villager', 'villager', 'villager']);
     g.mayor(null);
-    const n1 = g.night({ pack: [a('packVictim', 5)], witch: [a('heal', 5)], troublemaker: [a('swap', 5, 6)] });
-    expect(n1.deaths).toEqual([6]);
+    const n1 = g.night({ troublemaker: [a('swap', 5, 6)], pack: [a('packVictim', 5)], witch: [a('heal', 6)] });
+    expect(n1.deaths).toEqual([]);
   });
 
   test('every role is played in at least one scripted game', () => {

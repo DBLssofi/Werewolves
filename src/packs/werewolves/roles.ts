@@ -118,7 +118,7 @@ export const ROLES: readonly RoleDefinition[] = [
   village({ id: 'cursed', group: 'bond', score: -2, wakes: NEVER, nightSteps: [], seenAs: VILLAGE_PLAIN }),
   village({ id: 'wild_child', group: 'bond', score: -1, wakes: NIGHT_1, nightSteps: [11], seenAs: VILLAGE_ABILITY }),
   village({ id: 'ghost', group: 'bond', score: 2, wakes: { kind: 'dawnWhenDead' }, nightSteps: [], seenAs: VILLAGE_ABILITY }),
-  village({ id: 'troublemaker', group: 'bond', score: 1, wakes: EVERY, nightSteps: [38], seenAs: VILLAGE_ABILITY }),
+  village({ id: 'troublemaker', group: 'bond', score: 1, wakes: EVERY, nightSteps: [1], seenAs: VILLAGE_ABILITY }),
   village({ id: 'puppeteer', group: 'bond', score: 1, wakes: EVERY, nightSteps: [24], seenAs: VILLAGE_ABILITY }),
 
   // ── Animals ──────────────────────────────────────────────

@@ -64,11 +64,26 @@ export function isNoVoteDay(state: GameState): boolean {
   return state.packState['noVoteDay'] === dayOf(state);
 }
 
-/** Who must vote: every living, non-paralysed player (abstaining is not allowed). */
-export function voters(state: GameState, tied: readonly number[] = []): number[] {
-  return state.players
-    .filter((p) => p.alive && !isParalysed(state, p.seat) && !tied.includes(p.seat))
-    .map((p) => p.seat);
+/** The mayor's choice for the day: who speaks first, and which way round the table (1 = by rising seat number). */
+export interface Speaking {
+  first: number;
+  step: 1 | -1;
+}
+
+/** Everyone who speaks today, in order: from the first speaker round the table, the mayor last (Rulebook). */
+export function speakingOrder(state: GameState, speaking: Speaking | null = null): number[] {
+  const n = state.players.length;
+  const { first, step } = speaking ?? { first: 0, step: 1 };
+  const round = Array.from({ length: n }, (_, k) => (((first + step * k) % n) + n) % n).filter(
+    (seat) => state.players[seat]?.alive && !isParalysed(state, seat),
+  );
+  const mayor = state.mayorSeat;
+  return mayor !== null && round.includes(mayor) ? [...round.filter((seat) => seat !== mayor), mayor] : round;
+}
+
+/** Who must vote, in the order they spoke: every living, non-paralysed player (abstaining is not allowed). */
+export function voters(state: GameState, tied: readonly number[] = [], speaking: Speaking | null = null): number[] {
+  return speakingOrder(state, speaking).filter((seat) => !tied.includes(seat));
 }
 
 // ─── setup helpers ─────────────────────────────────────────

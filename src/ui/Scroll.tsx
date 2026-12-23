@@ -9,6 +9,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { Animated, Easing, Image, StyleSheet, View } from 'react-native';
 import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
 import { initial } from '@/i18n/direction';
+import { InfectionMark } from './InfectionMark';
 import { Moon, SkyGradient, Txt, useEntrance } from './kit';
 import { PICTURE_TO_FRAME, rolePictures } from './rolePictures';
 import { color, font, radius, space, text } from './theme';
@@ -98,7 +99,17 @@ export function Note(props: { lines: string[]; tone?: 'gold' | 'primary' }) {
  * The top of a night call: the role's portrait glowing in front of a faint blood moon, its name underneath, and the
  * players being woken as name chips (struck through when they wake but cannot act).
  */
-export function CallHero(props: { roleId?: string; title: string; wakeLabel?: string; acting: string[]; crossed?: string[] }) {
+export function CallHero(props: {
+  roleId?: string;
+  title: string;
+  wakeLabel?: string;
+  acting: string[];
+  crossed?: string[];
+  /** Which of the woken players are infected: their chip carries the bite. */
+  infected?: string[];
+  /** One infected player is being called: the bite on the portrait, and these words. */
+  infectedNote?: string;
+}) {
   const size = 104;
   const picture = props.roleId ? rolePictures[props.roleId] : undefined;
   return (
@@ -125,6 +136,11 @@ export function CallHero(props: { roleId?: string; title: string; wakeLabel?: st
             <Txt style={{ fontFamily: font.displayBlack, fontSize: size * 0.42, color: color.cardInk }}>{initial(props.title)}</Txt>
           </View>
         )}
+        {props.infectedNote ? (
+          <View style={{ position: 'absolute', end: 42, bottom: 4 }}>
+            <InfectionMark size={46} />
+          </View>
+        ) : null}
       </View>
       <Txt variant="heading" tone="gold" center>
         {props.title}
@@ -137,21 +153,29 @@ export function CallHero(props: { roleId?: string; title: string; wakeLabel?: st
             </Txt>
           ) : null}
           {props.acting.map((n) => (
-            <Chip key={`a${n}`} name={n} />
+            <Chip key={`a${n}`} name={n} infected={props.infected?.includes(n)} />
           ))}
           {props.crossed?.map((n) => (
-            <Chip key={`c${n}`} name={n} crossed />
+            <Chip key={`c${n}`} name={n} crossed infected={props.infected?.includes(n)} />
           ))}
         </View>
       )}
+      {props.infectedNote ? (
+        <Txt variant="small" tone="accent" center>
+          {props.infectedNote}
+        </Txt>
+      ) : null}
     </View>
   );
 }
 
-function Chip(props: { name: string; crossed?: boolean }) {
+function Chip(props: { name: string; crossed?: boolean; infected?: boolean }) {
   return (
     <View
       style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: space.xs,
         paddingHorizontal: space.md,
         paddingVertical: 3,
         borderRadius: radius.full,
@@ -167,6 +191,7 @@ function Chip(props: { name: string; crossed?: boolean }) {
       >
         {props.name}
       </Txt>
+      {props.infected ? <InfectionMark size={18} /> : null}
     </View>
   );
 }
@@ -281,7 +306,8 @@ export function Nightfall(props: { title: string; fromDay: boolean }) {
  * The top of dawn and day: the sun, the phase in Cinzel. At dawn the sun rises from behind a horizon (the
  * bottom of its box) while the sky warms; in the day it climbs a little higher. The title fades in after.
  */
-export function PhaseHero(props: { title: string; sub?: string; sunSize?: number; rise?: 'dawn' | 'day' }) {
+/** `still`: the sun is already up (the next page of the same dawn), so nothing moves. */
+export function PhaseHero(props: { title: string; sub?: string; sunSize?: number; rise?: 'dawn' | 'day'; still?: boolean }) {
   const size = props.sunSize ?? 120;
   const box = size * 1.5;
   const dawn = props.rise !== 'day';
@@ -293,11 +319,11 @@ export function PhaseHero(props: { title: string; sub?: string; sunSize?: number
   return (
     <View style={{ alignItems: 'center', gap: space.xs }}>
       <View style={{ width: box, height: box, overflow: 'hidden' }}>
-        <Animated.View style={{ opacity, transform: [{ translateY }, { scale }] }}>
+        <Animated.View style={props.still ? undefined : { opacity, transform: [{ translateY }, { scale }] }}>
           <Sun size={size} />
         </Animated.View>
       </View>
-      <Animated.View style={{ opacity: words, alignItems: 'center', gap: space.xs }}>
+      <Animated.View style={{ opacity: props.still ? 1 : words, alignItems: 'center', gap: space.xs }}>
         <Txt variant="heading" tone="gold" center>
           {props.title}
         </Txt>

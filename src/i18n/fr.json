@@ -138,6 +138,10 @@
         "meaning": "La réponse à une vérification (chaque carte explique le sens)"
        },
        {
+        "sign": "La main en griffe",
+        "meaning": "Le signe du loup : ce joueur est un loup, ou tu chasses désormais avec les loups"
+       },
+       {
         "sign": "Bras croisés",
         "meaning": "Il ne se passe rien, ou tu ne peux pas agir cette nuit"
        },
@@ -414,11 +418,21 @@
  },
  "mayor": {
   "title": "Élection du maire",
-  "hint": "Les volontaires font un court discours, puis tout le monde vote. Touche le gagnant.",
-  "random": "Choisir au hasard",
-  "succession": "Le maire est tombé",
-  "name": "{{name}} désigne le nouveau maire",
-  "election": "Organise une élection et touche le nouveau maire"
+  "hint": "Qui se présente ? Touche 2 ou 3 candidats, puis chacun fait un court discours.",
+  "tooMany": "Plus de 3 volontaires : tires-en 3 au hasard.",
+  "drawThree": "En tirer 3 au hasard",
+  "startVote": "Commencer le vote",
+  "alone": "Maire sans vote",
+  "random": "Personne ? Choisir au hasard",
+  "voteFor": "Votez pour",
+  "tie": "Égalité entre {{names}} ! Tout le monde revote, seulement pour départager ces candidats.",
+  "again": "Revoter",
+  "stillTied": "Encore une égalité entre {{names}}. Le sort va décider.",
+  "fate": "Laisser le sort décider",
+  "elected": "Le nouveau maire : {{name}}.",
+  "longLive": "Vive le maire !",
+  "twice": "À chaque vote d’exécution, la voix du maire compte double.",
+  "hold": "Organiser l’élection"
  },
  "instructions": {
   "title": "Avant la tombée de la nuit",
@@ -475,7 +489,7 @@
   "meaning": {
    "seerCheck": {
     "thumbUp": "Pouce levé : pas un loup",
-    "thumbDown": "Pouce baissé : un loup"
+    "thumbDown": "Signe du loup : un loup"
    },
    "auraCheck": {
     "thumbUp": "Pouce levé : a un pouvoir",
@@ -503,7 +517,14 @@
    }
   },
   "spread": "Pour toi seulement : {{name}} a attrapé la peste.",
-  "chosen": "Choix : {{names}}"
+  "chosen": "Choix : {{names}}",
+  "infectedTold": "Avant que les loups se rendorment : touche {{name}}, fais le signe du loup, et laisse-les tous se voir.",
+  "infectedNobody": "L’infection n’a pas pris : personne à réveiller maintenant.",
+  "infectedSign": "Infection : {{name}} joue maintenant avec les loups.",
+  "swapped": "Échange du Semeur de troubles : cela tombe sur {{name}}.",
+  "wolfSign": "Signe du loup",
+  "crossedSign": "Bras croisés",
+  "forged": "Quand le Forgeron dort : touche {{name}} et montre ce signe."
  },
  "forms": {
   "pray": "Prier",
@@ -580,9 +601,13 @@
    "catScratchNow": "{{name}} (Chat) emporte un loup : touche le loup",
    "sheepNames": "{{name}} (Mouton) désigne le prochain Mouton",
    "mayorName": "{{name}} désigne le nouveau maire",
-   "mayorElection": "Organise l’élection du maire, puis touche le gagnant",
+   "mayorElection": "Le maire est tombé. Le village en élit un autre.",
    "confirmFirst": "Appuie sur Confirmer pour valider ce choix."
-  }
+  },
+  "news": "Les nouvelles de la nuit",
+  "nextNews": "Nouvelle suivante",
+  "tapWolfTitle": "Avant le réveil du village",
+  "wakeVillage": "Réveiller le village"
  },
  "day": {
   "title": "Jour {{n}}",
@@ -625,6 +650,13 @@
    "role": "A montré ou dit son rôle",
    "oath": "A fait un serment",
    "peek": "A triché en regardant la nuit"
+  },
+  "order": {
+   "title": "Ordre de parole",
+   "first": "Qui parle en premier ?",
+   "next": "Et ensuite ?",
+   "hint": "Le vote suit le même ordre.",
+   "change": "Changer"
   }
  },
  "over": {
@@ -736,7 +768,8 @@
   "alreadyVoted": "Le vote d’aujourd’hui est terminé.",
   "notAGhost": "Ce n’est pas un fantôme.",
   "badLetter": "Une seule lettre.",
-  "mustAct": "Les loups doivent choisir une victime, et le Chat doit choisir un loup la nuit où il griffe."
+  "mustAct": "Les loups doivent choisir une victime, et le Chat doit choisir un loup la nuit où il griffe.",
+  "mayorSpeaksLast": "Le maire parle en dernier."
  },
  "parrotWords": [
   "parapluie",
@@ -808,12 +841,12 @@
    "name": "Loup Alpha",
    "quote": "C’est moi, l’alpha.",
    "text": "Tu chasses avec les loups. Une fois par partie (sauf si le narrateur en décide autrement), tu peux infecter la victime au lieu de la tuer : elle devient secrètement un loup-garou.",
-   "script": "…Alpha, veux-tu tuer ou infecter ? (pouce levé = tuer, poing = infecter)…",
+   "script": "…Alpha, veux-tu tuer ou infecter ? (pouce levé = tuer, main mordue = infecter)…",
    "brief": {
     "tell": "Le Loup Alpha chasse avec la meute. Une fois par partie, sauf si les réglages en permettent plus, il peut infecter la victime choisie par les loups au lieu de la tuer. Personne ne meurt alors : le joueur infecté devient secrètement un loup-garou, garde son ancien pouvoir et se réveille avec la meute dès la nuit suivante.",
     "do": [
-     "Quand la meute a choisi, demande à l’Alpha : pouce levé = tuer, poing = infecter.",
-     "S’il infecte, personne ne meurt à l’aube. Juste avant le réveil du village, touche le joueur infecté et fais-lui le signe du loup (l’application te le rappelle).",
+     "Quand la meute a choisi, demande à l’Alpha : pouce levé = tuer, se mordre la main = infecter.",
+     "S’il infecte, personne ne meurt à l’aube. Avant que les loups se rendorment, touche le joueur infecté, fais le signe du loup et laisse-les se voir (l’application te dit qui).",
      "Dès la nuit suivante, le joueur infecté se réveille avec la meute."
     ],
     "know": [
@@ -847,13 +880,13 @@
    "name": "Voyante",
    "quote": "La nuit, tous les masques tombent.",
    "text": "Chaque nuit, désigne un joueur. Le narrateur te montre si c’est un loup ou non.",
-   "script": "Voyante, réveille-toi… Désigne un joueur… [pouce]…",
+   "script": "Voyante, réveille-toi… Désigne un joueur…",
    "sleep": "Voyante, rendors-toi.",
    "brief": {
-    "tell": "Chaque nuit, la Voyante désigne un joueur, et le narrateur lui montre en silence si c’est un loup : pouce baissé pour un loup, pouce levé si ce n’en est pas un.",
+    "tell": "Chaque nuit, la Voyante désigne un joueur, et le narrateur lui montre en silence si c’est un loup : le signe du loup (la main en griffe) pour un loup, le pouce levé si ce n’en est pas un.",
     "do": [
-     "Touche le joueur qu’elle désigne. L’application te dit quel pouce montrer.",
-     "Montre le pouce sans rien dire."
+     "Touche le joueur qu’elle désigne. L’application te montre quel signe faire.",
+     "Fais le signe sans rien dire."
     ],
     "know": [
      "Elle ne peut pas se sonder elle-même, mais elle peut sonder à nouveau le même joueur.",
@@ -866,7 +899,7 @@
    "name": "Sorcière",
    "quote": "Toutes les sorcières ne sont pas mauvaises.",
    "text": "Tu as 1 potion de guérison et 1 potion de poison pour toute la partie. Chaque nuit, le narrateur te montre qui va mourir. Tu peux sauver ce joueur, empoisonner quelqu’un d’autre ou ne rien faire, mais une seule potion par nuit.",
-   "script": "Sorcière, réveille-toi… Ce joueur va mourir [désigner / bras croisés]… Veux-tu le sauver ?… Veux-tu empoisonner quelqu’un ?…",
+   "script": "Sorcière, réveille-toi… Ce joueur va mourir… Veux-tu le sauver ?… Veux-tu empoisonner quelqu’un ?…",
    "sleep": "Sorcière, rendors-toi.",
    "brief": {
     "tell": "La Sorcière a deux potions pour toute la partie : une qui guérit, une qui empoisonne. Chaque nuit, le narrateur lui montre qui les loups ont attaqué. Elle peut sauver ce joueur, empoisonner quelqu’un d’autre ou ne rien faire, mais elle ne peut utiliser qu’une potion par nuit.",
@@ -945,7 +978,7 @@
    "name": "Observateur",
    "quote": "Mon troisième œil le saura.",
    "text": "La première nuit, le narrateur te montre qui est la Voyante.",
-   "script": "Observateur, réveille-toi… Voici la Voyante [désigner]…",
+   "script": "Observateur, réveille-toi… Voici la Voyante…",
    "sleep": "Observateur, rendors-toi.",
    "brief": {
     "tell": "La première nuit, l’Observateur se réveille et le narrateur lui montre qui est la Voyante.",
@@ -963,7 +996,7 @@
    "name": "Voyante d’Aura",
    "quote": "Tout le monde brille. Certains plus que d’autres.",
    "text": "Chaque nuit, désigne un joueur. Le narrateur te montre s’il a un pouvoir spécial.",
-   "script": "Voyante d’Aura, réveille-toi… Désigne un joueur… [pouce]…",
+   "script": "Voyante d’Aura, réveille-toi… Désigne un joueur…",
    "sleep": "Voyante d’Aura, rendors-toi.",
    "brief": {
     "tell": "Chaque nuit, la Voyante d’Aura désigne un joueur, et le narrateur lui montre si la carte de ce joueur a un pouvoir spécial : pouce levé pour oui, pouce baissé pour non.",
@@ -983,7 +1016,7 @@
    "name": "Détective",
    "quote": "Il y a forcément une logique.",
    "text": "Une nuit sur deux, désigne un joueur. Le narrateur te montre s’il y a un loup parmi ce joueur et ses deux voisins.",
-   "script": "Détective, réveille-toi… Désigne un joueur… [pouce]…",
+   "script": "Détective, réveille-toi… Désigne un joueur…",
    "sleep": "Détective, rendors-toi.",
    "brief": {
     "tell": "Une nuit sur deux (nuits 1, 3, 5…), le Détective désigne un joueur. Le narrateur montre s’il y a un loup parmi ce joueur et ses deux voisins : pouce baissé pour au moins un loup, pouce levé pour aucun.",
@@ -1070,7 +1103,7 @@
    "name": "Hibou",
    "quote": "J’ai tout vu.",
    "text": "Chaque nuit, désigne un joueur. Le narrateur te montre s’il a été réveillé cette nuit.",
-   "script": "Hibou, réveille-toi… Désigne un joueur… [pouce]…",
+   "script": "Hibou, réveille-toi… Désigne un joueur…",
    "sleep": "Hibou, rendors-toi.",
    "brief": {
     "tell": "Chaque nuit, le Hibou se réveille en dernier et désigne un joueur. Le narrateur montre si ce joueur a été réveillé pendant la nuit : pouce levé pour oui, pouce baissé pour non.",
@@ -1105,7 +1138,7 @@
    "name": "Mousquetaire",
    "quote": "Ma lame appartient à la couronne.",
    "text": "La première nuit, tu apprends qui est le Prince. S’il est éliminé, tu deviens le nouveau Prince.",
-   "script": "Mousquetaire, réveille-toi… Voici ton Prince [désigner]…",
+   "script": "Mousquetaire, réveille-toi… Voici ton Prince…",
    "sleep": "Mousquetaire, rendors-toi.",
    "brief": {
     "tell": "La première nuit, le Mousquetaire apprend qui est le Prince. Si le Prince est éliminé, le Mousquetaire devient le nouveau Prince.",
@@ -1123,7 +1156,7 @@
    "name": "Garde du corps",
    "quote": "Sa vie avant la mienne.",
    "text": "La première nuit, tu apprends qui est le Prince. Si le Prince doit être éliminé, c’est toi qui es éliminé à sa place.",
-   "script": "Garde du corps, réveille-toi… Voici la personne que tu protèges [désigner]…",
+   "script": "Garde du corps, réveille-toi… Voici la personne que tu protèges…",
    "sleep": "Garde du corps, rendors-toi.",
    "brief": {
     "tell": "La première nuit, le Garde du corps apprend qui est le Prince. Si le Prince doit être exécuté, abattu ou éliminé par un coup d’État, le Garde du corps meurt à sa place.",
@@ -1160,7 +1193,7 @@
    "name": "Forgeron",
    "quote": "Un bouclier ou une arme ? Que te faut-il ?",
    "text": "La nuit, tu peux forger un bouclier ou une épée et le donner à un autre joueur. Le narrateur fixe le nombre de chacun (en général, 1 de chaque).",
-   "script": "Forgeron, réveille-toi… Bouclier [main à plat], épée [poing], ou rien ?… Désigne qui le reçoit…",
+   "script": "Forgeron, réveille-toi… Main à plat pour un bouclier, poing fermé pour une épée, ou rien ?… Désigne qui le reçoit…",
    "sleep": "Forgeron, rendors-toi.",
    "brief": {
     "tell": "La nuit, le Forgeron peut fabriquer un bouclier ou une épée et le donner à un autre joueur. Un bouclier arrête la prochaine attaque de nuit contre celui qui le porte. Une épée permet à son porteur de frapper un joueur, une nuit. Le Forgeron a normalement un de chaque.",
@@ -1269,7 +1302,7 @@
    "name": "Brigand",
    "quote": "Une âme pour une âme.",
    "text": "Quand l’un de tes voisins est éliminé, tu gagnes le droit de tuer une fois. Utilise-le la nuit de ton choix ensuite.",
-   "script": "Brigand, réveille-toi… [pouce levé / bras croisés]… Désigne ta cible, ou fais non de la tête…",
+   "script": "Brigand, réveille-toi… Désigne ta cible, ou fais non de la tête…",
    "sleep": "Brigand, rendors-toi.",
    "brief": {
     "tell": "Quand l’un des voisins du Brigand est éliminé, le Brigand gagne le droit de tuer une fois, la nuit de son choix ensuite.",
@@ -1306,7 +1339,7 @@
    "name": "Dictateur",
    "quote": "Personne ne sait comment arranger les choses, sauf moi !",
    "text": "Une fois par partie, avant le vote, prends le pouvoir et tire sur un joueur. Si c’est un loup, tu deviens maire. Sinon, vous mourez tous les deux.",
-   "script": "Le Dictateur a pris le pouvoir… [c’est un loup / ce n’est pas un loup]… La nuit tombe.",
+   "script": "Le Dictateur a pris le pouvoir… La nuit tombe.",
    "brief": {
     "tell": "Une fois par partie, avant le vote, le Dictateur peut se lever, dire « Je prends le pouvoir » et tirer sur un joueur. Si c’est un loup, ce joueur meurt et le Dictateur devient maire. Sinon, les deux meurent. Dans tous les cas, il n’y a pas de vote ce jour-là.",
     "do": [
@@ -1377,8 +1410,8 @@
    "name": "Sosie",
    "quote": "Je suis toi.",
    "text": "Une nuit sur deux, désigne un joueur. Cette nuit seulement, tu utilises son pouvoir.",
-   "script": "Sosie, réveille-toi… Désigne le joueur que tu deviens cette nuit… [montrer la carte]…",
-   "sleep": "Sosie, rendors-toi. [Le rappeler au tour de ce rôle]",
+   "script": "Sosie, réveille-toi… Désigne le joueur que tu deviens cette nuit…",
+   "sleep": "Sosie, rendors-toi.",
    "brief": {
     "tell": "Une nuit sur deux (nuits 2, 4, 6…), le Sosie désigne un joueur et utilise son pouvoir de nuit, pour cette nuit seulement.",
     "do": [
@@ -1397,7 +1430,7 @@
    "name": "Sans-Visage",
    "quote": "Qui suis-je ?",
    "text": "Une fois, pendant les 3 premières nuits, désigne un joueur. Tu prends son rôle. Si c’est un loup, tu deviens un loup.",
-   "script": "Sans-Visage, réveille-toi… Prends-tu le visage de quelqu’un ? Désigne, ou fais non de la tête… [montrer la carte]…",
+   "script": "Sans-Visage, réveille-toi… Prends-tu le visage de quelqu’un ? Désigne, ou fais non de la tête…",
    "sleep": "Sans-Visage, rendors-toi.",
    "brief": {
     "tell": "Une fois pendant les trois premières nuits, le Sans-Visage désigne un joueur et prend son rôle pour de bon. Si ce joueur est un loup, le Sans-Visage devient un loup.",
@@ -1415,7 +1448,7 @@
    "name": "Voleur",
    "quote": "Désolé, mais j’en ai besoin pour survivre.",
    "text": "Une fois, pendant les 3 premières nuits, vole le rôle d’un villageois. Il devient un simple Villageois.",
-   "script": "Voleur, réveille-toi… Voles-tu quelqu’un ? Désigne, ou fais non de la tête… [montrer la carte / bras croisés]…",
+   "script": "Voleur, réveille-toi… Voles-tu quelqu’un ? Désigne, ou fais non de la tête…",
    "sleep": "Voleur, rendors-toi.",
    "brief": {
     "tell": "Une fois pendant les trois premières nuits, le Voleur peut voler le rôle d’un autre villageois. La victime devient un simple Villageois.",
@@ -1453,7 +1486,7 @@
    "name": "Fou",
    "quote": "Haha, je veux être celui-là.",
    "text": "Le narrateur te montre 3 rôles absents de la partie. Avant la fin de la Nuit 3, choisis-en un et prends-le.",
-   "script": "Fou, réveille-toi… Voici tes choix [montrer les 3]… Désignes-en un, ou fais non de la tête…",
+   "script": "Fou, réveille-toi… Voici tes choix… Désignes-en un, ou fais non de la tête…",
    "sleep": "Fou, rendors-toi.",
    "brief": {
     "tell": "Le narrateur montre au Fou trois rôles absents de la partie. Avant la fin de la troisième nuit, le Fou en choisit un et le prend.",
@@ -1486,7 +1519,9 @@
    "name": "Triple Visage",
    "quote": "Je suis un être magique.",
    "text": "Nuit 1, tu es la Voyante. Nuit 2, tu es la Sorcière, avec une guérison et un poison pour cette nuit. À partir de la Nuit 3, tu es le Chasseur.",
-   "script": "Triple Visage, réveille-toi… [Nuit 1 : désigne un joueur… pouce] [Nuit 2 : ce joueur va mourir… sauver ? empoisonner ?]…",
+   "script": "Triple Visage, réveille-toi…",
+   "scriptNight1": "Triple Visage, réveille-toi… Désigne un joueur…",
+   "scriptNight2": "Triple Visage, réveille-toi… Ce joueur va mourir… Veux-tu le sauver ?… Veux-tu empoisonner quelqu’un ?…",
    "sleep": "Triple Visage, rendors-toi.",
    "brief": {
     "tell": "Triple Visage a trois visages. Nuit 1, c’est la Voyante : elle sonde un joueur. Nuit 2, c’est la Sorcière, avec une guérison et un poison pour cette nuit. À partir de la Nuit 3, c’est le Chasseur : quand elle est éliminée, elle tire sur un joueur.",
@@ -1507,7 +1542,7 @@
    "quote": "S’aimer ensemble, tomber ensemble.",
    "text": "Une fois, pendant les 3 premières nuits, choisis 2 joueurs qui tombent amoureux. Tu peux te choisir toi-même. Si l’un des Amoureux meurt, l’autre meurt aussi.",
    "script": "Cupidon, réveille-toi… Désigne les deux joueurs qui tombent amoureux…",
-   "sleep": "Cupidon, rendors-toi… [toucher les deux] Amoureux, ouvrez les yeux et regardez-vous… Amoureux, rendormez-vous.",
+   "sleep": "Cupidon, rendors-toi… Amoureux, ouvrez les yeux et regardez-vous… Amoureux, rendormez-vous.",
    "brief": {
     "tell": "Une fois pendant les trois premières nuits, Cupidon rend deux joueurs amoureux ; il peut être l’un d’eux. Si l’un des Amoureux meurt, l’autre meurt aussi.",
     "do": [
@@ -1578,17 +1613,17 @@
   "troublemaker": {
    "name": "Semeur de troubles",
    "quote": "Que le chaos commence.",
-   "text": "Chaque nuit, tu te réveilles en dernier et tu choisis 2 joueurs. Toute attaque contre l’un d’eux cette nuit touche l’autre à la place.",
+   "text": "Chaque nuit, tu te réveilles en premier et tu choisis 2 joueurs. Cette nuit, toute attaque ou protection visant l’un d’eux va à l’autre.",
    "script": "Semeur de troubles, réveille-toi… Désigne deux joueurs, ou fais non de la tête…",
    "sleep": "Semeur de troubles, rendors-toi.",
    "brief": {
-    "tell": "Chaque nuit, le Semeur de troubles se réveille vers la fin et choisit deux joueurs. Toute attaque contre l’un d’eux cette nuit touche l’autre à la place.",
+    "tell": "Chaque nuit, le Semeur de troubles se réveille en premier et choisit deux joueurs. Cette nuit, toute attaque, protection, prison ou blocage du Loup Démon visant l’un d’eux va à l’autre.",
     "do": [
      "Touche les deux joueurs, ou « Personne / refus » s’il fait non de la tête."
     ],
     "know": [
      "Les attaques se déplacent : mise à mort ou infection des loups, chasse solitaire, poison, épée, Héros, Brigand.",
-     "Protections, guérisons, prison, boucliers et gardes restent où ils étaient.",
+     "Se déplacent aussi : la protection du Salvateur, la garde du Chevalier, la prison du Geôlier et le blocage du Loup Démon. Les vérifications, les guérisons et les boucliers déjà reçus ne bougent pas.",
      "Il peut se choisir lui-même parmi les deux."
     ]
    }
@@ -1603,7 +1638,7 @@
     "tell": "Une fois par partie, le Marionnettiste peut prendre le contrôle pour une nuit : il choisit qui la Voyante sonde, ou qui la Sorcière empoisonne.",
     "do": [
      "Demande : pouce pour la Voyante, poing pour le poison, ou non de la tête. Puis touche la cible.",
-     "Contrôle de la Voyante : à son tour, désigne la cible du Marionnettiste, puis montre-lui le pouce.",
+     "Contrôle de la Voyante : à son tour, désigne la cible du Marionnettiste, puis montre-lui le signe.",
      "Contrôle du poison : montre un poing à la Sorcière, puis les bras croisés. Elle ne peut pas sauver cette nuit."
     ],
     "know": [
@@ -1634,7 +1669,7 @@
    "name": "Chat",
    "quote": "Tu crois pouvoir me tuer et t’en tirer ?",
    "text": "Si les loups t’attaquent, tu survis. La nuit suivante, tu découvres qui sont les loups, tu en choisis un et tu l’emportes avec toi.",
-   "script": "Chat, réveille-toi… Voici les loups [désigner]… Choisis-en un…",
+   "script": "Chat, réveille-toi… Voici les loups… Choisis-en un…",
    "sleep": "Chat, rendors-toi.",
    "brief": {
     "tell": "Si les loups attaquent le Chat, il survit. La nuit suivante, il découvre qui sont les loups, en choisit un, et les deux meurent à l’aube.",
@@ -1722,7 +1757,7 @@
    "quote": "Répandre l’amour, puis le tuer.",
    "text": "Une fois, pendant les 3 premières nuits, rends 2 joueurs amoureux. Tu gagnes si les deux Amoureux sont morts avant la fin de la partie.",
    "script": "Cupidon Noir, réveille-toi… Désigne les deux joueurs qui tombent amoureux…",
-   "sleep": "Cupidon Noir, rendors-toi… [toucher les deux] Amoureux, ouvrez les yeux…",
+   "sleep": "Cupidon Noir, rendors-toi… Amoureux, ouvrez les yeux…",
    "brief": {
     "tell": "Une fois pendant les trois premières nuits, Cupidon Noir rend deux joueurs amoureux. Cupidon Noir gagne si les deux Amoureux meurent avant la fin de la partie.",
     "do": [
@@ -1759,7 +1794,7 @@
    "name": "Médecin",
    "quote": "Laisse-moi t’examiner.",
    "text": "Chaque nuit, examine un joueur. S’il a la peste, tu le guéris.",
-   "script": "Médecin, réveille-toi… Qui examines-tu cette nuit ?… [pouce]…",
+   "script": "Médecin, réveille-toi… Qui examines-tu cette nuit ?…",
    "sleep": "Médecin, rendors-toi.",
    "brief": {
     "tell": "Chaque nuit, le Médecin examine un joueur. Si ce joueur a la peste, le Médecin le guérit.",
@@ -1866,7 +1901,7 @@
    "name": "Loup Mystique",
    "quote": "Je te trouverai, Voyante.",
    "text": "Tu chasses avec les loups. Puis tu te réveilles seul et tu désignes un joueur : le narrateur te dit si c’est la Voyante.",
-   "script": "Loup Mystique, réveille-toi… Désigne un joueur… [pouce]…",
+   "script": "Loup Mystique, réveille-toi… Désigne un joueur…",
    "sleep": "Loup Mystique, rendors-toi.",
    "brief": {
     "tell": "Le Loup Mystique chasse avec la meute, puis se réveille seul pour chercher la Voyante : chaque nuit, il désigne un joueur, et le narrateur lui montre si c’est la Voyante.",
@@ -1885,7 +1920,7 @@
    "name": "Loup Écho",
    "quote": "Répète… répète.",
    "text": "Tu chasses avec les loups. Chaque nuit, tu reçois un mot secret. Dis-le à voix haute le lendemain, ou tu es éliminé.",
-   "script": "Loup Écho, réveille-toi… Voici ton mot [montrer]…",
+   "script": "Loup Écho, réveille-toi… Voici ton mot…",
    "sleep": "Loup Écho, rendors-toi.",
    "brief": {
     "tell": "Le Loup Écho chasse avec la meute. Chaque nuit, on lui montre un mot secret. Le lendemain, il doit le dire à voix haute avant le début du vote, sinon il est éliminé.",
@@ -1924,7 +1959,7 @@
    "name": "Loup Vengeur",
    "quote": "Je te tuerai, sorcière.",
    "text": "Tu chasses avec les loups. Si le poison de la Sorcière tue un loup, tu as 2 essais la nuit suivante pour la trouver. Si tu devines juste, elle meurt.",
-   "script": "Loup Vengeur, réveille-toi… Ta meute a été empoisonnée. Désigne la personne que tu accuses… [pouce]… Encore une fois ?… [pouce]…",
+   "script": "Loup Vengeur, réveille-toi… Ta meute a été empoisonnée. Désigne la personne que tu accuses… Encore une fois ?…",
    "sleep": "Loup Vengeur, rendors-toi.",
    "brief": {
     "tell": "Le Loup Vengeur chasse avec la meute. Si le poison de la Sorcière tue un autre loup, il se réveille seul la nuit suivante et a deux essais pour trouver qui a empoisonné. S’il devine juste, la coupable meurt à l’aube.",
@@ -1947,5 +1982,42 @@
   "know": "Bon à savoir",
   "show": "Voir",
   "hide": "Masquer"
+ },
+ "moves": {
+  "title": "À toi de jouer",
+  "seerCheck": {
+   "thumbUp": "Pas un loup",
+   "thumbDown": "Un loup"
+  },
+  "auraCheck": {
+   "thumbUp": "A un pouvoir",
+   "thumbDown": "Aucun pouvoir"
+  },
+  "piCheck": {
+   "thumbUp": "Aucun loup parmi les trois",
+   "thumbDown": "Un loup parmi les trois"
+  },
+  "mysticCheck": {
+   "thumbUp": "La Voyante",
+   "thumbDown": "Pas la Voyante"
+  },
+  "owlCheck": {
+   "thumbUp": "Réveil cette nuit",
+   "thumbDown": "Sommeil toute la nuit"
+  },
+  "examine": {
+   "thumbUp": "Avait la peste",
+   "thumbDown": "Pas de peste"
+  },
+  "revengeGuess": {
+   "thumbUp": "Bonne réponse",
+   "thumbDown": "Mauvaise réponse"
+  },
+  "strike": "Tu peux frapper",
+  "card": "Montre la carte de ce joueur",
+  "stolen": "Réussi : montre la carte",
+  "stolenNot": "Raté : bras croisés",
+  "three": "Montre les trois cartes",
+  "lovers": "{{role}} : une fois les yeux fermés, touche {{names}}"
  }
 }

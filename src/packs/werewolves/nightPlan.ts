@@ -15,7 +15,8 @@ import { getRole } from './roles';
 
 /** The master night order: which calls happen at each step, in order. */
 export const NIGHT_ORDER: readonly { step: number; callIds: readonly string[] }[] = [
-  { step: 1, callIds: ['priest'] },
+  // The Troublemaker wakes first (user, 2026-12-23): everything he moves is known before anyone else acts.
+  { step: 1, callIds: ['troublemaker', 'priest'] },
   { step: 2, callIds: ['devil_wolf', 'shadow_wolf'] },
   { step: 3, callIds: ['warden'] },
   { step: 4, callIds: ['doppelganger'] },
@@ -52,7 +53,6 @@ export const NIGHT_ORDER: readonly { step: number; callIds: readonly string[] }[
   { step: 35, callIds: ['sect_leader'] },
   { step: 36, callIds: ['rat'] },
   { step: 37, callIds: ['doctor'] },
-  { step: 38, callIds: ['troublemaker'] },
   { step: 40, callIds: ['owl'] },
 ];
 

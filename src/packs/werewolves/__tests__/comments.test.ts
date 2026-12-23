@@ -1,6 +1,6 @@
 /** DBLS's remarks for the narrator: the right one for each choice, and nothing the rules contradict. */
 import { toAction, type FormId } from '../callForms';
-import { COMMENTS, dawnComment, nightComment } from '../comments';
+import { COMMENTS, dawnComment, dayComment, nightComment } from '../comments';
 import { dispatch, newSession, type Session } from '../session';
 import dbls from '@/i18n/dbls/en.json';
 import { gameOf, kill, withPlayer } from './fixtures';
@@ -87,4 +87,19 @@ test('every remark has its text, and names only players it knows', () => {
   expect(Object.keys(dbls.comments).sort()).toEqual(Object.keys(COMMENTS).sort());
   const names = Object.values(dbls.comments).flatMap((text) => [...text.matchAll(/\{\{(\w+)\}\}/g)].map((m) => m[1]));
   expect(new Set(names)).toEqual(new Set(['actor', 'target']));
+});
+
+describe('the village executes one of its own', () => {
+  const vote = (target: number, settings = {}) => {
+    const g = new Table(['werewolf', 'seer', 'villager', 'villager', 'villager', 'villager', 'villager'], settings);
+    g.night({ pack: [a('packVictim', 6)] });
+    g.day().vote({}, target);
+    return dayComment(g.s)?.id ?? null;
+  };
+  test('a village power: straight into a wall', () => expect(vote(1)).toBe('villageWall'));
+  test('silent for a wolf, a plain villager, or hidden cards', () => {
+    expect(vote(0)).toBeNull();
+    expect(vote(2)).toBeNull();
+    expect(vote(1, { reveal: 'anonymous' })).toBeNull();
+  });
 });
