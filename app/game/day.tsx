@@ -4,7 +4,7 @@ import { View } from 'react-native';
 import { joinNames } from '@/i18n/direction';
 import { isNoVoteDay, isParalysed, voters } from '@/packs/werewolves/day';
 import { dayComment } from '@/packs/werewolves/comments';
-import type { Command } from '@/packs/werewolves/session';
+import { momentOf, type Command } from '@/packs/werewolves/session';
 import { useGame } from '@/state/GameStore';
 import { GameTopBar, PromptPanel, SeatGrid } from '@/ui/game';
 import { DblsAside, DblsOathWarning, DblsSays } from '@/ui/Dbls';
@@ -34,10 +34,8 @@ export default function Day() {
   const [offence, setOffence] = useState<'role' | 'oath' | 'peek'>('role');
   const [err, setErr] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  // A game that ends by day still shows who fell; only then comes the Game over screen.
   const over = s?.state.phase.kind === 'over';
-  useEffect(() => {
-    if (over) router.replace('/game/over');
-  }, [over]);
   // A new vote (revote) starts with an empty ballot, and opens by itself.
   const revoteKey = s?.revote?.join(',') ?? '';
   useEffect(() => {
@@ -46,12 +44,13 @@ export default function Day() {
     setVoting(revoteKey !== '');
   }, [revoteKey]);
 
-  if (!s || s.state.phase.kind !== 'day') return null;
+  const moment = s && momentOf(s);
+  if (!s || !moment || !('day' in moment) || s.state.phase.kind === 'night') return null;
   const state = s.state;
-  const day = state.phase.kind === 'day' ? state.phase.day : 0;
+  const day = moment.day;
   const tied = s.revote ?? [];
   const mustVote = voters(state, tied, s.speaking);
-  const voted = s.votedDay === day;
+  const voted = over || s.votedDay === day;
   const noVote = isNoVoteDay(state);
   const alive = (roleId: string) => state.players.find((p) => p.alive && p.roleId === roleId && !p.abilitiesRemoved);
   const raven = alive('raven');
@@ -169,13 +168,17 @@ export default function Day() {
     <Screen moon="none" sky="day"
       top={<GameTopBar title={t('day.title', { n: day })} />}
       bottom={
-        <Button
-          label={t('day.nightFalls')}
-          disabled={pending || blockingPrompts || s.revote !== null || (!voted && !noVote)}
-          onPress={() => {
-            if (run({ kind: 'endDay' })) router.replace('/game/night');
-          }}
-        />
+        over ? (
+          <Button label={t('over.see')} onPress={() => router.replace('/game/over')} />
+        ) : (
+          <Button
+            label={t('day.nightFalls')}
+            disabled={pending || blockingPrompts || s.revote !== null || (!voted && !noVote)}
+            onPress={() => {
+              if (run({ kind: 'endDay' })) router.replace('/game/night');
+            }}
+          />
+        )
       }
     >
       {deaths.length === 0 && <PhaseHero title={t('day.title', { n: day })} sunSize={96} rise="day" />}
@@ -187,12 +190,12 @@ export default function Day() {
         </>
       )}
       {/* Before the first discussion: an "I swear" slips out easily, and costs everyone the vote */}
-      {day === 1 && canVote && !s.revote && <DblsSays what="oath" />}
+      {day === 1 && canVote && !s.revote && <DblsSays what="oath" also="hint" />}
       {!voted && !noVote && <ReadAloud label={t('common.readAloud')} lines={[state.mayorSeat === null ? t('day.noMayor') : t('day.speaking')]} />}
       {canVote && !s.revote && (
         <SpeakingPanel key={day} state={state} speaking={s.speaking ?? null} onChoose={(c) => run({ kind: 'speakingOrder', ...c })} />
       )}
-      {paralysedSeat !== undefined && (
+      {paralysedSeat !== undefined && !over && (
         <Txt variant="small" tone="gold">
           {t('dawn.paralysed', { name: name(paralysedSeat) })}
         </Txt>
@@ -271,7 +274,7 @@ export default function Day() {
           {err}
         </Txt>
       )}
-      <PromptPanel onError={(e) => setErr(error(e))} onPending={setPending} />
+      {!over && <PromptPanel onError={(e) => setErr(error(e))} onPending={setPending} />}
     </Screen>
   );
 }

@@ -9,8 +9,10 @@ import { useTranslation } from 'react-i18next';
 import i18n from '@/i18n';
 import { COMMENTS, type Comment } from '@/packs/werewolves/comments';
 import type { Session } from '@/packs/werewolves/session';
+import { storyOf, type TwistId } from '@/packs/werewolves/story';
 import { isRtl } from '@/i18n/direction';
-import { Txt } from './kit';
+import { Button, Txt } from './kit';
+import { NewsDots } from './NewsDots';
 import { ReadAloud } from './Scroll';
 import { dblsPictures, HEAD_TOP, isDblsFace, type DblsFace } from './dblsPictures';
 import { color, font, radius, space } from './theme';
@@ -161,20 +163,61 @@ export function DblsOathWarning() {
   return speaks() ? <Whisper face="stop" text={t('says.oathVote')} /> : null;
 }
 
-const SAYS_FACE = { mayor: 'point', oath: 'stop', paralysed: 'shock' } as const satisfies Record<string, DblsFace>;
+const SAYS_FACE = { mayor: 'point', oath: 'stop', hint: 'wink', paralysed: 'shock' } as const satisfies Record<string, DblsFace>;
 
 /** DBLS tells the whole table a rule, in the narrator's voice: on parchment, like everything read aloud. */
-export function DblsSays(props: { what: keyof typeof SAYS_FACE; name?: string }) {
+export function DblsSays(props: { what: keyof typeof SAYS_FACE; also?: keyof typeof SAYS_FACE; name?: string }) {
   const { t } = useTranslation('dbls');
   const { t: app } = useTranslation();
   if (!speaks()) return null;
+  const lines = [props.what, ...(props.also ? [props.also] : [])].map((what) => t(`says.${what}`, { name: props.name ?? '' }));
+  return <Speech face={SAYS_FACE[props.what]} label={app('common.readAloud')} lines={lines} />;
+}
+
+/** His face beside words for the whole table, on parchment. */
+function Speech(props: { face: DblsFace; label: string; lines: string[] }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.md }}>
-      <Head face={SAYS_FACE[props.what]} size={76} />
+      <Head face={props.face} size={76} />
       <View style={{ flex: 1 }}>
-        <ReadAloud label={app('common.readAloud')} lines={[t(`says.${props.what}`, { name: props.name ?? '' })]} />
+        <ReadAloud label={props.label} lines={props.lines} />
         <View style={[styles.sideTail, isRtl() ? styles.tailRight : styles.tailLeft]} />
       </View>
+    </View>
+  );
+}
+
+const STORY_FACE: Record<TwistId, DblsFace> = {
+  swapWolf: 'laugh',
+  swapKill: 'evil',
+  infected: 'scared',
+  seerOut: 'shock',
+  healed: 'proud',
+  poisonWolf: 'proud',
+  poisonFriend: 'sad',
+  cured: 'wink',
+};
+
+/** After the game: the hidden turns of the night, one per tap (`storyOf`). Nothing when there was none. */
+export function DblsStory(props: { session: Session }) {
+  const { t } = useTranslation('dbls');
+  const { t: app } = useTranslation();
+  const [at, setAt] = useState(0);
+  const s = props.session;
+  const story = storyOf(s);
+  const twist = story[at];
+  if (!twist || !speaks()) return null;
+  const name = (seat?: number) => (seat === undefined ? '' : s.state.players[seat]?.name ?? '');
+  const when = 'night' in twist.at ? app('night.title', { n: twist.at.night }) : app('day.title', { n: twist.at.day });
+  const words = t(`story.${twist.id}`, { actor: name(twist.actor), target: name(twist.target), other: name(twist.other) });
+  return (
+    <View style={{ gap: space.md }}>
+      <Txt tone="gold" style={{ fontFamily: font.display, fontSize: 14 }}>
+        {t('ui.story').toUpperCase()}
+      </Txt>
+      <Speech face={STORY_FACE[twist.id]} label={when} lines={[words]} />
+      {story.length > 1 && <NewsDots at={at} total={story.length} />}
+      {at < story.length - 1 && <Button size="medium" kind="secondary" label={t('ui.more')} onPress={() => setAt(at + 1)} />}
     </View>
   );
 }

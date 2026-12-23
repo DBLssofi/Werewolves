@@ -1,5 +1,5 @@
 /** Pieces shared by the game screens: seat picker, prompt answers, log lines. */
-import { router } from 'expo-router';
+import { router, usePathname } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import type { GameState } from '@/engine/state';
@@ -9,6 +9,7 @@ import type { Command, LogEntry, SessionError } from '@/packs/werewolves/session
 import { useGame } from '@/state/GameStore';
 import { Button, Panel, Seat, TopBar, Txt } from './kit';
 import { RoleBriefing } from './RoleBriefing';
+import { routeFor } from './routeFor';
 import { space } from './theme';
 import { useNames } from './useNames';
 
@@ -55,11 +56,17 @@ export function SeatGrid(props: {
 export function GameTopBar({ title, onBack }: { title: string; onBack?: () => void }) {
   const { t } = useNames();
   const game = useGame();
+  const path = usePathname();
+  // A step back can cross from one screen to another: from the dawn to the night, from the day to the dawn.
+  const undo = () => {
+    const now = game.back();
+    if (now && routeFor(now) !== path) router.replace(routeFor(now));
+  };
   return (
     <TopBar
       title={title}
       backLabel={onBack ? t('common.back') : t('common.undo')}
-      onBack={onBack ?? (game.canUndo ? () => game.back() : undefined)}
+      onBack={onBack ?? (game.canUndo ? undo : undefined)}
       menuLabel={t('common.menu')}
       onMenu={() => router.push('/game/seats')}
     />

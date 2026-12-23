@@ -150,6 +150,9 @@ Tokens live in `src/ui/theme.ts` (mirrors the Figma file "Werewolf game"; change
 - A power used up tonight still counts as acting until its holder sleeps (`actsTonight` in `session.ts`), so the result is shown instead of crossed arms.
 - Dawn news (user, 2026-12-23, `app/game/dawn.tsx`, `DawnNews.tsx`): one piece per tap: all the deaths on gravestones (role carved only when cards are shown), then the Cat, the paralysed
   player, the Bear, the Ghost's letter; DBLS laughs when nobody died. What the narrator does before waking the village comes first, on its own page. Pictures in `assets/images/dawn/`.
+- The end of a game (user, 2026-12-23, after the 16-bot test game): the dawn or day screen stays open with its last news (`momentOf` in `session.ts` gives the night or day it ended on) and its button
+  "See who won" leads to Game over, where DBLS tells the night's hidden turns, one per tap (`DblsStory`, `storyOf` in `story.ts`, at most 6, texts `story.*` in the dbls files). The back arrow follows the game to the right screen (`GameTopBar`).
+- Day 1: DBLS also says hints are fine (`says.hint`). A ready-made deck marked `expert` in `presets.ts` says so on its tile (Full Moon Madness).
 - DBLS's "الدوار دخل في حيط" (user, 2026-12-23): when the village executes its own player with a power, every time (`dayComment`), only when cards are shown.
 - Eliminated today (user, 2026-12-21, `Eliminated.tsx`): the card turns over to show the role (stays face down when cards are hidden).
   If the Bodyguard dies for the Prince, the announcement names who really died.

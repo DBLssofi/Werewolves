@@ -7,11 +7,14 @@
     "next": "Tap to continue",
     "end": "Tap to close",
     "count": "{{n}} of {{total}}",
-    "onlyYou": "DBLS, only for you"
+    "onlyYou": "DBLS, only for you",
+    "story": "What really happened",
+    "more": "And then?"
   },
   "says": {
     "mayor": "Careful, you're not throwing anyone out! You're picking a mayor. They lead the talking, speak last, and their vote counts twice.",
     "oath": "Two things never to say: your own role, and \"I swear\". You're out at once, and an oath also cancels today's vote!",
+    "hint": "Hints are fine, though! For example: \"I can see people.\" If you know something, help your team.",
     "oathVote": "Wait! An oath also cancels today's vote. Did you really hear one?",
     "paralysed": "Turned to stone until tonight! {{name}} is paralysed: no talking and no voting today. But you can still vote against {{name}}."
   },
@@ -50,6 +53,16 @@
     "dawnMany": "What a night! Give them a moment, and read it slowly. They'll love the drama.",
     "lastWolf": "Only one wolf is left: {{target}}. Watch how the accusations go today!",
     "wolvesClose": "It's getting tight: one more wrong step and the wolves could win. Don't let it show!"
+  },
+  "story": {
+    "swapWolf": "The wolves attacked {{other}}, but {{actor}} had swapped two players. So they killed {{target}}, one of their own!",
+    "swapKill": "The wolves wanted {{other}}. But {{actor}} had swapped two players, so {{target}} died instead.",
+    "infected": "The wolves didn't kill {{target}} that night. They gained a brand-new wolf!",
+    "seerOut": "The village voted out {{target}}, its own Seer. The wolves couldn't believe their luck!",
+    "healed": "{{target}} was as good as dead that night. The potion from {{actor}} changed that!",
+    "poisonWolf": "What a nose! {{actor}} used the poison, and {{target}} really was a wolf.",
+    "poisonFriend": "Oops! The poison from {{actor}} killed {{target}}, who was never a wolf.",
+    "cured": "{{target}} had the plague, and nobody knew. {{actor}} had the cure, just in time!"
   },
   "roles": {
     "villager": [

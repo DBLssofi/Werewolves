@@ -1,16 +1,19 @@
 import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { TextInput, View } from 'react-native';
 import { joinNames } from '@/i18n/direction';
 import type { Announcement } from '@/packs/werewolves/dawn';
 import { dawnComment } from '@/packs/werewolves/comments';
 import { ghostsAtDawn } from '@/packs/werewolves/nightPlan';
+import { momentOf } from '@/packs/werewolves/session';
 import { useGame } from '@/state/GameStore';
 import { GameTopBar, PromptPanel } from '@/ui/game';
 import { Button, Panel, Screen, Txt } from '@/ui/kit';
 import { color, radius, space, text } from '@/ui/theme';
 import { DblsAside } from '@/ui/Dbls';
-import { NewsDots, NewsPage, type News } from '@/ui/DawnNews';
+import { NewsPage, type News } from '@/ui/DawnNews';
+import { deathsAfterDawn, EliminatedCards } from '@/ui/Eliminated';
+import { NewsDots } from '@/ui/NewsDots';
 import { Note, PhaseHero, ReadAloud } from '@/ui/Scroll';
 import { SignPicture } from '@/ui/SignPicture';
 import { useNames } from '@/ui/useNames';
@@ -30,12 +33,11 @@ export default function Dawn() {
     const dawnAt = log.map((e) => e.event.kind).lastIndexOf('dawn');
     return log.slice(dawnAt + 1).some((e) => e.event.kind !== 'ghostLetter') ? Infinity : -1;
   });
+  // A game that ends at dawn still has its last news to read; only then comes the Game over screen.
   const over = s?.state.phase.kind === 'over';
-  useEffect(() => {
-    if (over) router.replace('/game/over');
-  }, [over]);
-  if (!s || s.state.phase.kind !== 'night') return null;
-  const night = s.state.phase.night;
+  const moment = s && momentOf(s);
+  if (!s || !moment || !('night' in moment) || s.state.phase.kind === 'day') return null;
+  const night = moment.night;
   const dawnEntry = [...s.log].reverse().find((e) => e.event.kind === 'dawn');
   const announcements: Announcement[] = dawnEntry?.event.kind === 'dawn' ? dawnEntry.event.announcements : [];
   const revealed = s.state.settings.reveal === 'revealed';
@@ -47,6 +49,8 @@ export default function Dawn() {
   const ghosts = ghostsAtDawn(s.state, night);
   const whispered = s.log.filter((e) => e.event.kind === 'ghostLetter' && 'night' in e.at && e.at.night === night);
 
+  // Whoever fell after the news: the Hunter's last shot, the Cat's scratch.
+  const later = deathsAfterDawn(s.log, night);
   const deathLine = (d: { seat: number; plague: boolean }) =>
     d.plague
       ? t('dawn.plague', { name: name(d.seat) })
@@ -155,6 +159,8 @@ export default function Dawn() {
             setRisen(true);
             setPage(at + 1);
           }} />
+        ) : over ? (
+          <Button label={t('over.see')} onPress={() => router.replace('/game/over')} />
         ) : (
         <Button
           label={t('dawn.startDay')}
@@ -178,13 +184,19 @@ export default function Dawn() {
       )}
       <NewsPage key={at} news={news[at] as News} label={t('common.readAloud')} />
       {news.length > 1 && <NewsDots at={at} total={news.length} />}
+      {last && later.length > 0 && (
+        <>
+          <EliminatedCards key={later.length} state={s.state} deaths={later} />
+          <ReadAloud label={t('common.readAloud')} lines={later.map((d) => deathLine({ seat: d.seat, plague: false }))} />
+        </>
+      )}
       {last && <DblsAside session={s} comment={dawnComment(s)} />}
       {err && (
         <Txt tone="accent" center>
           {err}
         </Txt>
       )}
-      {last && <PromptPanel onError={(e) => setErr(error(e))} onPending={setPending} />}
+      {last && !over && <PromptPanel onError={(e) => setErr(error(e))} onPending={setPending} />}
     </Screen>
   );
 }

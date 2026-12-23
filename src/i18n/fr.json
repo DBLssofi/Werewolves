@@ -348,6 +348,7 @@
   "copies": "× {{n}}"
  },
  "presets": {
+  "expert": "Pour tables expérimentées",
   "title": "Paquets tout prêts",
   "hint": "Choisir un paquet règle aussi le nombre de joueurs.",
   "players": "{{n}} joueurs",
@@ -660,6 +661,7 @@
   }
  },
  "over": {
+  "see": "Voir qui a gagné",
   "changed": "{{from}} → {{to}}",
   "title": "La partie est terminée",
   "team": {

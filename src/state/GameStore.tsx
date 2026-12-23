@@ -30,7 +30,8 @@ interface Store {
   session: Session | null;
   startGame: () => void;
   run: (c: Command) => SessionError | null;
-  back: () => void;
+  /** Undo one step. Returns the game as it is now, so the screen can follow it (dawn -> night...). */
+  back: () => Session | null;
   canUndo: boolean;
   /** A saved game found on the phone at start-up (not yet resumed). */
   saved: Session | null;
@@ -107,10 +108,11 @@ export function GameStoreProvider({ children }: { children: ReactNode }) {
         return null;
       },
       back: () => {
-        if (!session) return;
+        if (!session) return null;
         const prev = undo(session);
         setSession(prev);
         persist(prev);
+        return prev;
       },
       canUndo: !!session && session.past.length > 0,
       saved,

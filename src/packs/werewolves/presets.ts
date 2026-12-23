@@ -7,6 +7,8 @@ import type { RoleCount } from '@/engine/types';
 export interface Preset {
   id: string;
   roles: RoleCount[];
+  /** Many tricky roles and few clues for the village: its tile says so. */
+  expert?: boolean;
 }
 
 const deck = (spec: Record<string, number>): RoleCount[] => Object.entries(spec).map(([roleId, count]) => ({ roleId, count }));
@@ -22,6 +24,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: 'madness',
+    expert: true,
     roles: deck({
       werewolf: 2, shadow_wolf: 1, avenger_wolf: 1, rat: 1, angel: 1, seer: 1, witch: 1, doctor: 1,
       troublemaker: 1, drunk: 1, robber: 1, cat: 1, bear: 1, villager: 2,

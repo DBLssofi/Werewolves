@@ -348,6 +348,7 @@
   "copies": "× {{n}}"
  },
  "presets": {
+  "expert": "For experienced tables",
   "title": "Ready-made decks",
   "hint": "Choosing a deck sets the number of players to match.",
   "players": "{{n}} players",
@@ -660,6 +661,7 @@
   }
  },
  "over": {
+  "see": "See who won",
   "changed": "{{from}} → {{to}}",
   "title": "The game is over",
   "team": {

@@ -7,11 +7,14 @@
     "next": "Touche pour continuer",
     "end": "Touche pour fermer",
     "count": "{{n}} sur {{total}}",
-    "onlyYou": "DBLS, rien que pour toi"
+    "onlyYou": "DBLS, rien que pour toi",
+    "story": "Ce qui s’est vraiment passé",
+    "more": "Et ensuite ?"
   },
   "says": {
     "mayor": "Attention, on n’élimine personne ! Vous choisissez un maire : il mène la discussion, parle en dernier, et sa voix compte double.",
     "oath": "Deux choses à ne jamais dire : votre rôle, et « je le jure ». C’est l’élimination immédiate, et un serment annule aussi le vote du jour !",
+    "hint": "Mais les indices sont permis ! Par exemple : « Je peux voir des gens. » Si vous savez quelque chose, aidez votre équipe.",
     "oathVote": "Attends ! Un serment annule aussi le vote du jour. Tu l’as vraiment entendu ?",
     "paralysed": "Une vraie statue jusqu’à ce soir ! La paralysie frappe {{name}} : ni parole, ni vote. Mais vous pouvez voter contre {{name}}."
   },
@@ -50,6 +53,16 @@
     "dawnMany": "Quelle nuit ! Laisse-leur un instant, et lis lentement. Ils vont adorer le suspense.",
     "lastWolf": "Il ne reste qu’un loup : {{target}}. Regarde bien qui accuse qui aujourd’hui !",
     "wolvesClose": "Ça se joue à rien : encore un faux pas et les loups pourraient gagner. Ne laisse rien paraître !"
+  },
+  "story": {
+    "swapWolf": "Les loups visaient {{other}}, mais {{actor}} avait échangé deux joueurs. Résultat : ils ont tué {{target}}, un membre de leur meute !",
+    "swapKill": "Les loups visaient {{other}}. Mais {{actor}} avait échangé deux joueurs, et c’est {{target}} qui a perdu la vie.",
+    "infected": "Cette nuit-là, les loups n’ont pas tué {{target}} : leur meute a gagné un nouveau loup !",
+    "seerOut": "Le village a éliminé {{target}}, sa propre Voyante. Les loups n’en revenaient pas !",
+    "healed": "{{target}} allait mourir cette nuit-là. Mais la potion de vie, offerte par {{actor}}, a tout changé !",
+    "poisonWolf": "Quel flair ! {{actor}} a choisi le poison pour {{target}}, et c’était bien un loup.",
+    "poisonFriend": "Aïe ! Le poison offert par {{actor}} a tué {{target}}, et ce n’était pas un loup.",
+    "cured": "{{target}} avait la peste sans le savoir. Mais {{actor}} avait le remède, juste à temps !"
   },
   "roles": {
     "villager": [

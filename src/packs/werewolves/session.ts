@@ -171,6 +171,12 @@ function now(s: GameState): LogTime {
   return { night: 0 };
 }
 
+/** The night or day the game is in; once it is over, the one it ended on, so its last news can still be read. */
+export function momentOf(s: Session): LogTime {
+  if (s.state.phase.kind !== 'over') return now(s.state);
+  return s.log.find((e) => e.event.kind === 'gameOver')?.at ?? { night: 0 };
+}
+
 /** Apply one narrator command. */
 export function dispatch(session: Session, command: Command): Session | SessionError {
   if (session.state.phase.kind === 'over') return 'gameOver';

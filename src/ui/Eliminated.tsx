@@ -16,6 +16,12 @@ export function deathsOfDay(log: readonly LogEntry[], day: number): Death[] {
   return log.flatMap((e) => ('day' in e.at && e.at.day === day && 'deaths' in e.event ? e.event.deaths : []));
 }
 
+/** Everyone who fell at this dawn after its news was read: a last shot or a scratch, and those who fall with them. */
+export function deathsAfterDawn(log: readonly LogEntry[], night: number): Death[] {
+  const dawn = log.findIndex((e) => e.event.kind === 'dawn' && 'night' in e.at && e.at.night === night);
+  return log.slice(dawn + 1).flatMap((e) => ('night' in e.at && e.at.night === night && 'deaths' in e.event ? e.event.deaths : []));
+}
+
 export function EliminatedCards(props: { state: GameState; deaths: readonly Death[] }) {
   const { state, deaths } = props;
   const { name, role } = useNames(state);

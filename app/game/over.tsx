@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { View } from 'react-native';
 import { useGame } from '@/state/GameStore';
+import { DblsStory } from '@/ui/Dbls';
 import { useLogText } from '@/ui/game';
 import { Button, Moon, Panel, Screen, Txt } from '@/ui/kit';
 import { RoleTile } from '@/ui/RoleTile';
@@ -40,6 +41,7 @@ export default function Over() {
           {headline}
         </Txt>
       </View>
+      <DblsStory session={s} />
       <Txt style={[text.card, { fontSize: 14 }]} tone="gold">
         {t('over.roles').toUpperCase()}
       </Txt>

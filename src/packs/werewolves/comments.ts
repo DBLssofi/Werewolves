@@ -6,7 +6,7 @@
 import { isWolf, living, type GameState, type Player } from '@/engine/state';
 import type { NightAction } from './nightActions';
 import { getRole } from './roles';
-import type { ActionResult, Session } from './session';
+import { momentOf, type ActionResult, type Session } from './session';
 
 export const COMMENTS = {
   loversCross: 'evil',
@@ -59,8 +59,8 @@ export interface Comment {
 type Remark = Omit<Comment, 'at'>;
 
 /** A wolf in the narrator's eyes: also one whose team is now the Lovers. */
-const wolfish = (p: Player | undefined): boolean => !!p && (isWolf(p, getRole) || (p.team === 'lovers' && p.memory['loverTeam'] === 'werewolf'));
-const friend = (p: Player | undefined): boolean => !!p && !wolfish(p) && getRole(p.roleId).team === 'village';
+export const wolfish = (p: Player | undefined): boolean => !!p && (isWolf(p, getRole) || (p.team === 'lovers' && p.memory['loverTeam'] === 'werewolf'));
+export const friend = (p: Player | undefined): boolean => !!p && !wolfish(p) && getRole(p.roleId).team === 'village';
 
 function onAction(state: GameState, a: NightAction, r: ActionResult): Remark | null {
   if (r.failed) return null;
@@ -151,8 +151,9 @@ export function dawnComment(s: Session): Comment | null {
  * was turned over: with hidden cards the screen keeps the role a secret.
  */
 export function dayComment(s: Session): Comment | null {
-  if (s.state.phase.kind !== 'day' || s.state.settings.reveal !== 'revealed') return null;
-  const day = s.state.phase.day;
+  const moment = momentOf(s);
+  if (!('day' in moment) || s.state.settings.reveal !== 'revealed') return null;
+  const day = moment.day;
   const at = s.log.findIndex((e) => e.event.kind === 'execution' && 'day' in e.at && e.at.day === day);
   const event = s.log[at]?.event;
   const target = event?.kind === 'execution' ? event.deaths[0]?.seat : undefined;

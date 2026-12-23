@@ -42,6 +42,7 @@ export function DeckPicker(props: { roles: readonly RoleCount[]; canSave: boolea
             name={t(`presets.decks.${p.id}.name`)}
             players={t('presets.players', { n: deckSize(p.roles) })}
             pitch={t(`presets.decks.${p.id}.pitch`)}
+            level={p.expert ? t('presets.expert') : undefined}
             selected={current?.id === p.id}
             onPress={() => pick(p.roles)}
           />
@@ -117,19 +118,20 @@ function DeckTile(props: {
   name: string;
   players: string;
   pitch?: string;
+  level?: string;
   selected: boolean;
   onPress: () => void;
   onDelete?: () => void;
   deleteLabel?: string;
 }) {
-  const { name, players, pitch, selected, onPress, onDelete, deleteLabel } = props;
+  const { name, players, pitch, level, selected, onPress, onDelete, deleteLabel } = props;
   // The delete button sits beside the tile's own button, not inside it (a button can't hold a button on the web).
   return (
     <View style={{ width: pitch ? 200 : 150 }}>
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ selected }}
-        accessibilityLabel={`${name}, ${players}`}
+        accessibilityLabel={[name, players, level].filter(Boolean).join(', ')}
         onPress={onPress}
         style={({ pressed }) => [styles.tile, { flex: 1 }, selected && styles.tileSelected, pressed && { opacity: 0.8 }]}
       >
@@ -142,6 +144,11 @@ function DeckTile(props: {
         <Txt variant="small" tone={selected ? 'gold' : 'muted'} style={{ fontFamily: font.bodyBold }}>
           {players}
         </Txt>
+        {level ? (
+          <Txt variant="small" tone="accent" style={{ fontFamily: font.bodyBold }}>
+            {level}
+          </Txt>
+        ) : null}
         {pitch ? (
           <Txt variant="small" numberOfLines={3}>
             {pitch}
